@@ -1,4 +1,4 @@
-"""Claude 3.5 Sonnet receipt OCR via forced Anthropic tool use.
+"""Receipt OCR via a schema-bound Anthropic tool call.
 
 This module is the multimodal adapter behind :class:`tools.evidence.ImageAmountExtractor`.
 Money math never happens here. The model is only allowed to emit a single positive
@@ -29,10 +29,25 @@ from tools.usage import METER  # noqa: E402
 SYSTEM_PROMPT = (
     "You are a highly precise OCR and data extraction system. Analyze the "
     "receipt image and extract ONLY the final total payable amount. Ignore "
-    "subtotals, taxes, and dates."
+    "subtotals, taxes, and dates. Call the receipt_extraction tool with that "
+    "amount."
 )
 
-DEFAULT_MODEL = os.environ.get("ANTHROPIC_VISION_MODEL", "claude-sonnet-4-6")
+def resolve_vision_model() -> str:
+    """Return ``LIVE_VISION_MODEL`` from the process environment or the repo ``.env``."""
+
+    configured = os.environ.get("LIVE_VISION_MODEL", "").strip()
+    if not configured:
+        try:
+            from dotenv import dotenv_values
+        except ImportError:
+            configured = ""
+        else:
+            env_path = Path(__file__).resolve().parents[2] / ".env"
+            configured = (dotenv_values(env_path).get("LIVE_VISION_MODEL") or "").strip()
+    if not configured:
+        raise UnresolvedAmountError("LIVE_VISION_MODEL is not set in .env")
+    return configured
 TOOL_NAME = "receipt_extraction"
 MAX_TOKENS = 256
 MEDIA_TYPES = {
@@ -75,7 +90,7 @@ RECEIPT_TOOLS: list[dict[str, Any]] = [
     }
 ]
 
-TOOL_CHOICE: dict[str, str] = {"type": "tool", "name": TOOL_NAME}
+TOOL_CHOICE: dict[str, str] = {"type": "auto"}
 
 
 def sha256_digest(image_path: Path) -> str:
@@ -110,15 +125,36 @@ def _parse_tool_use(response: Any) -> ReceiptExtraction:
             raise ValueError("tool_use block is missing input")
         return ReceiptExtraction.model_validate(payload)
 
+    texts = []
+    for block in content:
+        block_type = getattr(block, "type", None)
+        if block_type is None and isinstance(block, dict):
+            block_type = block.get("type")
+        if block_type != "text":
+            continue
+        text = getattr(block, "text", None)
+        if text is None and isinstance(block, dict):
+            text = block.get("text")
+        if text:
+            texts.append(str(text).strip())
+    if len(texts) == 1:
+        raw = texts[0]
+        try:
+            payload = json.loads(raw)
+        except json.JSONDecodeError:
+            payload = None
+        if isinstance(payload, dict):
+            return ReceiptExtraction.model_validate(payload)
     raise ValueError("Claude did not call receipt_extraction")
 
 
 class ImageAmountExtractor:
     """Reads one positive total from a receipt image using Claude 3.5 Sonnet.
 
-    The Anthropic ``tools`` array plus ``tool_choice`` force a parseable JSON
-    object that matches :class:`ReceiptExtraction`. Hits on the SHA-256 cache
-    skip the API. A validation failure is retried once and never cached.
+    ``tool_choice`` is ``auto`` so models that reject a forced tool still
+    accept the request. The tool schema is still :class:`ReceiptExtraction`.
+    Hits on the SHA-256 cache skip the API. A validation failure is retried
+    once and never cached.
     """
 
     name = "claude-3-5"
@@ -127,12 +163,12 @@ class ImageAmountExtractor:
         self,
         *,
         client: Any | None = None,
-        model: str = DEFAULT_MODEL,
+        model: str | None = None,
         cache_path: Path | None = None,
         max_retries: int = 1,
     ) -> None:
         self.client = client
-        self.model = model
+        self.model = model or resolve_vision_model()
         self.cache_path = cache_path
         self.max_retries = max_retries
         self._cache: dict[str, float] = {}
@@ -206,29 +242,35 @@ class ImageAmountExtractor:
                 "positive extracted_amount via the receipt_extraction tool."
             )
         self.api_calls += 1
-        response = client.messages.create(
-            model=self.model,
-            max_tokens=MAX_TOKENS,
-            system=SYSTEM_PROMPT,
-            tools=RECEIPT_TOOLS,
-            tool_choice=TOOL_CHOICE,
-            messages=[
-                {
-                    "role": "user",
-                    "content": [
-                        {
-                            "type": "image",
-                            "source": {
-                                "type": "base64",
-                                "media_type": _media_type(image_path),
-                                "data": base64.b64encode(image_bytes).decode("ascii"),
+        try:
+            response = client.messages.create(
+                model=self.model,
+                max_tokens=MAX_TOKENS,
+                system=SYSTEM_PROMPT,
+                tools=RECEIPT_TOOLS,
+                tool_choice=TOOL_CHOICE,
+                messages=[
+                    {
+                        "role": "user",
+                        "content": [
+                            {
+                                "type": "image",
+                                "source": {
+                                    "type": "base64",
+                                    "media_type": _media_type(image_path),
+                                    "data": base64.b64encode(image_bytes).decode("ascii"),
+                                },
                             },
-                        },
-                        {"type": "text", "text": user_text},
-                    ],
-                }
-            ],
-        )
+                            {"type": "text", "text": user_text},
+                        ],
+                    }
+                ],
+            )
+        except Exception as exc:
+            status = getattr(exc, "status_code", None)
+            if isinstance(status, int):
+                raise ValueError(f"model request was rejected with status {status}") from exc
+            raise
         METER.record(response, model=self.model, purpose="vision")
         return response
 

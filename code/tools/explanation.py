@@ -29,6 +29,7 @@ from tools.usage import METER  # noqa: E402
 SYSTEM_PROMPT = (
     "You are a precise financial text synthesizer. Write a concise 1-2 sentence "
     "decision_explanation summarizing the provided CandidatePlan.\n"
+    "Call the submit_explanation tool with that sentence.\n"
     "CRITICAL RULE 1: You MUST explicitly cite the user's financial_priorities "
     "from the provided profile in your explanation (e.g., \"To maintain your "
     "priority of [Priority]...\").\n"
@@ -63,7 +64,7 @@ EXPLANATION_TOOLS: list[dict[str, Any]] = [
     }
 ]
 
-TOOL_CHOICE: dict[str, str] = {"type": "tool", "name": TOOL_NAME}
+TOOL_CHOICE: dict[str, str] = {"type": "auto"}
 
 
 class ExplanationDraft(BaseModel):
@@ -193,11 +194,30 @@ def _parse_tool_use(response: Any) -> ExplanationDraft:
         if payload is None and isinstance(block, dict):
             payload = block.get("input")
         return ExplanationDraft.model_validate(payload)
+    texts = []
+    for block in content:
+        block_type = getattr(block, "type", None)
+        if block_type is None and isinstance(block, dict):
+            block_type = block.get("type")
+        if block_type != "text":
+            continue
+        text = getattr(block, "text", None)
+        if text is None and isinstance(block, dict):
+            text = block.get("text")
+        if text:
+            texts.append(str(text))
+    if texts:
+        return ExplanationDraft(decision_explanation=" ".join(texts))
     raise ValueError("Claude did not call submit_explanation")
 
 
 class ExplanationGenerator:
-    """Forced-tool Claude 3.5 writer for ``decision_explanation``."""
+    """Schema-bound writer for ``decision_explanation``.
+
+    ``tool_choice`` is ``auto`` so models that reject a forced tool still
+    accept the request. A tool call is preferred; plain text is validated
+    against the same rules.
+    """
 
     name = "claude-3-5-sonnet"
 
@@ -277,14 +297,20 @@ class ExplanationGenerator:
                 "reuse only the CandidatePlan values above."
             )
         self.api_calls += 1
-        response = client.messages.create(
-            model=self.model,
-            max_tokens=MAX_TOKENS,
-            system=SYSTEM_PROMPT,
-            tools=EXPLANATION_TOOLS,
-            tool_choice=TOOL_CHOICE,
-            messages=[{"role": "user", "content": user_text}],
-        )
+        try:
+            response = client.messages.create(
+                model=self.model,
+                max_tokens=MAX_TOKENS,
+                system=SYSTEM_PROMPT,
+                tools=EXPLANATION_TOOLS,
+                tool_choice=TOOL_CHOICE,
+                messages=[{"role": "user", "content": user_text}],
+            )
+        except Exception as exc:
+            status = getattr(exc, "status_code", None)
+            if isinstance(status, int):
+                raise ValueError(f"model request was rejected with status {status}") from exc
+            raise
         METER.record(response, model=self.model, purpose="explanation")
         return response
 

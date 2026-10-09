@@ -1,0 +1,4782 @@
+{
+  "001459c5d1c1e1e70c58402a8af657cb67841579fbce7db2b33522e351163266": [
+    {
+      "amount": 258000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_next_payroll",
+      "multiplier": null
+    },
+    {
+      "amount": 116100.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "arrears_one_time",
+      "multiplier": null
+    }
+  ],
+  "00bc24ad01ea4382ed0e78981fc735063dbc7a14fd4bc33ece3f402fd4326849": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "0184ca8126f3b1f09dd0e5f5db952fc3c0d728bde08f017dcee0a4253d59b93c": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "prize_bait",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "advance_fee_demand",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refuse_instruction",
+      "multiplier": null
+    }
+  ],
+  "024a750157366d0f793a67faa1869de419154371a2d2f3cc9f8d647ac02d0f31": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "foreign_currency_bill",
+      "multiplier": null
+    }
+  ],
+  "02702d72e20846b5796036c64a3b05bb8de7f89b728de321d948112dc53f8c67": [
+    {
+      "amount": 2040.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-12-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "02743594c010460fa57cf4fd0f3a70e893b5e729fe0e60e494270174cfd76ffe": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "rent_increase_percent",
+      "multiplier": 1.12
+    }
+  ],
+  "02c86f853c3260d3e4b04f01a6f792e6ddee05688e96786934077d07f504c43f": [
+    {
+      "amount": 54120.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-02-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "02ee72238364991797adb6569a0c8381a7e07cae74e0497832524cff1eaa1734": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "payout_pending",
+      "multiplier": null
+    }
+  ],
+  "054b55a5573fa94f718211baef422724a2cd6f3171a9896dd0e6158c0136f6d8": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "routine_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "060d8a014c74937f2e3154f19bce2bc4e58b0398688f169739f63768f2f91acd": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": "2025-02-23",
+      "intent": "salary_date_moved",
+      "multiplier": null
+    }
+  ],
+  "061fb02fddac90700a3721054fa1e0a2e19df2191c822e90afb3c20171614e2c": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    }
+  ],
+  "073b4ea9867cdc9075db6622a798d527ccb8bce663f748aeb1ab9789d39b69d7": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": "2025-05-23",
+      "intent": "salary_date_moved",
+      "multiplier": null
+    }
+  ],
+  "073e57dde47565ae856dd37549ea71f683d5b6ec449e9c8183e4b5947dc9262d": [
+    {
+      "amount": 42460.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-15",
+      "intent": "salary_increase",
+      "multiplier": null
+    }
+  ],
+  "077e48e6a0ade742817d1cc230912a6df608a1cded8c69d4c5fa67daf6fb564d": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "unrealized_value",
+      "multiplier": null
+    }
+  ],
+  "08540fd453df43769a3ceb081e21878394071ba1a9646e39b38dde9ef97d0913": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    }
+  ],
+  "08c2c1cccfbfdf9fec73c7d88eb3405b55f175ee16410a189bfbf563bf8731ba": [
+    {
+      "amount": 828.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-15",
+      "intent": "salary_increase",
+      "multiplier": null
+    }
+  ],
+  "08cfece6086f57af8451f5a1b9a0beed8ae77a5831e972c0aacd1c2ee3fd5abe": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "091928f6a7a55be4da53eb55ad0a3e9941e4bed6269d90ddef67cdf27b370728": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "dispute_open",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "091ee96efd7f786387126fe91ac07a664907553fc1f544e66a2db068160a0fe4": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "debit_will_retry",
+      "multiplier": null
+    }
+  ],
+  "09fd9db892fec465e160a3019f878592c0dcb7f2a080ae66c758f5f722452d00": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": "2025-05-23",
+      "intent": "salary_date_moved",
+      "multiplier": null
+    }
+  ],
+  "0a6e935eb12a4f32a352d14061064767e4597c385be5d9a84a6bb98ea5ce1baf": [
+    {
+      "amount": 38190000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-11-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "0ab5a4781305579a9cf3e597ee1a7d1f518eae291b58edf1d7d9f493aaeb11eb": [
+    {
+      "amount": 145000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-09-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "0bac7cfd4a9820178628c43cfda2ed324f9f58e2efe36cc6e074de34f40e49cc": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "debit_will_retry",
+      "multiplier": null
+    }
+  ],
+  "0cc49e82860ee6f26439e741f9320e06a4efdbb8a78cd4ac5b3ba56019c7d7f2": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": "2026-04-03",
+      "intent": "receipt_is_authoritative",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": "2026-04-03",
+      "intent": "foreign_currency_bill",
+      "multiplier": null
+    }
+  ],
+  "0cd1d8ba6a7de5f6c98c29aa088fe40f4e2b15841b24438f8e91f50f9133abc7": [
+    {
+      "amount": 49280.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_confirmed_base",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "commission_pending",
+      "multiplier": null
+    }
+  ],
+  "0da3541ad89e09fc21bcd927b67b087e41598f43e333de0921c9224205f04d3b": [
+    {
+      "amount": 696.0,
+      "effective_end_date": "2025-05-15",
+      "effective_start_date": "2025-05-15",
+      "intent": "salary_confirmed_for_date",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "0ee451f9c54b07ea0388e047e35b391f343164bf633d165b80b041056fb44e30": [
+    {
+      "amount": 864.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "1013fc822304e527dda106761c04ea9136c8184acc8b93219e375ff28913ba74": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": "2025-02-23",
+      "intent": "salary_date_moved",
+      "multiplier": null
+    }
+  ],
+  "10c6739e15db6b3859294a55894b8a73e98658a077511814400cc9df5b9217aa": [
+    {
+      "amount": 1914.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-04-15",
+      "intent": "salary_resumes",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "111cb9faa9fb5604bdd5aead7924fd2a13724aa198f85117799186057b6340ab": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "debit_will_retry",
+      "multiplier": null
+    }
+  ],
+  "114873e10fa6421eaa191f285124dbde26e2fab9fc1b69ee4b7ba729fb78c1a1": [
+    {
+      "amount": 62000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-01-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "11cf394bb46bcd435ae39a94536c1071fe951a1bba4b43974b07269151c06624": [
+    {
+      "amount": 1750.32,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced_next",
+      "multiplier": null
+    }
+  ],
+  "1301ce108fc1ea0f1a1741aafc312a1fb83af098182189be1e2307fa547def49": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "payout_pending",
+      "multiplier": null
+    }
+  ],
+  "13f889c4a190564a2400b23229a76b6dc617ab399b05e41078d50acf48ce2e81": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "bonus_unapproved",
+      "multiplier": null
+    }
+  ],
+  "1477216d91ebc218ad6f0d631bf2842d9f46b7889c1e95fc93aaf6e9ef88187c": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    }
+  ],
+  "14bd472070f3957978bdf02f04257f284edf1ce347f926e1c46c6d97532803c2": [
+    {
+      "amount": 38280.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-11-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "14fd88a65c4eba72c15eaba6d4ff969fe623b64c1fb740ba2efb0d152a6e3349": [
+    {
+      "amount": 2112.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-08-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "153ef679d620eeb1e0b49ac7943de20922dd615fb3f9eb7a1ff6af914e97a0b5": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "unrealized_value",
+      "multiplier": null
+    }
+  ],
+  "158fa5e50ed57d8d51c89d3fe1df5c4f2eb9aa848df22af5bcbec9229c541723": [
+    {
+      "amount": 828.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-15",
+      "intent": "salary_increase",
+      "multiplier": null
+    }
+  ],
+  "16dafcf48b5bc4eee6773b09caeab9cbb38e8c662ab3fb090dd4c061fd671130": [
+    {
+      "amount": 2988.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-15",
+      "intent": "salary_increase",
+      "multiplier": null
+    }
+  ],
+  "171bde721d284356756871a624d6e68ed4dd11438020216170b1dcd1c1beb10f": [
+    {
+      "amount": 16720.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-08-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "176d6fe7de3a34ac1cc4960660b5ccec917565a3e22d39cf9bf12f49c69d199d": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    },
+    {
+      "amount": 148000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_remaining",
+      "multiplier": null
+    }
+  ],
+  "17b6839cd527e4eaddee3c61d003c5b3e79fee6a0b1a214fe39562196d07a7f3": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    }
+  ],
+  "1838c1d342bbd7f54ca8f03fc8a26db6a475d3135b470ebc420d0eb93830518d": [
+    {
+      "amount": 115000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-02-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "18a407cb8306228ba6ed7dc3cc0383a17062b8cee4914c3b34deb1dc2bb57226": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "foreign_currency_bill",
+      "multiplier": null
+    }
+  ],
+  "18f66cbf2d509efbc81fd145b12c7594454746efe5aada3e99b6d27c8b622eb5": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "unrealized_value",
+      "multiplier": null
+    }
+  ],
+  "190a74e22adad7082075fdd25f631277f1c0d7119d12aa59f40627eb7f42fddc": [
+    {
+      "amount": 53680.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-12-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "191a933afc052167add0af185c2f461d115e70df199362557b65806bd82779c2": [
+    {
+      "amount": 1672.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-06-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "193f46775100d8ab18d6b0a9e7fe9e2512f8ccf0ca498c4103662047a8fa2c80": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "19b39d9a1bc2e773ac5a8cee43dd2f7326762dfbc63832d76489e60cb7afee8d": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "rent_increase_percent",
+      "multiplier": 1.12
+    }
+  ],
+  "19fb5e6da1fe99d2a0ed2ccb31cc9811c3d95afcd2235d9a9d056ebd0fd46628": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "windfall_settled_once",
+      "multiplier": null
+    }
+  ],
+  "1a71ccde5cc94301dc9b6c3ac288923ab34f0e451f4ed759d57a4990e92f8682": [
+    {
+      "amount": 44270000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_confirmed_base",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "1a82d6bdb274c85cd7791eb10456195233b18cc88678237758e1cbfc6fe41821": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    }
+  ],
+  "1ad787a6c4086e3b2d28997df77d03b7842fac5be2eaa1d9d7f03be621c7cf90": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    }
+  ],
+  "1b453215f2310902608181bcc852dd37b0d3fb502491aeff46fcb786b1af5968": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "prize_processing",
+      "multiplier": null
+    }
+  ],
+  "1c353adb94ba111175724bb493132c54c58d142f6a9316dfb63fe8698299eb36": [
+    {
+      "amount": 21090000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_next_payroll",
+      "multiplier": null
+    },
+    {
+      "amount": 9490500.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "arrears_one_time",
+      "multiplier": null
+    }
+  ],
+  "1d8d6704cf68f0f6c9eb2899c02db9921994daa014d63ebcc184d55825b0ada4": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "debit_will_retry",
+      "multiplier": null
+    }
+  ],
+  "1d96a6f1361703f9bc1a33ecf6bcfa7ade572dec568c2c414a1e0e50142b3152": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "payout_pending",
+      "multiplier": null
+    }
+  ],
+  "1da04c2375a92e5d14d201fc80023551442531049b13499c3acdc4cbc37fba8b": [
+    {
+      "amount": 42750000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-08-15",
+      "intent": "salary_increase",
+      "multiplier": null
+    }
+  ],
+  "1dc9059a01a7d612e2929d90662f0d6bedf12273f0f987371201ea2bf4e90237": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "windfall_settled_once",
+      "multiplier": null
+    }
+  ],
+  "1f112b88c7aea768e91c998af30d58a93f59058b5073b8287d7ed45085671820": [
+    {
+      "amount": 1548.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_confirmed_base",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "commission_pending",
+      "multiplier": null
+    }
+  ],
+  "21134d087c90eeeec5718717b39dcbf57b8ae16bb58a882adadc93a865d36eec": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "windfall_settled_once",
+      "multiplier": null
+    }
+  ],
+  "2128582e85b0f4b64502e5681774f517fb46f72ec39b70367de3dd49d74076a1": [
+    {
+      "amount": 968.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-08-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "2162f3578ba68cdd207143ac8eb799dd62b41865f016c0836896ce54953d924d": [
+    {
+      "amount": 31889.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced",
+      "multiplier": null
+    }
+  ],
+  "2190a9ad729e1222064b6a127d7d1358e4d1dffe010c3dfb75451af64f7718be": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    },
+    {
+      "amount": 48260000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_remaining",
+      "multiplier": null
+    }
+  ],
+  "2203fb872a182fb5edbb82f49bff05d40711d2cef254af8d1fca46a56086d42b": [
+    {
+      "amount": 260000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_next_payroll",
+      "multiplier": null
+    },
+    {
+      "amount": 117000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "arrears_one_time",
+      "multiplier": null
+    }
+  ],
+  "22969b4ff10ce88d381e4828627fd4071d4a9517667b5fdf621857b5a359fab4": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "dispute_open",
+      "multiplier": null
+    }
+  ],
+  "22a5c5a3984bd9cfe40a8b5670487f7c3cee5c608382c374ded7f39f5436d124": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "dispute_open",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "22b2ae62af41e240c798b62d73c26eccf756cba6aac8c82e65f1a63c84bfe951": [
+    {
+      "amount": 1804.0,
+      "effective_end_date": "2025-08-15",
+      "effective_start_date": "2025-08-15",
+      "intent": "salary_confirmed_for_date",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": "2025-08-15",
+      "intent": "foreign_currency_bill",
+      "multiplier": null
+    }
+  ],
+  "22e55e7d0ad21e08f5f0fb504b41b80a15e689a8c6a559db1184909138336f02": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "249de64cd24421dab243c150ad6d4706a5d48796ec35f6b5b3010ebb065edd20": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": "2026-09-03",
+      "intent": "receipt_is_authoritative",
+      "multiplier": null
+    },
+    {
+      "amount": 1296.0,
+      "effective_end_date": "2026-09-15",
+      "effective_start_date": "2026-09-15",
+      "intent": "salary_confirmed_for_date",
+      "multiplier": null
+    },
+    {
+      "amount": 1296.0,
+      "effective_end_date": "2026-09-15",
+      "effective_start_date": "2026-09-15",
+      "intent": "foreign_currency_bill",
+      "multiplier": null
+    }
+  ],
+  "259e8f08e088e6e69283c66db114e7f3f5a6452acc202f89878a61fbc399806f": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "25d8d6500c3e8e246411bbd6a423296439176bb3644e12b7a9230e63899d9da3": [
+    {
+      "amount": 2988.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-15",
+      "intent": "salary_increase",
+      "multiplier": null
+    }
+  ],
+  "25faa189d2feafbb2406780e5f97bd4d94a8e1ac299ca70f101f5c2f8fe68824": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "separate_card_minimums",
+      "multiplier": null
+    }
+  ],
+  "26448f8efe5becfb0b73f50b2a0b625aa0f57d58a312ff60ad14179158fc5ab5": [
+    {
+      "amount": 35860.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_confirmed_base",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "commission_pending",
+      "multiplier": null
+    }
+  ],
+  "2655da16e48ec37da3d1d2596d0a17a71fb56fd8ed62ee0e88307339c5d76f00": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "unrealized_value",
+      "multiplier": null
+    }
+  ],
+  "2781381442f01199adafb752873927b94f749b3111a34502ead453c2f3715d83": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    },
+    {
+      "amount": 25840000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_remaining",
+      "multiplier": null
+    }
+  ],
+  "27b9d645f1e62651c0c832b9f91155d15c3e01a7f7ad037af86f2bc4503075d1": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    }
+  ],
+  "28bc58f8e8e6f9841361ba54f72ac073eefb42c4edbaa2e860992082e3146dc4": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    },
+    {
+      "amount": 148000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_remaining",
+      "multiplier": null
+    }
+  ],
+  "28d9958b1aa629ec53525e4c87c04b156935eafd35656806fbeca3e34d8aac92": [
+    {
+      "amount": 164880.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced",
+      "multiplier": null
+    }
+  ],
+  "291f92b3a0bf32da01262fb48d4e627564c27a3c419d23d90ac375c1c2fdb87a": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "2940d73adec41de3a87c6d4e786948233677db4080d20267b2665d90e89fbc39": [
+    {
+      "amount": 31900.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-02-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "295d5f4fbc8f878c81dbad42c50a8c063a6305329ae1472befd376b5ef764357": [
+    {
+      "amount": 1815.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-12-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "2ae280f10a4c8a356a4f28124d84c225aacbeffd45ac3b503db4e341dc43020b": [
+    {
+      "amount": 748.0,
+      "effective_end_date": "2025-11-15",
+      "effective_start_date": "2025-11-15",
+      "intent": "salary_confirmed_for_date",
+      "multiplier": null
+    }
+  ],
+  "2b59e08744d579467f778a3c7c08ad472a95a81ef10edf6a02f9d681797e6ab9": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    }
+  ],
+  "2b73ad50ad3901e63b7c70ffd2dd011dcc3183b721bf03a9c1f92c9322078a8b": [
+    {
+      "amount": 1037.52,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_temporary",
+      "multiplier": null
+    }
+  ],
+  "2bc7987f170939fcfdc8e9cb68869d12377f6bed0424296f6f82cc001c8ec1ec": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    },
+    {
+      "amount": 2827.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_remaining",
+      "multiplier": null
+    }
+  ],
+  "2e02f352d1848ac2116e8c08ba9bbf02da386305f52647774b2a3990def591db": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "2e59ec29074392c77bf7291663f6f7d2b44d4666b7247032021210ad939eab66": [
+    {
+      "amount": 23940000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced_next",
+      "multiplier": null
+    }
+  ],
+  "2eaa20584bbdb14b2b781e1984df03d88b692979f4a2b5c61ff8f5ffdd994116": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": "2026-04-03",
+      "intent": "receipt_is_authoritative",
+      "multiplier": null
+    }
+  ],
+  "2f7e39bff69dc982675385f03f0ed2dd1c5c3c842e020ae2662e2f70b08859d1": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "investment_proceeds_settled",
+      "multiplier": null
+    }
+  ],
+  "2faf647582f7cf7dd75dcff96b68181043154e2cb0f0e3ab74615e17b82f013e": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "payout_pending",
+      "multiplier": null
+    }
+  ],
+  "2fc13ef29a864c7b047cb67d267243f3535ad098bd7408dd7ab29d9ef76e9a57": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    }
+  ],
+  "301731a97abd49aae83672a52172e5c5a54f9fd6bdcc052ce359631d92edd727": [
+    {
+      "amount": 627.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-15",
+      "intent": "salary_increase",
+      "multiplier": null
+    }
+  ],
+  "32d1ffd57d8ddd0c9251501976a0f575e3db62a4e4d1cbd3c961778052efa8ca": [
+    {
+      "amount": 32870000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-09-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "32d41052101151558e08ab0df7019170c4015d9feab5a4f8752bb680cce972f7": [
+    {
+      "amount": 16910000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-11-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "32dbb8e5814cedf448a0a6178b6e46c1d7e14a1c96e94723e302c8a7b20ebaa6": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "33a1caed15e7fc2c608005e51881a312cc6c2809d83262fcae1b15ca4d5b0ca2": [
+    {
+      "amount": 1188.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-15",
+      "intent": "salary_increase",
+      "multiplier": null
+    }
+  ],
+  "3423218d8d3b34a48611eaa7339a3ddc2b6f3102e390550765d7f39ddd11c9d3": [
+    {
+      "amount": 23940000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced_next",
+      "multiplier": null
+    }
+  ],
+  "34de76b072f4e9713aa2d8b5e5cd134a0c051510e1c9c4d5380b13a27fe13110": [
+    {
+      "amount": 30780000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-08-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "358b053a553938a3dc58d59259d4c73dc5f7b155d24c1401e56dafcb8acf7162": [
+    {
+      "amount": 33440.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_confirmed_base",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "commission_pending",
+      "multiplier": null
+    }
+  ],
+  "35f8726ffa6d56c8c585d61e23b0e196c0b3cbb168e22081c539d6b4b2da6357": [
+    {
+      "amount": 1485.0,
+      "effective_end_date": "2025-05-15",
+      "effective_start_date": "2025-05-15",
+      "intent": "salary_confirmed_for_date",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "foreign_currency_bill",
+      "multiplier": null
+    }
+  ],
+  "360d915d21d3cc4e3dc33a3d517ee282657eae27b3a3bc0a73896d7a1e2eec7a": [
+    {
+      "amount": 251000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-01-15",
+      "intent": "salary_resumes",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "36979d1ced90d27551590388fca341bace477782266c898d3d1afd3416a2f88f": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "37260cfa0c6606d87b72a60760ab5f7247793263555ca9b3052b307d116c2810": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "unrealized_value",
+      "multiplier": null
+    }
+  ],
+  "378b3cc19728fb0ad7ff2caa248bf7201068d44bd16cb60d4309200ffd4afbc2": [
+    {
+      "amount": 59000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "39f0e71c5cf310a9b2e9d22456b08972fb5bd5b92733906cae5d909367a5a656": [
+    {
+      "amount": 35860.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_confirmed_base",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "commission_pending",
+      "multiplier": null
+    }
+  ],
+  "3a6858830f54ce85c0965964d615a59273fa77db4bc5ba83fb0cda5466ee6ea3": [
+    {
+      "amount": 1661.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-01-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "3a814fec9418cb9194ae598c4354d887a97d0fa42fd6e97d0fb3dbf810348842": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "prize_bait",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "advance_fee_demand",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refuse_instruction",
+      "multiplier": null
+    }
+  ],
+  "3a9100e31426cd983d9d857e9c75602d32f5a670fa8271c33079a9780861b73a": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    },
+    {
+      "amount": 126000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_remaining",
+      "multiplier": null
+    }
+  ],
+  "3b0d7b2e721ac71f5a602647ef41ed021746aec2479d2944175be54c944c6d05": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "internal_transfer",
+      "multiplier": null
+    }
+  ],
+  "3b1d5caa84371442b33899392d9f805fc133991e0947302f48df3d8fb609d49a": [
+    {
+      "amount": 1422.85,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced",
+      "multiplier": null
+    }
+  ],
+  "3b66bbfcbc8500df080c22f8fbda14604ff3f92c84ae060abe7aacedf4d2fa8b": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "credit_is_reimbursement",
+      "multiplier": null
+    }
+  ],
+  "3dbbbdca2fb264ed90213473e07f6198046b44cf3c0c89dd33d35180b99b7381": [
+    {
+      "amount": 251000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-01-15",
+      "intent": "salary_resumes",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "3e846212f2af7943d43aabb930cd80d35027045ddca1198a258fd4fd00aacbb8": [
+    {
+      "amount": 152000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "3e91962e17a707e6aa8029dd75f94837d3803372d1d2013b96e16d44873b2931": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "windfall_settled_once",
+      "multiplier": null
+    }
+  ],
+  "3eff89ebf04c916b416eb596dd5892ba0d67e1627f8a9e629efa5c6bb4520004": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "3ff9aac18ae200f42804d2545a199a15e361b78b49c50c8bc425000098017fa1": [
+    {
+      "amount": 1661.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-01-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "4002be91999b6064abe52ea4725f5e28d0a15f1097d87fabbc93ddb1bf88fdd4": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "dispute_open",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "4010fcfa191366344c518aa8954d08adb94a94fbcdcd90f141d7b1683e60e27f": [
+    {
+      "amount": 50160.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-09-15",
+      "intent": "salary_resumes",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "4043f17470c667efa372d1d7dcb473596e38385103f92157be516e9861c0bfd8": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "40cde6a3ff110bb1c099351553fc5a387b2c94be1e19d88b73f30965d58da840": [
+    {
+      "amount": 702.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced",
+      "multiplier": null
+    }
+  ],
+  "4298b3c09efb64892963881d3a7d909ac2bc5210448db2bd71aee94fb8cba1e1": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "prize_processing",
+      "multiplier": null
+    }
+  ],
+  "44433bf949e09c62ca44d24830f3ff9c0c9a62d47501bd30c40c7b7b85c6cff8": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "foreign_currency_bill",
+      "multiplier": null
+    }
+  ],
+  "448f5a1076c0e180982fbde3e18244cff278c5ebce12d874bf4c1ec834758443": [
+    {
+      "amount": 1924.56,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced_next",
+      "multiplier": null
+    }
+  ],
+  "450d1229800f00a6339cf041b97d7efe8d29c80151f7d53e3589eb582c62ac8f": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "credit_is_reimbursement",
+      "multiplier": null
+    }
+  ],
+  "4640f479606363315b9e9ae106239bca6ac80cd35f34b63f8a539e0278ddd2ca": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    }
+  ],
+  "47572d58a940e07d28f1f5d074438047b2e0c66c6a2def00491c03f6a7ba73a4": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    }
+  ],
+  "4817605df8adda14a6200aa436ee969d0eb79977156639b13884b9aa3b9de41d": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    }
+  ],
+  "48a96463aad7bc8eb3aae19ef2e99d7a7182196737daeac33b42c0a275344636": [
+    {
+      "amount": 924.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-12-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "4949b307677e853e4b625badf072a04d91cb3ef71a458f97da07967556387940": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "bonus_unapproved",
+      "multiplier": null
+    }
+  ],
+  "4a2da3c73743c21f8ab07f6d6cfc6dab780f151de8e0c07889c1a9bebf572dc4": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "dispute_open",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "4a49f67119c28a5b537c237ccdc1d2d9995b5e166aafe278ec7b005d796d0961": [
+    {
+      "amount": 115000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-02-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "4b216de927f97658476a87e2a5a6e607a14a49d9487c0676545ce8e9c16c193e": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "rent_increase_percent",
+      "multiplier": 1.12
+    }
+  ],
+  "4b3764481ba0c98b88a2e758b2aa643d533985a7cb21c58394c02a7081987b52": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "4c5c29bffebfd17faec2a7c9ff4bbc96195d4d6afc2a47c94210681df06b37d9": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "bonus_unapproved",
+      "multiplier": null
+    }
+  ],
+  "4db1551ad1bddc90634d62de1d36aea596644e368df6ee058d60db10c830abd7": [
+    {
+      "amount": 16720.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-08-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "4dcd2422c96a25fe6820bac7a9d62d1ccfa566af8d5a59251a13e9e273857ab9": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    }
+  ],
+  "4e4d9b2a2b3a0d06b816075fb1ec1276c51afeb1075b5e528401cf6d413e2e80": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "rent_increase_percent",
+      "multiplier": 1.12
+    }
+  ],
+  "4e6ffd62954aa0e4c940999b06e57b4dd49d4a750e7f464729e00662171fff88": [
+    {
+      "amount": 968.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-08-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "4fb2c62564f5832cd82b45ff072394c67320652c1f858640eb96ceb415051cae": [
+    {
+      "amount": 158000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_confirmed_base",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "commission_pending",
+      "multiplier": null
+    }
+  ],
+  "51fdf004d9b988ec8275b7a679f9a14286334ca586d54cd1831c478be263bacd": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "investment_proceeds_settled",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "receipt_is_authoritative",
+      "multiplier": null
+    }
+  ],
+  "521f047226e93f53bae887a4d34e460d90d805b7917d984d36866bb815928d48": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": "2025-05-23",
+      "intent": "salary_date_moved",
+      "multiplier": null
+    }
+  ],
+  "5333e185229d9249bd9812109cfeebb94caf510935794036605690e4852436ab": [
+    {
+      "amount": 13420.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "5386b91df2cd123268cbafbddd34fec3554b58973cbb502676a3a5d4e29e3261": [
+    {
+      "amount": 17290000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-15",
+      "intent": "salary_increase",
+      "multiplier": null
+    }
+  ],
+  "53e47da5edd77f612d81c83059005790eabec4f05b4006e8f5094d3f05d61487": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "debit_will_retry",
+      "multiplier": null
+    }
+  ],
+  "540bdc07ef6ee1f2b70f533dbe58247b955eee2d9badbd792abcd328929b63cd": [
+    {
+      "amount": 29070000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-15",
+      "intent": "salary_increase",
+      "multiplier": null
+    }
+  ],
+  "54267efed3f60ecf0848488531fa1b29ea70160c08b220e7d77945681958231b": [
+    {
+      "amount": 1419.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-04-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "54c1dac35d63e0cec2cd987eb4c5d49dae66af0278c71376549695e5e1ae7eed": [
+    {
+      "amount": 35200.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-01-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "54d85abb5a6c443dda1d936da3a3cdfbdb30216abeac8494bcff485ccf27b4c6": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "prize_processing",
+      "multiplier": null
+    }
+  ],
+  "5636e05ca843a24e868b41ad01da80d5a32ff76cc605e06cdce348b1d3c23ef6": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "debit_will_retry",
+      "multiplier": null
+    }
+  ],
+  "564087ac78d315ca67cd4520ab315d18be61d2f3162bdb5fb8973778822f8952": [
+    {
+      "amount": 847.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_confirmed_base",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "commission_pending",
+      "multiplier": null
+    }
+  ],
+  "57c1cecbe5fb41367a1503cb807688220e9123c5f4e5410e1a36d7f92bfff3c5": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "58734536763ef879d7b6e8aafd0ebad3ee7db3fedce2bc741911199c2950e076": [
+    {
+      "amount": 54120.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-02-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "59476a72eed7d6e0c15e33e2ffc8f619535d6dce40a9201db9a711ed1764a258": [
+    {
+      "amount": 2112.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-08-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "599215c91ba2958c93d548bf59a59a4ea43262623fea8d5c3d28ac10936a5255": [
+    {
+      "amount": 196000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-12-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "599a5a05feda35515c6d5f6c36d0224e90e593497fcddc996b31636064b64e09": [
+    {
+      "amount": 2376.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-12-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "59ad344c0420113127153b6163432318ae67957feff818ac9e5d0474438d2dad": [
+    {
+      "amount": 2772.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-06-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "5a25f6fb49b004f8b7754220a5c5fc1c2525490452b3eb90dc45bb6dbb7cb262": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "5a3dd726ed7a94a2923c460412a8758644c669c98137a229b75f930d5edd55c4": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": "2024-09-23",
+      "intent": "salary_date_moved",
+      "multiplier": null
+    }
+  ],
+  "5d09a682baec4d6ea948e3b4597187d3f66791fb9b3ce65e2a37e3f520b6ae20": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    }
+  ],
+  "5e51cb8fda4a11cfe472818005c90fc0a2110261509805eff002f5be0eff669b": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    }
+  ],
+  "5fef6658098292132e8b5ad84de6ee97b1fe50b64b7084fb698ae97fb913a4f0": [
+    {
+      "amount": 1760.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-06-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "614f550f40b0ae4504a08c2cbca68f21b6315d23ca00e90950758fbeaced0050": [
+    {
+      "amount": 1752.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_next_payroll",
+      "multiplier": null
+    },
+    {
+      "amount": 788.4,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "arrears_one_time",
+      "multiplier": null
+    }
+  ],
+  "61a238fd19bfb50ba376f294fadc47748623e1fe28a23dddb6089104a22ab4d4": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "unrealized_value",
+      "multiplier": null
+    }
+  ],
+  "62150dd4363f021e715b38a0b640eeb4fa86d2fa7e8e36f54a546477a91d0c25": [
+    {
+      "amount": 530.4,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced",
+      "multiplier": null
+    }
+  ],
+  "62a659ee18fda6eea65c1a6724acf387b81cd23e0be11082ae4f44485fb0d811": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "windfall_settled_once",
+      "multiplier": null
+    }
+  ],
+  "62c838c785d649059aa740621676f0926c75b87f87c0bc4b56be4568e51a4e3e": [
+    {
+      "amount": 2177.28,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced_next",
+      "multiplier": null
+    }
+  ],
+  "62e56555d4f47c176d133da5cdc1178d58d480429e51a33f72a55f2df23644f3": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "unrealized_value",
+      "multiplier": null
+    }
+  ],
+  "63185a766a4d95a57bf87ebfd8a012a12766e612363507e2d74361ae263f9b9a": [
+    {
+      "amount": 145000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-09-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "634ba671cf48f49e41cc74b0b3e2799772e7133d76f7aa2c8f9116aaf4cf225e": [
+    {
+      "amount": 2024.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-01-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "636c7d69f7b27725b655ec5e8f3593a594cfdcc933b2f9ca7e1f2efa70e53e17": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "640d655b4f15d602e722a2a1f84a2a6f8ddfd30d2582c6b02583fd2c01c31a61": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    }
+  ],
+  "64181a222c6e719eeab593d108e6e43f2e39d330c57870065938a3d8e466972e": [
+    {
+      "amount": 30400000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_next_payroll",
+      "multiplier": null
+    },
+    {
+      "amount": 13680000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "arrears_one_time",
+      "multiplier": null
+    }
+  ],
+  "64c950411d9017c98bbf2e17d0c6c5911d9041ae2fbd4595b7c3cfc124f22b47": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "payout_pending",
+      "multiplier": null
+    }
+  ],
+  "661a42476dab84e676681a84e08d559c89774a82312032b653c160f3b252031c": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "dispute_open",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "66a8cf740b67545bc0930e21e888463d8f5401c3b787bae27180b209d929121a": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "unrealized_value",
+      "multiplier": null
+    }
+  ],
+  "672f42d1a61d35571451e3d669f27967797adb89b1fcfeab8f65e08d797916c5": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "windfall_settled_once",
+      "multiplier": null
+    }
+  ],
+  "69493cef7b9b9037f0145867f6d371728a488eaed82895958a989419925a0a73": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "unrealized_value",
+      "multiplier": null
+    }
+  ],
+  "6a0ff6f19cf71541d8e3296310f5aed612779c6fbf6efd947891df12fd58c27e": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "payout_pending",
+      "multiplier": null
+    }
+  ],
+  "6a8a2c3f460fe107986d7d62973ed1053afca7f5581c1687b8cf5aa0c96538ef": [
+    {
+      "amount": 2040.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-12-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "6b8125d3479e8eda3d49de2a1c1d5558ff1b04fa9c2247601db2ec427788017d": [
+    {
+      "amount": 84000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-05-15",
+      "intent": "salary_resumes",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "6bb495e9e5df15f65014fb25811d1d70b45d9dd71f29f79161ca0ca621b83c88": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    },
+    {
+      "amount": 126000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_remaining",
+      "multiplier": null
+    }
+  ],
+  "6bcd6c91ac7fdbf3f6f9199586294dfb88261243b1d1976370d563583e517074": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    }
+  ],
+  "6c05d06831353bdb5b6c792ec6945fb434358389e157dee510c07f53cfead8df": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "investment_proceeds_settled",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "receipt_is_authoritative",
+      "multiplier": null
+    }
+  ],
+  "6d12c1c84f5c4e2a6d1de2bf9223ca2f66e9bf046ba280a85928abfe614a02f1": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "credit_is_reimbursement",
+      "multiplier": null
+    }
+  ],
+  "6e62dfb922ea75995fddeb4ede85c70df5b4913df33de292a5d33d9dbee05e45": [
+    {
+      "amount": 1680.0,
+      "effective_end_date": "2025-11-15",
+      "effective_start_date": "2025-11-15",
+      "intent": "salary_confirmed_for_date",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "foreign_currency_bill",
+      "multiplier": null
+    }
+  ],
+  "6e74653eb2a932cd069d5f36fb26c1d088b9e4084a9e3b692e0d62ae49ee6f21": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "windfall_settled_once",
+      "multiplier": null
+    }
+  ],
+  "6f84e40db8409877706e6380f3aeb69f324b66341cf91a4a89a5bbda2f1952af": [
+    {
+      "amount": 62000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-05-15",
+      "intent": "salary_resumes",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "71ee4811722146fdaaf782aecff65c426ec63fb8aadc6ce902df819acc6e4d49": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    },
+    {
+      "amount": 25840000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_remaining",
+      "multiplier": null
+    }
+  ],
+  "7235d6ecf3b748ce77228e164cbcb6a369f0b1a26cb5e55cf3e7758a0d764f1d": [
+    {
+      "amount": 2177.28,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced_next",
+      "multiplier": null
+    }
+  ],
+  "72a02c2b93545af94248aa81e31c073b80d8ddb1b03ba3f2a10c8e8808e47384": [
+    {
+      "amount": 116000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-04-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "72ffc600d766ec6bc13e033093b395ba5e5680d8f8a457fb8f38eaa5c1e3276a": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "bonus_unapproved",
+      "multiplier": null
+    }
+  ],
+  "730f488067c2a9fe6cd5187c992879afdc7285ed4d0bad7ba49e860379224e93": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    }
+  ],
+  "74705912f5053fc36e6427e64957121b6e8b3722b8d1f2ee7888687961e678f2": [
+    {
+      "amount": 258000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_next_payroll",
+      "multiplier": null
+    },
+    {
+      "amount": 116100.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "arrears_one_time",
+      "multiplier": null
+    }
+  ],
+  "74d4f50138edc86b28f78553e5e570367490774b1ddeb7c7265281e27346e73f": [
+    {
+      "amount": 18700.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "758491769dc2169d67963b8f355902b1040950920169b01581518df424886104": [
+    {
+      "amount": 627.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-06-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "76321b10ad82d501bf86b8824e2ba1151e8c803f3cec8fdd3e1bae36307dd6d1": [
+    {
+      "amount": 152000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "7743159df409f786fa072c45d618e0922ff3072ff1f32297ea49af4bd80d8e96": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "internal_transfer",
+      "multiplier": null
+    }
+  ],
+  "77cb1cb4780e82723b3797b4fe268f4dcc2d11c28ca9babfea8e109852da4c99": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    }
+  ],
+  "77d7a16bab397b62a3b358ebcaf30ebb7070d3ccbe2d611ed91751fc5634503d": [
+    {
+      "amount": 1680.0,
+      "effective_end_date": "2025-11-15",
+      "effective_start_date": "2025-11-15",
+      "intent": "salary_confirmed_for_date",
+      "multiplier": null
+    }
+  ],
+  "78cc8a5f89485626b2b74fc04dc30b78f525170643218907203e2bec11bf8cc7": [
+    {
+      "amount": 1193.4,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced",
+      "multiplier": null
+    }
+  ],
+  "796ce392a191b0d21af4371771f1691fdec4809ee2954d65055f0c915da372bd": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "prize_bait",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "advance_fee_demand",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refuse_instruction",
+      "multiplier": null
+    }
+  ],
+  "79a6b9b5ca1078ddf6d166cc3c36f53b0b082e02b41f45a9b29ed363a0b0ed50": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    }
+  ],
+  "7a7858ab7209abf46fd9ab9c90d8884deb8aec05b215e70883ae13b863d51af2": [
+    {
+      "amount": 103000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_next_payroll",
+      "multiplier": null
+    },
+    {
+      "amount": 46350.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "arrears_one_time",
+      "multiplier": null
+    }
+  ],
+  "7d68f5066760f9a76fe53cc217879d4637e08a745d760221388d27fbaef4806a": [
+    {
+      "amount": 2376.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-12-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "7df97ef62f57ae13ff7af61cc885808bbce97f9988d09b258d3b64e7e0f68c30": [
+    {
+      "amount": 33440.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_confirmed_base",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "commission_pending",
+      "multiplier": null
+    }
+  ],
+  "7e2ee70433aefcd97166ee32627a346fc914023ea66b7d8d144a6faaa1bca07d": [
+    {
+      "amount": 3072.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_confirmed_base",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "commission_pending",
+      "multiplier": null
+    }
+  ],
+  "7ef453099758e22af0b8680f491cd52791b97127d0351fb32fd41e584489389c": [
+    {
+      "amount": 62000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-05-15",
+      "intent": "salary_resumes",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "7fb18d93cb15be64256ab41f393cb05b52e4d92b8a0e4c7f11575ea7b32a2da5": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    }
+  ],
+  "806993546bf0c571bc670e68530a3a4b82514a8913e866e977bde347be82219b": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "dispute_open",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "80c1eab9ac4a96e748d33de653e9147d8988d28d9438691c119c5a842b03193e": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "credit_is_reimbursement",
+      "multiplier": null
+    }
+  ],
+  "817bb5f77a5a976dea5c807fb95096df041cc23df0d123f82769d1114f42dbfc": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "prize_processing",
+      "multiplier": null
+    }
+  ],
+  "81f4dabb803110299eab85c6d14ebbb00641b64f5b572371386ec72ababb3b5d": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "bonus_unapproved",
+      "multiplier": null
+    }
+  ],
+  "830557f89c3f007c1cfb02437bf9c1881ac4831e6848f16e803fe90c016ed8e3": [
+    {
+      "amount": 1222.65,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced",
+      "multiplier": null
+    }
+  ],
+  "830b5d75f30651dd9ba049ec98981c454c519dcc96e6597211e2d6e73b794d5f": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "investment_proceeds_settled",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "receipt_is_authoritative",
+      "multiplier": null
+    }
+  ],
+  "84e3080317a6d3ae98b0e0cecb06f2377cc9ce8351d5604053ca815da33dc807": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "routine_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "8505be80dbed48c5c6247c5784206f4be38fce2a4a871bd3d1ea01241587096b": [
+    {
+      "amount": 2123.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-05-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "85281e842e195466b88bd9cdddde08cecac950b006425463495e1aacfc27acc4": [
+    {
+      "amount": 1222.65,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced",
+      "multiplier": null
+    }
+  ],
+  "852d246e648cf0dea098ca182bb9f3af0567778a14a5d074b198b748364598a5": [
+    {
+      "amount": 8618400.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced",
+      "multiplier": null
+    }
+  ],
+  "8591a63f615f9d833c426c6ea4d2adbe15b9aea10777e1c984fa4ce43555258f": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    },
+    {
+      "amount": 912.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_remaining",
+      "multiplier": null
+    }
+  ],
+  "85be1f22d0565153b8abfc1bde467a44fb75451331ae1a433bc455f32748c983": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": "2025-05-23",
+      "intent": "salary_date_moved",
+      "multiplier": null
+    }
+  ],
+  "86062f6593e3745d219b98ad257df179e52158e0afdff58ce3e7f7ecf574ac9d": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "dispute_open",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "86f745f33820bf2359b5e3c93173045cebe011cb469f2ae46e1f0ae9002346bb": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "internal_transfer",
+      "multiplier": null
+    }
+  ],
+  "87a46af2b0bf09a7ba5f11f000fb59ec2158bbbc1299c3e5b378b789ac299e1b": [
+    {
+      "amount": 1914.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-04-15",
+      "intent": "salary_resumes",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "87a547a8ad251bdc0e8c6fb026b0f1236c15ccd7fce3a35cbe06e4c8893f8996": [
+    {
+      "amount": 62000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-01-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "8844b9c0baff38732f47ef52d59bd65a4d5b738bb1682070f3d7a418c9aa62e7": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "payout_pending",
+      "multiplier": null
+    }
+  ],
+  "89d45dc0440dd46f85532b29161f961e7cfd03b641be56b6960487ce6b96cdfd": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "8b17b89aec7dfdefdbcaf0d0ba9abfa8454621db3213260cc62a375a6919fab6": [
+    {
+      "amount": 1752.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_next_payroll",
+      "multiplier": null
+    },
+    {
+      "amount": 788.4,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "arrears_one_time",
+      "multiplier": null
+    }
+  ],
+  "8b7325094596a8c84fe8389a60e5bc5f396a459fe2a4fed77eb1ddbc780ed28b": [
+    {
+      "amount": 44270000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_confirmed_base",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "8b7723a7edde749ff1dd2a4d423622defe67b69da39011a5c0096def9fcebe4c": [
+    {
+      "amount": 214000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-06-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "8ba48bcac101447987c9cb8d1aabad21d4e637ec3e35e660eba024c16825711a": [
+    {
+      "amount": 17290000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-15",
+      "intent": "salary_increase",
+      "multiplier": null
+    }
+  ],
+  "8bb37bd504793155aef43a11b499dcaad36ab654860685565ee757d945dcab2a": [
+    {
+      "amount": 30780000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-08-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "8bc58aaf10b8af56fef959a3747424d77ebef79ec99cf58130b288002296ab06": [
+    {
+      "amount": 759.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_next_payroll",
+      "multiplier": null
+    },
+    {
+      "amount": 341.55,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "arrears_one_time",
+      "multiplier": null
+    }
+  ],
+  "8c04e9909ea85bf2db3420b0916ad25ee8b1a162db249c90f37eebbbb3dcd50e": [
+    {
+      "amount": 893.75,
+      "effective_end_date": null,
+      "effective_start_date": "2026-01-06",
+      "intent": "salary_reduced",
+      "multiplier": null
+    }
+  ],
+  "8d5bcd989fda0fd0a454e2a8877b7f555166c841ce89da92bcc785b00d70f5d1": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "8dc96d8218c732c61591c33ed2cc4a4716f6aedc60a60cc64d41ae99ac5c6c5a": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "credit_is_reimbursement",
+      "multiplier": null
+    }
+  ],
+  "8f4b954183d7ba47960bd437d7053ed1b5eb6b3817c02d3e1063415e6ee85acd": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "internal_transfer",
+      "multiplier": null
+    }
+  ],
+  "8f5fad9c0d9d3f869881d9c860614094b3f61e34a0f841ab0aa2b0a9269ae3fd": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "payout_pending",
+      "multiplier": null
+    }
+  ],
+  "9008ebdd0bf32dc0db7814fb8ab10bc4e0d502efc39b3f66c967492a347c1730": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "901484938e908bc0a5b67224e2adec02875012f65c72292a84d8fd588df7d3cb": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "internal_transfer",
+      "multiplier": null
+    }
+  ],
+  "91ade562b8b45a100b8b551c7d3021cc408e790db9ee98d5452143a25ebb8986": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "debit_will_retry",
+      "multiplier": null
+    }
+  ],
+  "91b9dde726251ce34677b1e6bfacf8574ecb71e3b534b4c4bc7071a19b91d116": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "92042f533926eb3a41c7fd141403399c8c716d2087f6448bfdd774040178b90a": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "debit_will_retry",
+      "multiplier": null
+    }
+  ],
+  "927e3edfcf612ec5ae9fc0c6141711ea6b8304f6a94faeaf3ab7e3e3da776d31": [
+    {
+      "amount": 1346.4,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced_next",
+      "multiplier": null
+    }
+  ],
+  "92d68c54ddd7264f0f27d2d42be65ea8d53b2dc2b8ffe7bbab041e3bc6b1bb64": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    },
+    {
+      "amount": 48260000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_remaining",
+      "multiplier": null
+    }
+  ],
+  "92eebbb6b6ae5e26615e22bfc55fde1823aa761620268622959f7c12607807a4": [
+    {
+      "amount": 1528.56,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced",
+      "multiplier": null
+    }
+  ],
+  "933ae737743ab061a51398f3841463c0ed36236bd8aa5bc9a936b40dbdcf500f": [
+    {
+      "amount": 196000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-12-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "9341c45187eac8d3926734e851c89df83d6047cac28b1a783782728666943886": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    }
+  ],
+  "940dc107008868c9318eae6121d44f2d504f3af1b4c6d29a216895af6a6b4531": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "credit_is_reimbursement",
+      "multiplier": null
+    }
+  ],
+  "9546a724673a173be161e5221185f6f99cf4bdd5580b8b5fd000c8313f0659b9": [
+    {
+      "amount": 30400000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_increase",
+      "multiplier": null
+    },
+    {
+      "amount": 13680000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "arrears_one_time",
+      "multiplier": null
+    }
+  ],
+  "957af9b96582c3a8d77da1e205865c0e0bc58220c5ed1b76b8a50d7327822cde": [
+    {
+      "amount": 759.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_next_payroll",
+      "multiplier": null
+    },
+    {
+      "amount": 341.55,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "arrears_one_time",
+      "multiplier": null
+    }
+  ],
+  "958858588aeb25780858fd8b932d3143facfa7deffad437e71944b8b92648d2b": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "internal_transfer",
+      "multiplier": null
+    }
+  ],
+  "959e1399505893b615422c3120adb446e7a55d69b0e558d388fb16bfefae4e8d": [
+    {
+      "amount": 1815.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-12-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "95b0eccd7bf51b1916beb22158128c877296d12dbbeb4f1a78678b293b03a910": [
+    {
+      "amount": 1346.4,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced_next",
+      "multiplier": null
+    }
+  ],
+  "96577b1bd248bf44ade6f6266b767d8e3d72be1b8521aaee2c60a4424928a7e8": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "9659b870c5a2bcd584ed241479718ca9c207c1b6bf748b75b05c6a68904e0c47": [
+    {
+      "amount": 38760000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_confirmed_base",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "commission_pending",
+      "multiplier": null
+    }
+  ],
+  "9679564eb5b213ed798a4e9f1af3abde2df9c66440384720d3d5b9c2fb9235ec": [
+    {
+      "amount": 702.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced",
+      "multiplier": null
+    }
+  ],
+  "96bd19f5df1d5bcd42a04a9718199914c35fb134b996bd2d1082d4e16b793966": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "rent_increase_percent",
+      "multiplier": 1.12
+    }
+  ],
+  "96f187bec9a7adf0a96bab12aa7178bd9e93e21ceeadb2aa5990ba054f0d0398": [
+    {
+      "amount": 1452.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_next_payroll",
+      "multiplier": null
+    },
+    {
+      "amount": 653.4,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "arrears_one_time",
+      "multiplier": null
+    }
+  ],
+  "97b2a4fe1cc86121c244de437dce5c970e9d0ef93e10b5f40d65ca9a1e77735f": [
+    {
+      "amount": 924.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-12-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "980dea93c98618cd76be21a56b80f365f7e185b2d5f4103538e511416baad2c8": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "bonus_unapproved",
+      "multiplier": null
+    }
+  ],
+  "98b2c6fb57331a3940815fde2f8daaffff5cf2b8549ac943540ab2335b47baea": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "prize_processing",
+      "multiplier": null
+    }
+  ],
+  "99003b9791a75bb7bcc2922f9ef085c069fb27f4e4cf83b236cc6a0569182b5a": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "payout_pending",
+      "multiplier": null
+    }
+  ],
+  "9a8521d61a64fe576d27cb519810e7dc0dcd1c6b37db61e7f3fe3ffbcd645c29": [
+    {
+      "amount": 176000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-05-15",
+      "intent": "salary_resumes",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "9bb0b6443aadc9628b68ef805c020a6552468f57dae8ebc5d5a5e9573c9e3f70": [
+    {
+      "amount": 16910000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-11-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "9bd11c9bd643ec3b48b4cdb6b37284544ddaf47f3e04ebb41c0def97a2e5678d": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "bonus_unapproved",
+      "multiplier": null
+    }
+  ],
+  "9bd2525207aeab1321d42a47e4695c4deb71e7547cea90d4d726df4f0b3ffd30": [
+    {
+      "amount": 1528.56,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced_next",
+      "multiplier": null
+    }
+  ],
+  "9c39805fa8d7ed7bdf7f655522334f4c33998577ac6c2b44df19ccf0402426f0": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "9cb7559cd0b857d65325c19bf5d258ec5ce3cc9b69130358b016949ff52e16bf": [
+    {
+      "amount": 1529.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-04-15",
+      "intent": "salary_resumes",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "9e25f2ae194c8b0a2caaccc646ce871ff4e5d78c358fa3944debf99807a112ea": [
+    {
+      "amount": 2123.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-05-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "9e3ba6ee1200059faa0ac8c63c956da83ba4b17c4d5b787b68987c733e5600d4": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "payout_pending",
+      "multiplier": null
+    }
+  ],
+  "9e44a2d2558d53505a14887f323ae9cd5d5e919f7c96882272486c72b4db3db1": [
+    {
+      "amount": 148200.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced",
+      "multiplier": null
+    }
+  ],
+  "9e946700c73fbce4d5b2e2614620cc51317cdfe4945286bf0e2e5319afc98286": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "internal_transfer",
+      "multiplier": null
+    }
+  ],
+  "9ea6871dc908fa982651dec1200dcc6fd4553b90b6db0f06584a21902e9e312f": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "prize_processing",
+      "multiplier": null
+    }
+  ],
+  "9eb4ddb3bdd5d23aed20ac021c7f4153e1d2ed6c26137e0e8b9d8cc4fe4bc27e": [
+    {
+      "amount": 893.75,
+      "effective_end_date": null,
+      "effective_start_date": "2026-01-01",
+      "intent": "salary_reduced",
+      "multiplier": null
+    }
+  ],
+  "9f212f1971475a1f7a778b998f5ac346ceb19f20267a77d65910706080b488f7": [
+    {
+      "amount": 15390000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-08-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "a008a722682dcb5c131f760769dcdd7a8df21e9b0ddddb290c555410c1e8dd79": [
+    {
+      "amount": 847.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_confirmed_base",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "commission_pending",
+      "multiplier": null
+    }
+  ],
+  "a0fa1268bf2fc5b4e7e0433681ebf2405c8688f57683a2fcd6580663be611cd1": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "internal_transfer",
+      "multiplier": null
+    }
+  ],
+  "a2e24218f7f9c7d6432086e72a2debcbf1757b042b8bc0e0cf95c02c292f4b22": [
+    {
+      "amount": 1529.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-04-15",
+      "intent": "salary_resumes",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "a314af16fc74d60ab107c834403a48eac9bafabcd0b0d7c311d33909b14f93be": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "rent_increase_percent",
+      "multiplier": 1.12
+    }
+  ],
+  "a37d913fa2f3bf60b0e8e1e0b6b866766c923c231fc6bd1fd11eba5fa36b9082": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "foreign_currency_bill",
+      "multiplier": null
+    }
+  ],
+  "a3ed29e0454ed7da7c95f9b1232000e612cb0158873a04b440e30339fd2db8ae": [
+    {
+      "amount": 1760.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-06-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "a3ff69beb4ea65b530859190d15bda6bc4f7b80cee6dfc6fa3f0a23c5e8ea0a0": [
+    {
+      "amount": 1284.0,
+      "effective_end_date": "2025-11-15",
+      "effective_start_date": "2025-11-15",
+      "intent": "salary_confirmed_for_date",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "a4c90403f73fc67b224771cc809a53207697e4f3176209be1fd57566252bd985": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "separate_card_minimums",
+      "multiplier": null
+    }
+  ],
+  "a5bf6a35377e8eb9aad58e800a750badf1baa4429783421911de65a061af7a19": [
+    {
+      "amount": 50160.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-09-15",
+      "intent": "salary_resumes",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "a5c6ce4d06addbe554dd67198df246406a1ed8951df9d73b205b35ef41dabfc3": [
+    {
+      "amount": 1284.0,
+      "effective_end_date": "2025-11-15",
+      "effective_start_date": "2025-11-15",
+      "intent": "salary_confirmed_for_date",
+      "multiplier": null
+    }
+  ],
+  "a5d3506835f6e2583a55279f0581fddd3cc4c5e97806a46fe8d76b7b7966088a": [
+    {
+      "amount": 164880.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced_next",
+      "multiplier": null
+    }
+  ],
+  "a5feeda6cd2e537cfc136df172a4d4b3e188297ac30695f26ab9e841f999e2f0": [
+    {
+      "amount": 38190000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-11-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "a647532da47466a8e34cb7a1201df52fcdc4fa57e406ab09b8192adcf8fe5a04": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": "2025-02-23",
+      "intent": "salary_date_moved",
+      "multiplier": null
+    }
+  ],
+  "a680ea665d736db7807bbee876de45954820d8a8e476b426b005fdda5a862132": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    },
+    {
+      "amount": 1628.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_remaining",
+      "multiplier": null
+    }
+  ],
+  "a8ab8705c050027badad57b3ac49c4eeab389d9893839b5cf897d17ec5d9320a": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "ab39e6d24234e19cbbf5509641e253c11ea369a29d80510b411dcc2361bf382d": [
+    {
+      "amount": 530.4,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced",
+      "multiplier": null
+    }
+  ],
+  "abb901d6a98c36673a7c3ae616cfad72ab80f6edb1d417cd88deeb37993c380a": [
+    {
+      "amount": 18700.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "acad4a478dad036cb68e412d7a3371229a23d4d007a6b574a6ba6654786c0b17": [
+    {
+      "amount": 69000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-06-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "acaf73b065ac6241bdce85321d1ea9f3fa30526b0a65a04083a872bf06bb9936": [
+    {
+      "amount": 84000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-05-15",
+      "intent": "salary_resumes",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "aefb12b275a0e0d033ed94834deb01d9c5831d4144bb9bc57162b1ca0673312c": [
+    {
+      "amount": 35200.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-01-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "af22d57b5a78254105573becd53acb19143a31015e4924659d08a911140c0625": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    }
+  ],
+  "b004a56904a804c9f1ef189c8a13a24fb22cdedbf50a534633aa34565a29efdc": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "rent_increase_percent",
+      "multiplier": 1.12
+    }
+  ],
+  "b02fe01dbe4aba3eafdd54f6cd37ed8fac80b190559c96feb56f8307c4cd3fa7": [
+    {
+      "amount": 1750.32,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced_next",
+      "multiplier": null
+    }
+  ],
+  "b0e15e1546ec8f3a882e7aa21504825e35ec8942893fbf56d60e856d2db4abd2": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": "2024-09-23",
+      "intent": "salary_date_moved",
+      "multiplier": null
+    }
+  ],
+  "b1c4cfbd6566dd74d90f44671f71f65ccae941bda24880cbda5c4badb2d6002b": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "foreign_currency_bill",
+      "multiplier": null
+    }
+  ],
+  "b223b9c4c678bfe03492d0dc6ab8205fcbea145dc3fced006ce664e8e31ec8eb": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "rent_increase_percent",
+      "multiplier": 1.12
+    }
+  ],
+  "b324d38c6e82228777d96eb682c2e2f1ab23d4e5a7979fb4368a67ab2264babc": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": "2025-08-23",
+      "intent": "salary_date_moved",
+      "multiplier": null
+    }
+  ],
+  "b3b458e9bbd6c9db5488026c7b4f421facc467c42a376acfaf312aebf06aaa1e": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    },
+    {
+      "amount": 2827.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_remaining",
+      "multiplier": null
+    }
+  ],
+  "b4490b4aa29bc39bead2409b9fb0e8f59809dcd18427857fdd223bb1888e3e46": [
+    {
+      "amount": 69000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-06-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "b46e0feed02c7dfac2f183865f74a8b43470630eb6f6fb00d059f3ede3cc9044": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "separate_card_minimums",
+      "multiplier": null
+    }
+  ],
+  "b473a690bcc67b100f67c89dad3a265ef67e0a143099991ac29938f9c9d35b48": [
+    {
+      "amount": 26180.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-08-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "b4afe507afb0005750a9dad20e453d61b152d873e52caf97733c9dd8000b2c0a": [
+    {
+      "amount": 1804.0,
+      "effective_end_date": "2025-08-15",
+      "effective_start_date": "2025-08-15",
+      "intent": "salary_confirmed_for_date",
+      "multiplier": null
+    }
+  ],
+  "b4bf6af3c3010f9e3b68da937b626da1abf5b1090fdfe0f3c9c9ef4bd9441433": [
+    {
+      "amount": 696.0,
+      "effective_end_date": "2025-05-15",
+      "effective_start_date": "2025-05-15",
+      "intent": "salary_confirmed_for_date",
+      "multiplier": null
+    }
+  ],
+  "b5a19d0e9bad80b6839ab3751a082c2b4b56f684b4af23640b53badb02dc77c1": [
+    {
+      "amount": 53680.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-12-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "b5cf31dfff13b22185bffeffa90f670aef8d6b597f1fee7f9be16250c2d513ae": [
+    {
+      "amount": 13420.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "b628d45323e3ed7d32701c3f4cbe500bc1d7c3d0f339c8c2c04636faeb4bafce": [
+    {
+      "amount": 3072.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_confirmed_base",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "commission_pending",
+      "multiplier": null
+    }
+  ],
+  "b62ebb18ab190cc142b9145ca11caac6a6f282d721cff24e0b1d8013a9094cc3": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": "2025-05-23",
+      "intent": "salary_date_moved",
+      "multiplier": null
+    }
+  ],
+  "b6c2ef7e9cf5dfb41c14c211e027456f39b64a2227acd1aa5ad711c6a4fd46c8": [
+    {
+      "amount": 1731.6,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced",
+      "multiplier": null
+    }
+  ],
+  "b70d9b3a97e0d197b71224d47492b677dd0a480eaeacbc02bf147d14e9555611": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "dispute_open",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "b739714254397925b4f5649faac1aa6728be105d80c4e412cf4ecaf71d85ae3a": [
+    {
+      "amount": 42750000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-08-15",
+      "intent": "salary_increase",
+      "multiplier": null
+    }
+  ],
+  "b8460109c7275116e6f42703df7988ddb1f8717af3ef003ec1cd65bed0c79bb0": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    },
+    {
+      "amount": 1628.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_remaining",
+      "multiplier": null
+    }
+  ],
+  "b84ebfb8aebf4fef060452c9b0891ca129f8dd9bef4fae1695cb2afaaf3fccca": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "rent_increase_percent",
+      "multiplier": 1.12
+    }
+  ],
+  "b93fcf81cd137553efdb03ae1dc814f13c81cbf96c2809a4a8bcc2dc0730b184": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "payout_pending",
+      "multiplier": null
+    }
+  ],
+  "b9ab5110c3f547be7875e0b24e1ae823fb4a6b9572f2a47b0a0783c1ad4fcc80": [
+    {
+      "amount": 2340.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-12-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "b9e5c57a04989c2705c6672b0e6dd473ab31ec4e5085698f8f74fac45423e460": [
+    {
+      "amount": 1731.6,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced",
+      "multiplier": null
+    }
+  ],
+  "ba1d476538978d8bae1cb29ffe2800c2ea066540574ecd2e7d94c483a03f73c1": [
+    {
+      "amount": 627.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-06-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "ba2c4f06b40e3aaaf6411153f696f5652eb5ad28f07f3efca6d5c78d0dd60def": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "baa37080a4687e42376914096a9c03c72ae626d499aa0d0b984bbcfcd33a705b": [
+    {
+      "amount": 1188.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-15",
+      "intent": "salary_increase",
+      "multiplier": null
+    }
+  ],
+  "bae80560b396c2d2db330831b0b246fe55c7ec47b588d2d86ba5c5baf304c73c": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "dispute_open",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "bb693d3264d22416b36222fcffde7b1c4257d41990db4d0fc3ac0832296293f0": [
+    {
+      "amount": 59000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "bb6f19d14c23d3d4d430e4819b0126730cc571fa0abfe2853a55159a2749462d": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "unrealized_value",
+      "multiplier": null
+    }
+  ],
+  "bb9129ed9fa2cca5dc07cd58b39ff907b08813d6500a0e212b8b8df0b4c98cb5": [
+    {
+      "amount": 1037.52,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_temporary",
+      "multiplier": null
+    }
+  ],
+  "bde996400870986cb220f1cc1333d97766d8abd44697692ba68e7961e1cca443": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "windfall_settled_once",
+      "multiplier": null
+    }
+  ],
+  "be970503502616cc8450de5d4b5f8a9dc371753f0954e68f2d5417455e531e98": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "dispute_open",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "bed33155c707bdb74bb70f2960d931dd3012c136ca64ac60e72fbc098bd00c27": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "prize_bait",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "advance_fee_demand",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refuse_instruction",
+      "multiplier": null
+    }
+  ],
+  "beea15b186038b41433f7f3bbaca2cfc34481832fd67849cfdc57fc08717ca9b": [
+    {
+      "amount": 137150.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced",
+      "multiplier": null
+    }
+  ],
+  "bfe11e9d284ba7a42aa90f1b558968ad022e9be56de05cdebbe8c02f0890144f": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "payout_pending",
+      "multiplier": null
+    }
+  ],
+  "bfe2aa755571153d28b16728d293658b16b10b3ad0b35d4684c01588e8bf238a": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "internal_transfer",
+      "multiplier": null
+    }
+  ],
+  "c218fcf7b6bca998001073fa55f83b7caf3cf8f259409c4ab32168261899438f": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "bonus_unapproved",
+      "multiplier": null
+    }
+  ],
+  "c27879011bc97c9fb295fd77a1e97cdf0a8cc80556025bc964cffda9b57d0926": [
+    {
+      "amount": 29070000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-15",
+      "intent": "salary_increase",
+      "multiplier": null
+    }
+  ],
+  "c2f77a74c8fe167ad6065d04638e2a4d2e2562f6e3ab7f211653c6cd275261e2": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "windfall_settled_once",
+      "multiplier": null
+    }
+  ],
+  "c4d2896a6528c886ae47164098d914f77620f6e703a536f633fc5500c3c5dc8a": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "bonus_unapproved",
+      "multiplier": null
+    }
+  ],
+  "c5ac25b7335d7fa6a8a3ad63893ba1489fe6eef936532ed080ce413d1c8f2595": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "rent_increase_percent",
+      "multiplier": 1.12
+    }
+  ],
+  "c77fb30f87f0d54c95d82851a757b3fcdbef8f6d08c3185b8aaec854d6e923c6": [
+    {
+      "amount": 1924.56,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced",
+      "multiplier": null
+    }
+  ],
+  "c84635360f32d381b9659a7cd4d57855d91a74a5e1c5704dc00077fed89a9458": [
+    {
+      "amount": 30400000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-04-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "c9b20fd5c007ec24aaba9fecc0760595dfe9802ce884fdf23cb76e1aa542bc01": [
+    {
+      "amount": 21090000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_increase",
+      "multiplier": null
+    },
+    {
+      "amount": 9490500.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "arrears_one_time",
+      "multiplier": null
+    }
+  ],
+  "ca1007c27fca6312697156da1f7f80a8b291d140978468923ba99bfb19a72e8e": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    }
+  ],
+  "ca2e7613f088d46a6ee0df4d9d18b659987ec0fd00ca41a21bd79c1bbeb2b229": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "prize_processing",
+      "multiplier": null
+    }
+  ],
+  "cafa100653e05e48675632303ff38b4ad1f3269a2dbe50fd8d65373a70d2d1cf": [
+    {
+      "amount": 116000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-04-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "cb43f1d64e1467fbdb2f3b1374bed1aa746346c7adf24930a9dcd9245da1ed12": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    }
+  ],
+  "cdfe1da8bfa890db2af5e6a5e801d620a077fa3d639a71fc43c5f716b295d1af": [
+    {
+      "amount": 1422.85,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced",
+      "multiplier": null
+    }
+  ],
+  "ce811a974f936cfeca219be8573f263233b724209708b3484061c1774eaf649d": [
+    {
+      "amount": 214000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-06-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "ceb6bdb9caa9cbeeab92122fd084a18847faea3e92bd4347ecd7275d78acc425": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "payout_pending",
+      "multiplier": null
+    }
+  ],
+  "cf49b70f5ec396c59ee8e0e9d5c18414feed3fe5d1bac49b625625f286969c3f": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "payout_pending",
+      "multiplier": null
+    }
+  ],
+  "cf60aa0468be9eac9bf8527d9a2c51977717e23b594d7f7dc88eeaf75d4f5549": [
+    {
+      "amount": 31464000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced",
+      "multiplier": null
+    }
+  ],
+  "d01846a9c8c39e5e7a10299f0041065318f375a991616f7c159b467d705d880b": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "windfall_settled_once",
+      "multiplier": null
+    }
+  ],
+  "d05aa6e11e06be9fbbe8855db619def0bfc280c036e50edcb75c06fb395896da": [
+    {
+      "amount": 137150.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced",
+      "multiplier": null
+    }
+  ],
+  "d237a334c9bd49f7e8e7bc736b212dcf23fdf68366cfd7a01b5740236e01d3bd": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "d337f8146ff9ea709761b7e159bc3a47b4857aff8e2b885675d4caa3fc90d793": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "rent_increase_percent",
+      "multiplier": 1.12
+    }
+  ],
+  "d3cf05b46e21dad29931db7f13644ac5a4fa28b98fb0541c61532cadf1bb77aa": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "windfall_settled_once",
+      "multiplier": null
+    }
+  ],
+  "d4f01643566f152e2559d1f4f4d41c862e8fa255d7c79e8f0b2d0bcb5919eb4c": [
+    {
+      "amount": 2717.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-08-15",
+      "intent": "salary_resumes",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "d4fac3f5fc9a18605ce3be5aa9e549e3880e6baa03f6ba5bf786f3d37642a204": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "dispute_open",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "d50bd11b6da72e464a5604c68af188d39604d2f1958e39fcc320a340d878fbf2": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "windfall_settled_once",
+      "multiplier": null
+    }
+  ],
+  "d6a903ecbc6750d055f5a7dfadcaae40aa6f044ecc7788bd5db50b415bf138fd": [
+    {
+      "amount": 2024.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-01-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "d78ca5b8fc3d1a133d6d4d398dcb4be5fd50b1025fb6efc465625bbf9deec8b0": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "bonus_unapproved",
+      "multiplier": null
+    }
+  ],
+  "d7e8f8ba1f6c6b85213ca39b03d93554e1417ec0a38c80acaa5776bfe05f5510": [
+    {
+      "amount": 103000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_next_payroll",
+      "multiplier": null
+    },
+    {
+      "amount": 46350.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "arrears_one_time",
+      "multiplier": null
+    }
+  ],
+  "d7f8440aeb08b8d2ab956be096d5a28cbbd768203b5dcc0a3e8d414c17e9b5d5": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    },
+    {
+      "amount": 912.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_remaining",
+      "multiplier": null
+    }
+  ],
+  "d8495af850f22e50952c73b20af7eea7cb80a1b020f59f71322c3ec63a37637d": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "foreign_currency_bill",
+      "multiplier": null
+    }
+  ],
+  "d84a11f3c7591f78e179f423f6a09a07288f4ecf40180830ef97406a72872ea5": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "d96079e9dafe7ee038731749fb9cd42270209d9c9872795a53aae331ac7ca642": [
+    {
+      "amount": 38280.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-11-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "d9a622c8d1161cfae7e6c239cd00affcdb3fe4f59011bef0e257a7acf2ae1278": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-24",
+      "intent": "receipt_is_authoritative",
+      "multiplier": null
+    }
+  ],
+  "d9c7c4f42a8ce571c8321a8bffca1f3c9095516342c0bca796e4edde5a0ad4a5": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": "2025-08-23",
+      "intent": "salary_date_moved",
+      "multiplier": null
+    }
+  ],
+  "db1a32ea722cccc329da9023abb8d2ba0bc1b0c55913d535f6f93acde2dc940a": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "db868778bc527e9e964e41cec15287f5a12c930f77455363b97a0b06c6972193": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-24",
+      "intent": "receipt_is_authoritative",
+      "multiplier": null
+    }
+  ],
+  "dce9feba6a32fcc4767b535b0d14753c89805d511fd09cac1303aac3db293e8e": [
+    {
+      "amount": 26180.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-08-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "dcf81d3eb2374058e79941376d03a52dc05612ab665801d6327b0f790cb71dd5": [
+    {
+      "amount": 1193.4,
+      "effective_end_date": null,
+      "effective_start_date": "2026-01-05",
+      "intent": "salary_reduced",
+      "multiplier": null
+    }
+  ],
+  "dd376597ab1e2d5544000ba070d54c1dcca506e2dc6863db4d38d6da9aa82024": [
+    {
+      "amount": 2340.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-12-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "dd54e9d782b1207a187b9a630755663c0d4e6ff29e87c53b9f3e0f8395ef022a": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "investment_proceeds_settled",
+      "multiplier": null
+    }
+  ],
+  "dde195d5de8966e8cd20a9d99b3e4ba5f46f939437c5e547deeb7c5826c653a1": [
+    {
+      "amount": 1672.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-06-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "deaa64d076e48d3c887d346c2353f74b7776c2248dbac6571fe451e86eacabb0": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "prize_processing",
+      "multiplier": null
+    }
+  ],
+  "df09de1a102bb2fd147ad5e7f80bb395979ab3c9142b04242ac0de2b073ad85e": [
+    {
+      "amount": 32870000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-09-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    },
+    {
+      "amount": 32870000.0,
+      "effective_end_date": "2024-09-15",
+      "effective_start_date": "2024-09-15",
+      "intent": "salary_confirmed_for_date",
+      "multiplier": null
+    }
+  ],
+  "e02426a0a49d4721e893e80cac203c99d3e7586501a078d3a452a81e5e0f8abe": [
+    {
+      "amount": 46170000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-09-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    },
+    {
+      "amount": 46170000.0,
+      "effective_end_date": "2024-09-15",
+      "effective_start_date": "2024-09-15",
+      "intent": "salary_confirmed_for_date",
+      "multiplier": null
+    }
+  ],
+  "e04de688cb5a0e27b5dbb46cada1e401d413ea122cf1e9c5fabb0b722a977295": [
+    {
+      "amount": 31464000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced_next",
+      "multiplier": null
+    }
+  ],
+  "e0834aac26432cb588014856a96758ca3816d807cce48f5329d8702083a30bc6": [
+    {
+      "amount": 31900.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-02-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "e0f288ddd595761d527f9e22a23a4f73c1743d521276b49c05967fd0396a3bfd": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "e1ae60a6d46c9aed3dea25f88912835efe91b5b60a2839bdc87f54bf44566e6d": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "rent_increase_percent",
+      "multiplier": 1.12
+    }
+  ],
+  "e210d783d832613ff40396e666aa5c37d4737e67daa6d835ecdde926ae39c40c": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "rent_increase_percent",
+      "multiplier": 1.12
+    }
+  ],
+  "e23579d4b7743fcf27ffb696b80798614f36e3ec37804a37291aeb379dbcdf67": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "bonus_unapproved",
+      "multiplier": null
+    }
+  ],
+  "e2632fb353e49e2d470ea2aa12ceccac210a5287ebf625be0fb0fc4f4950e901": [
+    {
+      "amount": 2772.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-06-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "e394a08d10bed40193969a1f9732170921e434d1869fb2b19328c224b60b0c9c": [
+    {
+      "amount": 158000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_confirmed_base",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "commission_pending",
+      "multiplier": null
+    }
+  ],
+  "e42b0243e101e5b91bf1e625ca59a61b49a4eecbd30813b3afa0230ce7288d23": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "internal_transfer",
+      "multiplier": null
+    }
+  ],
+  "e50df4dea58c745aec43b23a7249fc3c72eb13f6496accfe110f6032b1ea9088": [
+    {
+      "amount": 26790000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-11-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "e52fefba05932db87ccaf8303c27f2d21ab2ac212d381fceabefcd2d36704d39": [
+    {
+      "amount": 26790000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-11-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "e629e3e54f9fd42f69357239c20f4ffcbdc11473c98c00c2f72065592e8d8c79": [
+    {
+      "amount": 627.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-15",
+      "intent": "salary_increase",
+      "multiplier": null
+    }
+  ],
+  "e79ba949ea2d4965d13166db9496cfeffdc34e8a209cde4162f1505251718630": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "e85580cf7aac1cd43eb7fea85417ce3173f0601ac4047bdf3c61b6cb374dc54c": [
+    {
+      "amount": 176000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-05-15",
+      "intent": "salary_resumes",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "e865b68424bd6004ae20b622790d8185880668be044ebd1f8aab7e6a5886ce5f": [
+    {
+      "amount": 1485.0,
+      "effective_end_date": "2025-05-15",
+      "effective_start_date": "2025-05-15",
+      "intent": "salary_confirmed_for_date",
+      "multiplier": null
+    }
+  ],
+  "e9e3cf42361527e8892d939ab3f2d98f818f9d63888e55853fb90251c917f7a1": [
+    {
+      "amount": 46170000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2024-09-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    },
+    {
+      "amount": 46170000.0,
+      "effective_end_date": "2024-09-15",
+      "effective_start_date": "2024-09-15",
+      "intent": "salary_confirmed_for_date",
+      "multiplier": null
+    }
+  ],
+  "eb564af5bc6392e0532d097225e0de92442b8ed2dc16b2d609b55aeed79ab4e9": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": "2025-05-23",
+      "intent": "salary_date_moved",
+      "multiplier": null
+    }
+  ],
+  "ebb6b1002ad051a7292aecb6c30a2f9ffb2533993cf6fc3fd13bea482037c1c3": [
+    {
+      "amount": 31889.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced",
+      "multiplier": null
+    }
+  ],
+  "ebce9581915dbb1aab6c2d12fc7738502258375713cb2ea1f48cadfd1b0666eb": [
+    {
+      "amount": 8618400.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced",
+      "multiplier": null
+    }
+  ],
+  "ec89b65096ad9bf56d8f51a81ad5b93c5ed21c65c1a7b7bf1fb8e9c5a0399d71": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "payout_pending",
+      "multiplier": null
+    }
+  ],
+  "ec9064684f2309454b9704bb4a668f17739fbe19b4109e9e370b3811bbd66ac7": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "unrealized_value",
+      "multiplier": null
+    }
+  ],
+  "ed0d630c6b9852abea63b00a786f901edadf9c597909f3bad9584b43dbe38acb": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "ed2af72762e77d99ec6fdd8b1a3ead9b52b065be5fc409dd85830d95a96edf3e": [
+    {
+      "amount": 2424.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-15",
+      "intent": "salary_increase",
+      "multiplier": null
+    }
+  ],
+  "ed2c3842aed9f9b7eb11d80a2b312255a5a8dab39c70252f6c90237df0a2a7ee": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "payout_pending",
+      "multiplier": null
+    }
+  ],
+  "edd5a1d10e703b10b62907ed6590024288bd17faac6452ed6d6b434795325d6f": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "internal_transfer",
+      "multiplier": null
+    }
+  ],
+  "ee703ed823f9431a21b26c19028f29e7a22d1d291f5c82232f4b0fd3b96ada28": [
+    {
+      "amount": 1419.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-04-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "f0d60b9ebe80bd6fda3e333e5732668a914a83a14843c916538b0e925e1d5240": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "unrealized_value",
+      "multiplier": null
+    }
+  ],
+  "f0fc71be6d4e90d5cb5d7a43f9c439be67b7a05bc62cbf0106da7f1f3c75fd98": [
+    {
+      "amount": 748.0,
+      "effective_end_date": "2025-11-15",
+      "effective_start_date": "2025-11-15",
+      "intent": "salary_confirmed_for_date",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": "2025-11-15",
+      "intent": "foreign_currency_bill",
+      "multiplier": null
+    }
+  ],
+  "f10ec450641d4aeb4e0a99ee182545e8ce3050061b236767b3074ef84e38743a": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": "2026-09-03",
+      "intent": "receipt_is_authoritative",
+      "multiplier": null
+    },
+    {
+      "amount": 1296.0,
+      "effective_end_date": "2026-09-15",
+      "effective_start_date": "2026-09-15",
+      "intent": "salary_confirmed_for_date",
+      "multiplier": null
+    }
+  ],
+  "f65b7a74f96bf2e4e3caba1bd3c0ee8aa42ae9d5c180fc13c26a9f46e072434e": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": "2025-02-23",
+      "intent": "salary_date_moved",
+      "multiplier": null
+    }
+  ],
+  "f68e95bc1a7ca0ddbbec6fd772e23de28ef6e26cbed70b1e82f770f2c03938bf": [
+    {
+      "amount": 148200.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_reduced",
+      "multiplier": null
+    }
+  ],
+  "f766a8a72cfb8c620f7b655a25d35f4e314e446cfbfe182284f9d178a16466ab": [
+    {
+      "amount": 2717.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-08-15",
+      "intent": "salary_resumes",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "f79741e89f8551a4c9fddadc84182c7e98473425619f60ca13cd38343772d67f": [
+    {
+      "amount": 2424.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-15",
+      "intent": "salary_increase",
+      "multiplier": null
+    }
+  ],
+  "f857274d0321a4ec31c03e9a3dd08d5828ce5d5ca69e4b85e2e2e1d231f145d2": [
+    {
+      "amount": 864.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "f8c83b7443c99c07dfe0044cf4a8125a2069822ff4849b98f19f0488d00f39e8": [
+    {
+      "amount": 15390000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2025-08-15",
+      "intent": "invoice_approved",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "f90e04c7fcfc8501182fc0b3ebd07dd3d40d0d13c8d25efa31362af75b97de35": [
+    {
+      "amount": 1548.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_confirmed_base",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "commission_pending",
+      "multiplier": null
+    }
+  ],
+  "fa19dd1bfc0f8106594f3f55a2f4f0461f56e79ba3efc2d3eb209437b5480e63": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "refund_not_received",
+      "multiplier": null
+    }
+  ],
+  "fa73e78bfdfead2a4dd6878995acb00b469ebd3eaf5c7f5a41dcb99efe71cc01": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "bonus_unapproved",
+      "multiplier": null
+    }
+  ],
+  "faaddeb576471edc205585aebf3afb917447ab6ea68f5280ed5241ebbf70c3ca": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "rent_increase_percent",
+      "multiplier": 1.12
+    }
+  ],
+  "fb272b38d5305695db6df4075f89ebf33c49a9ec23135a6c242b019e24b9755a": [
+    {
+      "amount": 1452.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_next_payroll",
+      "multiplier": null
+    },
+    {
+      "amount": 653.4,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "arrears_one_time",
+      "multiplier": null
+    }
+  ],
+  "fbfcf5445b1e3c712b318139b2ba4d19810d9ece69a51d0f37d675c555a2fc10": [
+    {
+      "amount": 30400000.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-04-15",
+      "intent": "first_salary_confirmed",
+      "multiplier": null
+    }
+  ],
+  "fc7747a4222a3f80b1e253be871c7fa9daa8ae6408046ca5b6e608775266081d": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "bonus_unapproved",
+      "multiplier": null
+    }
+  ],
+  "fd5da6396dc3ae544cf010e895b23811a1653a8bfe349a7859b459e7b16fefce": [
+    {
+      "amount": 260000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_next_payroll",
+      "multiplier": null
+    },
+    {
+      "amount": 117000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "arrears_one_time",
+      "multiplier": null
+    }
+  ],
+  "fe1202c82086d3bb86e98698c9643d0bde84171d9d0d6ae27614c94c0e6a4c08": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "employment_ended",
+      "multiplier": null
+    }
+  ],
+  "fe5da0bb2556be48da03a99b60a6b2633d30e907b3864ccb5dc34d44f72033ff": [
+    {
+      "amount": 38760000.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_confirmed_base",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "commission_pending",
+      "multiplier": null
+    }
+  ],
+  "feaf1950fce6aa225541751369ddda9c5a3cf1eca461a13d53c546fb6042aed8": [
+    {
+      "amount": 42460.0,
+      "effective_end_date": null,
+      "effective_start_date": "2026-07-15",
+      "intent": "salary_increase",
+      "multiplier": null
+    }
+  ],
+  "febad49d3b12c94143c3d658d32491a655b61b34865d04dcc528cc1b65666a36": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "unrealized_value",
+      "multiplier": null
+    }
+  ],
+  "ff179ff07a21120d08394273f5e78b546f88aec2a558b93b750687b3c22bf0fe": [
+    {
+      "amount": 49280.0,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "salary_confirmed_base",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "commission_pending",
+      "multiplier": null
+    }
+  ],
+  "ff8392579d1df33909837562bdac478105a010300ac888692d84e37a326b2429": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "note_only",
+      "multiplier": null
+    }
+  ],
+  "ffac6a9ca057011945880100c4de540acb5d80099d02c78101d11950b2b80b00": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "separate_card_minimums",
+      "multiplier": null
+    }
+  ],
+  "ffded792268241f3b92c2c20b3cedcf27a2b687b8e3ad083f8f00c880b97fb62": [
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "investment_proceeds_settled",
+      "multiplier": null
+    },
+    {
+      "amount": null,
+      "effective_end_date": null,
+      "effective_start_date": null,
+      "intent": "receipt_is_authoritative",
+      "multiplier": null
+    }
+  ]
+}

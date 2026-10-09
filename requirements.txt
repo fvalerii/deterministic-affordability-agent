@@ -1,3 +1,6 @@
 pydantic==2.13.5
 anthropic>=0.40.0
 python-dotenv>=1.0.0
+langgraph>=1.2.0
+langchain-core>=1.6.0
+langchain-anthropic>=1.7.0

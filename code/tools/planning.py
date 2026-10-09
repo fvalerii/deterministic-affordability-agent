@@ -238,6 +238,7 @@ def _find_change_set(
                 payments=payments,
                 spending_changes=combination,
                 requested_amount=request.requested_amount,
+                apply_lifestyle_haircut=True,
             )
             if result.safe:
                 return combination
@@ -270,6 +271,7 @@ def build_full_payment_candidate(
         payments=payments,
         spending_changes=spending_changes,
         requested_amount=request.requested_amount,
+        apply_lifestyle_haircut=bool(spending_changes),
     )
     if not result.safe or not result.all_payments_completed:
         return None

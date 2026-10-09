@@ -101,11 +101,11 @@ class TestClaudeImageAmountExtractor(unittest.TestCase):
         self.assertEqual(result.content_hash, vision.sha256_digest(self.image_path))
         call = client.messages.calls[0]
         self.assertEqual(call["system"], vision.SYSTEM_PROMPT)
-        self.assertEqual(call["model"], vision.DEFAULT_MODEL)
+        self.assertEqual(call["model"], vision.resolve_vision_model())
         self.assertEqual(call["tools"], vision.RECEIPT_TOOLS)
         self.assertEqual(call["tool_choice"], vision.TOOL_CHOICE)
-        self.assertEqual(call["tool_choice"]["type"], "tool")
-        self.assertEqual(call["tool_choice"]["name"], vision.TOOL_NAME)
+        self.assertEqual(call["tool_choice"]["type"], "auto")
+        self.assertNotIn("name", call["tool_choice"])
 
     def test_sha256_cache_skips_a_second_api_call(self):
         with tempfile.TemporaryDirectory() as folder:

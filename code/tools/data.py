@@ -417,6 +417,15 @@ def load_dataset(dataset_dir: Path | str | None = None) -> Dataset:
             raise DatasetError(f"exchange_rates.csv: duplicate rate for {rate.key}")
         rate_index[rate.key] = rate
 
+    from tools.money import MissingRateError, stamp_home_amounts
+
+    try:
+        events = stamp_home_amounts(
+            events, {profile.user_id: profile for profile in profiles}, rate_index
+        )
+    except MissingRateError as error:
+        raise DatasetError(str(error)) from error
+
     return Dataset(
         paths=paths,
         fingerprint=_fingerprint(paths),
@@ -609,13 +618,10 @@ def check_dataset_integrity(dataset: Dataset) -> tuple[Finding, ...]:
         if not event.is_cash or event.amount is None:
             continue
         home = dataset.profiles[event.user_id].home_currency
-        if event.currency == home or event.settlement_date is None:
-            continue
-        if dataset.exchange_rate(event.settlement_date, event.currency, home) is None:
+        if event.home_amount is None:
             error(
                 "missing_rate",
-                f"{event.event_id}: no {event.currency}->{home} rate on "
-                f"{event.settlement_date}",
+                f"{event.event_id}: {event.currency} amount was not converted into {home}",
             )
 
     manifest = load_split_manifest(dataset.paths.splits_json)

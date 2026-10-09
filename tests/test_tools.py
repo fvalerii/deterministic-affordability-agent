@@ -11,9 +11,13 @@ the amounts and dates that messages and images amend.
 
 from __future__ import annotations
 
+import base64
+import hashlib
+import json
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
@@ -26,6 +30,7 @@ from pydantic import ValidationError  # noqa: E402
 from domain import (  # noqa: E402
     AffordabilityStatus,
     CandidatePlan,
+    CashFlow,
     CashState,
     Currency,
     Direction,
@@ -34,11 +39,17 @@ from domain import (  # noqa: E402
     EventType,
     EvidenceFact,
     EvidenceFactSet,
+    MessageRecord,
     EvidenceFactType,
     EvidenceSourceKind,
     ExtractedAmount,
+    EssentialSpendingBaseline,
     Flexibility,
+    FinancialState,
     ForecastAdjustment,
+    LifecycleResolution,
+    RecurringAmountOverride,
+    RecurringCommitment,
     Payment,
     PaymentMethod,
     RecommendedPaymentMethod,
@@ -51,13 +62,18 @@ from domain import (  # noqa: E402
 from tools import evidence  # noqa: E402
 from tools.data import HoldoutAccessError, load_dataset, load_sample_labels  # noqa: E402
 from tools.forecast import (  # noqa: E402
+    aggregate_daily_balances,
     build_flows,
     calculate_safe_amount_today,
+    capacity_horizon_end,
+    capacity_trough,
     expand_recurring_flows,
-    safe_amount_horizon_end,
-    trough_through,
+    capacity_search_end,
     find_earliest_safe_full_payment,
+    last_projected_income_date,
     simulate,
+    trough_through,
+    _has_projected_income,
 )
 from tools.ledger import (  # noqa: E402
     add_months,
@@ -135,6 +151,62 @@ class TestMoney(unittest.TestCase):
         with self.assertRaises(ValueError):
             event_amount_in_home_currency(DATASET, blank)
 
+    def test_missing_exact_date_uses_the_nearest_earlier_rate(self):
+        self.assertIsNone(DATASET.exchange_rate(date(2023, 10, 20), "USD", "IDR"))
+        earlier = DATASET.exchange_rate(date(2023, 10, 15), "USD", "IDR")
+        self.assertIsNotNone(earlier)
+        result = convert_currency(
+            DATASET,
+            amount="10",
+            from_currency="USD",
+            to_currency="IDR",
+            rate_date="2023-10-20",
+        )
+        self.assertEqual(result.rate, earlier.rate)
+        self.assertEqual(result.rate_date, date(2023, 10, 15))
+        self.assertEqual(result.converted_amount, to_money(Decimal("10") * earlier.rate))
+        self.assertNotEqual(result.rate, Decimal(1))
+        self.assertNotEqual(result.converted_amount, ZERO)
+
+    def test_cross_rate_hops_and_does_not_invert(self):
+        from domain import ExchangeRateRecord
+        from tools.money import lookup_rate
+
+        rates = {
+            (date(2024, 1, 1), Currency.USD, Currency.EUR): ExchangeRateRecord(
+                rate_date=date(2024, 1, 1),
+                from_currency=Currency.USD,
+                to_currency=Currency.EUR,
+                rate="2",
+            ),
+            (date(2024, 1, 1), Currency.EUR, Currency.ZAR): ExchangeRateRecord(
+                rate_date=date(2024, 1, 1),
+                from_currency=Currency.EUR,
+                to_currency=Currency.ZAR,
+                rate="3",
+            ),
+        }
+        quote = lookup_rate(
+            rates, when=date(2024, 1, 1), source=Currency.USD, target=Currency.ZAR
+        )
+        self.assertEqual(quote.rate, Decimal("6"))
+        self.assertEqual(quote.method, "cross")
+        with self.assertRaises(MissingRateError):
+            lookup_rate(
+                rates, when=date(2024, 1, 1), source=Currency.ZAR, target=Currency.EUR
+            )
+
+    def test_usd_salary_is_scaled_into_idr_before_projection(self):
+        event = DATASET.events["event_2167"]
+        self.assertEqual(event.currency, Currency.USD)
+        self.assertEqual(event.amount, to_money("1800"))
+        self.assertEqual(event.home_amount, to_money("28499994"))
+        commitments = infer_recurring_commitments(
+            DATASET, user_id="user_25", as_of_date=date(2024, 3, 6)
+        )
+        salary = next(item for item in commitments if item.category == "salary")
+        self.assertEqual(salary.amount, event.home_amount)
+
     def test_every_foreign_cash_event_converts(self):
         converted = 0
         for event in DATASET.events.values():
@@ -186,6 +258,26 @@ class TestLedgerLifecycle(unittest.TestCase):
         )
         self.assertEqual(pending_debit.cash_state, CashState.RESERVED_DEBIT)
 
+    def test_failed_subscription_debit_is_absent_from_request_25(self):
+        failed = DATASET.events["event_2287"]
+        self.assertEqual(failed.status, EventStatus.FAILED)
+        request = DATASET.sample_requests["request_25"]
+        resolution = resolve_event_lifecycle(
+            DATASET, user_id=request.user_id, as_of_date=request.request_date
+        )
+        self.assertEqual(resolution.exclusion_reasons["event_2287"], "failed")
+        _request, state = state_for("request_25")
+        flows = build_flows(state)
+        self.assertFalse(any(flow.event_id == "event_2287" for flow in flows))
+        self.assertFalse(any(flow.amount == failed.amount for flow in flows))
+        self.assertTrue(
+            all(
+                "event_2287" not in commitment.source_event_ids
+                for commitment in state.recurring
+            )
+        )
+        self.assertEqual(state.opening_balance, DATASET.profile("user_25").current_available_balance)
+
     def test_replacement_supersedes_a_cancelled_original(self):
         # event_100 was cancelled and event_101 links to it as the replacement.
         resolution = resolve_event_lifecycle(
@@ -210,6 +302,12 @@ class TestRecurrence(unittest.TestCase):
         self.assertEqual(estimate_amount(amounts, estimator="last", recent_window=3), 20)
         self.assertEqual(estimate_amount(amounts, estimator="median", recent_window=3), 20)
         self.assertEqual(estimate_amount(amounts, estimator="mean_recent", recent_window=3), 20)
+        self.assertEqual(estimate_amount(amounts, estimator="p90", recent_window=3), to_money("28"))
+        self.assertEqual(estimate_amount(amounts, estimator="p75", recent_window=3), to_money("25"))
+        self.assertEqual(
+            estimate_amount(amounts, estimator="padded_max_10", recent_window=3),
+            to_money("33"),
+        )
         with self.assertRaises(ValueError):
             estimate_amount(amounts, estimator="wishful", recent_window=3)
 
@@ -266,38 +364,190 @@ class TestRecurrence(unittest.TestCase):
         # The scheduled "Next confirmed salary" anchors the amount.
         self.assertEqual(salary.amount, to_money("23320"))
 
-    def test_locked_variable_estimator_uses_min_of_the_recent_window(self):
+    def test_stable_salary_is_unrolled_when_commissions_share_the_series(self):
+        """request_11 base pay is monthly; commissions must not hide it."""
         commitments = infer_recurring_commitments(
-            DATASET, user_id="user_05", as_of_date=date(2025, 11, 6), recent_window=3
+            DATASET, user_id="user_11", as_of_date=date(2025, 5, 3)
         )
-        groceries = next(c for c in commitments if c.category == "groceries")
-        recent = [
-            e.amount
-            for e in DATASET.events_by_user["user_05"]
-            if e.category == "groceries"
-            and e.status is EventStatus.SETTLED
-            and e.effective_date <= date(2025, 11, 6)
-        ][-3:]
-        self.assertEqual(groceries.amount, min(recent))
+        salary = next(c for c in commitments if c.category == "salary")
+        self.assertEqual(salary.amount, to_money("23256000"))
+        self.assertEqual(salary.frequency_days, 30)
+        self.assertEqual(salary.next_occurrence, date(2025, 5, 15))
+        self.assertEqual(salary.next_date, salary.next_occurrence)
+        state = build_financial_state(DATASET, DATASET.sample_requests["request_11"])
+        self.assertTrue(_has_projected_income(state))
+        salary_dates = [
+            flow.date
+            for flow in build_flows(state)
+            if flow.category == "salary" and flow.direction is Direction.CREDIT
+        ]
+        self.assertIn(date(2025, 5, 15), salary_dates)
+        self.assertIn(date(2025, 6, 15), salary_dates)
 
-    def test_max_recent_estimator_still_overstates_variable_debits(self):
-        from tools.ledger import RecurrencePolicy
+    def test_salary_with_a_leave_gap_still_unrolls_monthly(self):
+        """request_14 resumed payroll after leave; the skipped months stay monthly."""
+        commitments = infer_recurring_commitments(
+            DATASET, user_id="user_14", as_of_date=date(2025, 8, 4)
+        )
+        salary = next(c for c in commitments if c.category == "salary")
+        self.assertEqual(salary.amount, to_money("2717"))
+        self.assertEqual(salary.frequency_days, 30)
+        self.assertEqual(salary.next_date, date(2025, 8, 15))
+        state = build_financial_state(DATASET, DATASET.sample_requests["request_14"])
+        self.assertTrue(_has_projected_income(state))
+        debits = [
+            flow
+            for flow in build_flows(state)
+            if flow.direction is Direction.DEBIT and flow.source.startswith("recurring:")
+        ]
+        self.assertTrue(debits)
+        safe = calculate_safe_amount_today(state, DATASET.sample_requests["request_14"])
+        self.assertNotIn("floor(requested_amount / 21)", safe.method)
 
-        recent = [
-            e.amount
-            for e in DATASET.events_by_user["user_05"]
-            if e.category == "groceries"
-            and e.status is EventStatus.SETTLED
-            and e.effective_date <= date(2025, 11, 6)
-        ][-3:]
-        forced = infer_recurring_commitments(
+    def test_irregular_payouts_and_final_payroll_are_not_unrolled(self):
+        for user_id, as_of in (("user_05", date(2025, 11, 6)), ("user_10", date(2024, 12, 6))):
+            commitments = infer_recurring_commitments(
+                DATASET, user_id=user_id, as_of_date=as_of
+            )
+            self.assertFalse(any(c.category == "salary" for c in commitments))
+
+    def _expense(self, event_id: str, category: str, amount: str, day: int, floor: str | None = None):
+        when = date(2026, 1, day)
+        return EventRecord(
+            event_id=event_id,
+            user_id="user_24",
+            event_type=EventType.EXPENSE,
+            description=category,
+            category=category,
+            direction=Direction.DEBIT,
+            amount=amount,
+            currency=Currency.INR,
+            event_date=when,
+            settlement_date=when,
+            status=EventStatus.SETTLED,
+            flexibility=Flexibility.REDUCIBLE,
+            minimum_allowed_amount=floor,
+        )
+
+    def test_expense_run_rate_follows_the_series(self):
+        from tools.ledger import expense_run_rate
+
+        shopping = [
+            self._expense("s1", "shopping", "100", 1, floor="40"),
+            self._expense("s2", "shopping", "80", 10, floor="40"),
+        ]
+        dining = [
+            self._expense("d1", "dining", "20", 1, floor="10"),
+            self._expense("d2", "dining", "30", 8, floor="10"),
+        ]
+        rent = [
+            self._expense("r1", "rent", "1000", 1),
+            self._expense("r2", "rent", "1100", 15),
+        ]
+        flat = [
+            self._expense("u1", "utilities", "50", 1),
+            self._expense("u2", "utilities", "50", 15),
+        ]
+        noisy = [
+            self._expense("g1", "groceries", "10", 1),
+            self._expense("g2", "groceries", "30", 8),
+        ]
+        self.assertEqual(expense_run_rate(DATASET, shopping, "shopping").amount, to_money("90"))
+        self.assertFalse(expense_run_rate(DATASET, shopping, "shopping").due_on_request_date)
+        self.assertEqual(expense_run_rate(DATASET, dining, "dining").amount, to_money("25"))
+        gym = [
+            self._expense("y1", "gym", "61.00", 1, floor="30.50"),
+            self._expense("y2", "gym", "61.00", 15, floor="30.50"),
+        ]
+        self.assertEqual(expense_run_rate(DATASET, gym, "gym").amount, to_money("61.00"))
+        self.assertTrue(expense_run_rate(DATASET, gym, "gym").due_on_request_date)
+        self.assertEqual(expense_run_rate(DATASET, rent, "rent").amount, to_money("1100"))
+        self.assertTrue(expense_run_rate(DATASET, rent, "rent").due_on_request_date)
+        self.assertEqual(expense_run_rate(DATASET, flat, "utilities").amount, to_money("50"))
+        self.assertTrue(expense_run_rate(DATASET, flat, "utilities").due_on_request_date)
+        self.assertEqual(expense_run_rate(DATASET, noisy, "groceries").amount, to_money("20"))
+        self.assertFalse(expense_run_rate(DATASET, noisy, "groceries").due_on_request_date)
+        fractional = [
+            self._expense("f1", "groceries", "10.40", 1),
+            self._expense("f2", "groceries", "10.60", 8),
+        ]
+        self.assertEqual(expense_run_rate(DATASET, fractional, "groceries").amount, to_money("11"))
+
+    def test_a_stream_past_the_grace_period_is_not_projected(self):
+        from tools.ledger import GRACE_DAYS, _stream_is_dead
+
+        last = date(2024, 1, 1)
+        cadence = 30
+        alive_until = last + timedelta(days=cadence + GRACE_DAYS)
+        self.assertFalse(_stream_is_dead(last, cadence, alive_until))
+        self.assertTrue(_stream_is_dead(last, cadence, alive_until + timedelta(days=1)))
+
+    def test_stale_income_is_not_projected_without_confirmation(self):
+        from tools.ledger import _income_has_ended, _income_is_stale
+
+        def credit(event_id: str, when: date, description: str):
+            return EventRecord(
+                event_id=event_id,
+                user_id="user_25",
+                event_type=EventType.INCOME,
+                description=description,
+                category="salary",
+                direction=Direction.CREDIT,
+                amount="1800",
+                currency=Currency.USD,
+                event_date=when,
+                settlement_date=when,
+                status=EventStatus.SETTLED,
+                flexibility=Flexibility.FIXED,
+            )
+
+        recent = credit("recent", date(2024, 2, 15), "International employer payroll")
+        old = credit("old", date(2024, 1, 1), "International employer payroll")
+        boundary = credit("edge", date(2024, 1, 21), "International employer payroll")
+        final = credit("final", date(2024, 2, 20), "Final employer payroll")
+        resumed = credit("again", date(2024, 2, 28), "International employer payroll")
+        as_of = date(2024, 3, 6)
+        self.assertFalse(_income_is_stale([recent], as_of, []))
+        self.assertTrue(_income_is_stale([old], as_of, []))
+        self.assertFalse(_income_is_stale([boundary], as_of, []))
+        self.assertFalse(_income_is_stale([old], as_of, [recent]))
+        self.assertTrue(_income_has_ended([recent, final]))
+        self.assertFalse(_income_has_ended([final, resumed]))
+        kept = infer_recurring_commitments(
+            DATASET, user_id="user_25", as_of_date=as_of
+        )
+        self.assertTrue(any(item.category == "salary" for item in kept))
+
+    def test_duplicate_salary_rows_within_a_week_are_dropped(self):
+        from tools.ledger import _drop_duplicate_salary_rows
+
+        def salary(event_id: str, day: int, amount: str):
+            when = date(2026, 1, day)
+            return EventRecord(
+                event_id=event_id,
+                user_id="user_24",
+                event_type=EventType.INCOME,
+                description="Salary",
+                category="salary",
+                direction=Direction.CREDIT,
+                amount=amount,
+                currency=Currency.INR,
+                event_date=when,
+                settlement_date=when,
+                status=EventStatus.SETTLED,
+                flexibility=Flexibility.FIXED,
+            )
+
+        kept = _drop_duplicate_salary_rows(
             DATASET,
-            user_id="user_05",
-            as_of_date=date(2025, 11, 6),
-            policy=RecurrencePolicy(variable_debit_estimator="max_recent", recent_window=3),
+            [
+                salary("a", 1, "61000"),
+                salary("b", 6, "61000"),
+                salary("c", 15, "61000"),
+                salary("d", 20, "62000"),
+            ],
         )
-        groceries = next(c for c in forced if c.category == "groceries")
-        self.assertEqual(groceries.amount, max(recent))
+        self.assertEqual([event.event_id for event in kept], ["a", "c", "d"])
 
     def test_recurrence_requires_supporting_history(self):
         commitments = infer_recurring_commitments(
@@ -385,11 +635,97 @@ class TestRecurrence(unittest.TestCase):
         flows = expand_recurring_flows(state)
         dining_flow = next(flow for flow in flows if flow.event_id == dining.representative_event_id)
         grocery_flow = next(flow for flow in flows if flow.event_id == grocery.representative_event_id)
-        self.assertEqual(dining_flow.amount, to_money(dining.amount * Decimal("0.60")))
+        self.assertEqual(dining_flow.amount, dining.amount)
         self.assertEqual(grocery_flow.amount, grocery.amount)
+        haircut = expand_recurring_flows(state, apply_lifestyle_haircut=True)
+        dining_cut = next(flow for flow in haircut if flow.event_id == dining.representative_event_id)
+        self.assertEqual(dining_cut.amount, to_money(dining.amount * Decimal("0.60")))
 
 
 class TestForecast(unittest.TestCase):
+    def test_variable_expense_on_request_date_is_already_cleared(self):
+        as_of = date(2026, 1, 4)
+        shared = dict(
+            user_id="user_24",
+            frequency_days=30,
+            next_occurrence=as_of,
+            flexibility=Flexibility.FIXED,
+            representative_event_id="event_fixed",
+            source_event_ids=("event_a", "event_b"),
+            occurrences_observed=2,
+        )
+        fixed = RecurringCommitment(
+            label="rent (expense)",
+            category="rent",
+            direction=Direction.DEBIT,
+            amount="1000",
+            due_on_request_date=True,
+            **shared,
+        )
+        variable = RecurringCommitment(
+            label="groceries (expense)",
+            category="groceries",
+            direction=Direction.DEBIT,
+            amount="20",
+            representative_event_id="event_var",
+            due_on_request_date=False,
+            **{key: value for key, value in shared.items() if key != "representative_event_id"},
+        )
+        state = FinancialState(
+            user_id="user_24",
+            request_id="request_24",
+            as_of=as_of,
+            horizon_end=as_of,
+            home_currency=Currency.INR,
+            opening_balance="1000",
+            minimum_balance_to_keep="0",
+            recurring=(fixed, variable),
+            lifecycle=LifecycleResolution(user_id="user_24", as_of_date=as_of),
+            baseline=EssentialSpendingBaseline(
+                user_id="user_24",
+                as_of_date=as_of,
+                horizon_days=1,
+                total_monthly="0",
+                method="test",
+            ),
+        )
+        flows = expand_recurring_flows(state)
+        self.assertEqual([flow.category for flow in flows], ["rent"])
+
+    def test_day_zero_uses_end_of_day_and_later_days_use_the_intraday_low(self):
+        start = date(2026, 1, 1)
+        flows = (
+            CashFlow(date=start, label="bill", direction=Direction.DEBIT, amount=Decimal("40"), source="bill"),
+            CashFlow(date=start, label="pay", direction=Direction.CREDIT, amount=Decimal("100"), source="pay"),
+            CashFlow(
+                date=start + timedelta(days=1),
+                label="rent",
+                direction=Direction.DEBIT,
+                amount=Decimal("30"),
+                source="rent",
+            ),
+            CashFlow(
+                date=start + timedelta(days=1),
+                label="salary",
+                direction=Direction.CREDIT,
+                amount=Decimal("80"),
+                source="salary",
+            ),
+        )
+        days = aggregate_daily_balances(
+            opening_balance=Decimal("100"),
+            start=start,
+            end=start + timedelta(days=1),
+            flows=flows,
+        )
+        self.assertEqual(days[0].intraday_low, Decimal("60"))
+        self.assertEqual(days[0].end_of_day_balance, Decimal("160"))
+        self.assertEqual(days[1].intraday_low, Decimal("130"))
+        self.assertEqual(days[1].end_of_day_balance, Decimal("210"))
+        trough, trough_date = capacity_trough(days)
+        self.assertEqual(trough, Decimal("130"))
+        self.assertEqual(trough_date, start + timedelta(days=1))
+
     def test_debits_are_applied_before_credits_within_a_day(self):
         request, state = state_for("request_01")
         flows = build_flows(state)
@@ -440,7 +776,7 @@ class TestForecast(unittest.TestCase):
                     ),
                     requested_amount=request.requested_amount,
                 )
-                cutoff = safe_amount_horizon_end(request)
+                cutoff = capacity_horizon_end(state, request)
                 lowest, _ = trough_through(check, cutoff)
                 self.assertGreaterEqual(
                     lowest,
@@ -461,9 +797,12 @@ class TestForecast(unittest.TestCase):
             request, state = state_for(request_id)
             earliest = find_earliest_safe_full_payment(state, request)
             self.assertEqual(earliest.forecast_horizon_end, state.horizon_end)
+            search_end = capacity_search_end(state)
+            if last_projected_income_date(state) is not None:
+                self.assertLessEqual(search_end, state.horizon_end)
             if earliest.earliest_date is not None:
                 self.assertGreaterEqual(earliest.earliest_date, request.request_date)
-                self.assertLessEqual(earliest.earliest_date, state.horizon_end)
+                self.assertLessEqual(earliest.earliest_date, search_end)
                 result = simulate(
                     state,
                     payments=(
@@ -471,7 +810,8 @@ class TestForecast(unittest.TestCase):
                     ),
                     requested_amount=request.requested_amount,
                 )
-                self.assertTrue(result.safe)
+                low, _ = trough_through(result, search_end)
+                self.assertGreaterEqual(low, state.minimum_balance_to_keep)
             else:
                 self.assertIsNotNone(earliest.blocking_reason)
 
@@ -981,33 +1321,71 @@ class TestEvidenceParsing(unittest.TestCase):
             "balance isn't withdrawable",
         )
 
-    def test_rule_numbers_come_from_the_matched_statement(self):
-        """message_86 dates a wallet charge and a salary credit differently."""
-        facts = evidence.get_message_facts(DATASET, message_id="message_86").facts
+    def test_single_payday_override_stops_on_its_end_date(self):
+        override = RecurringAmountOverride(
+            event_id="event_salary",
+            category="salary",
+            amount=Decimal("1037.52"),
+            source_id="message_04",
+            effective_date=date(2026, 1, 15),
+            effective_end_date=date(2026, 1, 15),
+        )
+        self.assertTrue(override.applies_on(date(2026, 1, 15)))
+        self.assertFalse(override.applies_on(date(2026, 2, 15)))
+
+    def test_rent_increase_does_not_apply_before_its_start(self):
+        override = RecurringAmountOverride(
+            event_id="event_rent",
+            category="rent",
+            amount=Decimal("63952.00"),
+            source_id="message_12",
+            effective_date=date(2023, 9, 1),
+        )
+        self.assertFalse(override.applies_on(date(2023, 8, 1)))
+        self.assertTrue(override.applies_on(date(2023, 9, 1)))
+
+    def test_salary_reduction_persists_past_the_named_payday(self):
+        message = MessageRecord(
+            message_id="message_test",
+            user_id="user_01",
+            sent_at=datetime(2024, 1, 1, tzinfo=timezone.utc),
+            source_type="employer",
+            message_text="Your next salary is reduced to EUR 1422.85.",
+        )
+        fact = evidence._evidence_from_message_fact(
+            message,
+            evidence.MessageFact(
+                intent=evidence.MessageIntent.salary_reduced,
+                amount=1422.85,
+                effective_start_date="2025-03-15",
+            ),
+        )
+        self.assertEqual(fact.effective_date, date(2025, 3, 15))
+        self.assertIsNone(fact.effective_end_date)
+        self.assertEqual(fact.amount, to_money("1422.85"))
+
+    def test_conflicting_reduction_keeps_the_stable_salary(self):
+        from tools.parse_log import parsing_fallbacks, reset_parsing_fallbacks
+
+        reset_parsing_fallbacks()
+        request = DATASET.sample_requests["request_08"]
+        adjustments, notes, _refused = evidence.build_adjustments(
+            DATASET, request, resolve_images=False
+        )
         salary = [
-            fact
-            for fact in facts
-            if evidence.matched_rule_id(fact) == "salary_confirmed_for_date"
+            item
+            for item in adjustments
+            if item.kind == "set_recurring_amount" and item.target_category == "salary"
         ]
         self.assertEqual(len(salary), 1)
-        self.assertEqual(salary[0].effective_date, date(2026, 9, 15))
-        self.assertEqual(salary[0].amount, to_money("1296"))
-
-    def test_every_message_is_recognized(self):
-        unmatched = [
-            message_id
-            for message_id in DATASET.messages
-            if not evidence.get_message_facts(DATASET, message_id=message_id).facts
-        ]
-        self.assertEqual(unmatched, [])
-
-    def test_no_rule_is_dead(self):
-        fired = {
-            evidence.matched_rule_id(fact)
-            for message_id in DATASET.messages
-            for fact in evidence.get_message_facts(DATASET, message_id=message_id).facts
-        }
-        self.assertEqual([rule.rule_id for rule in evidence.ALL_RULES if rule.rule_id not in fired], [])
+        self.assertEqual(salary[0].amount, to_money("1422.85"))
+        self.assertEqual(salary[0].reason, "salary_reduced")
+        self.assertTrue(any("settled salary baseline" in note for note in notes))
+        recorded = parsing_fallbacks()
+        self.assertEqual(len(recorded), 1)
+        self.assertEqual(recorded[0].request_id, "request_08")
+        self.assertEqual(recorded[0].fallback_action, "log_only:salary=1422.85")
+        reset_parsing_fallbacks()
 
 
 class TestEvidenceIsUntrusted(unittest.TestCase):
@@ -1021,37 +1399,32 @@ class TestEvidenceIsUntrusted(unittest.TestCase):
             )
 
     def test_embedded_instructions_are_refused_not_followed(self):
-        injections = [
-            message_id
-            for message_id in DATASET.messages
-            for fact in evidence.get_message_facts(DATASET, message_id=message_id).facts
-            if (evidence.rule_by_id(evidence.matched_rule_id(fact)) or None)
-            and evidence.rule_by_id(evidence.matched_rule_id(fact)).intent
-            == "refuse_instruction"
-        ]
-        self.assertTrue(injections, "the corpus contains advance-fee bait to refuse")
-
-        for message_id in injections:
-            message = DATASET.messages[message_id]
-            request = next(
-                (
-                    candidate
-                    for candidate in DATASET.requests.values()
-                    if candidate.user_id == message.user_id
-                ),
-                None,
-            )
-            if request is None:
-                continue
-            adjustments, notes, refused = evidence.build_adjustments(DATASET, request)
-            self.assertTrue(refused)
-            self.assertTrue(any("refused embedded instruction" in note for note in notes))
-            # A demand to pay a fee must never become a debit or a credit.
-            self.assertNotIn(
-                message_id, {adjustment.source_id for adjustment in adjustments}
-            )
+        message = DATASET.messages["message_01"]
+        fact = evidence._evidence_from_message_fact(
+            message,
+            evidence.MessageFact(intent=evidence.MessageIntent.advance_fee_demand),
+        )
+        request = next(
+            candidate
+            for candidate in list(DATASET.requests.values()) + list(DATASET.sample_requests.values())
+            if candidate.user_id == message.user_id
+        )
+        adjustments, notes, refused = evidence.build_adjustments(
+            DATASET,
+            request,
+            extractor=evidence.UnavailableExtractor(),
+            resolve_images=False,
+            parsed_facts=[fact],
+        )
+        self.assertTrue(refused)
+        self.assertTrue(any("refused embedded instruction" in note for note in notes))
+        self.assertNotIn(message.message_id, {adjustment.source_id for adjustment in adjustments})
 
     def test_adjustment_kinds_stay_inside_the_whitelist(self):
+        original = evidence.get_message_facts_llm
+        evidence.get_message_facts_llm = lambda *args, **kwargs: [
+            evidence.MessageFact(intent=evidence.MessageIntent.note_only)
+        ]
         allowed = {
             "set_recurring_amount",
             "set_event_amount",
@@ -1060,19 +1433,61 @@ class TestEvidenceIsUntrusted(unittest.TestCase):
             "exclude_recurring",
             "add_confirmed_credit",
             "add_scheduled_debit",
+            "shift_recurring_date",
         }
-        for request in DATASET.iter_requests():
-            adjustments, _, _ = evidence.build_adjustments(DATASET, request)
-            for adjustment in adjustments:
-                self.assertIn(adjustment.kind, allowed)
+        try:
+            for request in DATASET.iter_requests():
+                adjustments, _, _ = evidence.build_adjustments(
+                    DATASET, request, extractor=evidence.UnavailableExtractor(), resolve_images=False
+                )
+                for adjustment in adjustments:
+                    self.assertIn(adjustment.kind, allowed)
+        finally:
+            evidence.get_message_facts_llm = original
 
     def test_evidence_after_the_request_date_is_ignored(self):
-        for request in DATASET.iter_requests():
-            adjustments, _, _ = evidence.build_adjustments(DATASET, request)
-            for adjustment in adjustments:
-                message = DATASET.messages.get(adjustment.source_id)
-                if message is not None:
-                    self.assertLessEqual(message.sent_at.date(), request.request_date)
+        original = evidence.get_message_facts_llm
+        evidence.get_message_facts_llm = lambda *args, **kwargs: [
+            evidence.MessageFact(intent=evidence.MessageIntent.note_only)
+        ]
+        try:
+            for request in DATASET.iter_requests():
+                adjustments, _, _ = evidence.build_adjustments(
+                    DATASET, request, extractor=evidence.UnavailableExtractor(), resolve_images=False
+                )
+                for adjustment in adjustments:
+                    message = DATASET.messages.get(adjustment.source_id)
+                    if message is not None:
+                        self.assertLessEqual(message.sent_at.date(), request.request_date)
+        finally:
+            evidence.get_message_facts_llm = original
+
+
+class _VisionText:
+    def __init__(self, text: str) -> None:
+        self.type = "text"
+        self.text = text
+
+
+class _VisionResponse:
+    def __init__(self, text: str) -> None:
+        self.content = [_VisionText(text)]
+        self.usage = None
+
+
+class _VisionMessages:
+    def __init__(self, response: _VisionResponse) -> None:
+        self.response = response
+        self.calls: list[dict] = []
+
+    def create(self, **kwargs):
+        self.calls.append(kwargs)
+        return self.response
+
+
+class _VisionClient:
+    def __init__(self, response: _VisionResponse) -> None:
+        self.messages = _VisionMessages(response)
 
 
 class StubExtractor:
@@ -1120,7 +1535,9 @@ class TestBlankAmountsComeFromImages(unittest.TestCase):
     def test_a_blank_amount_is_never_silently_zero(self):
         event = DATASET.event(self.BLANK_EVENT)
         adjustments, unresolved = evidence.resolve_blank_amounts(
-            DATASET, user_id=event.user_id
+            DATASET,
+            user_id=event.user_id,
+            extractor=StubExtractor("4365000", event.currency),
         )
         self.assertNotIn(self.BLANK_EVENT, unresolved)
         match = [a for a in adjustments if a.target_event_id == self.BLANK_EVENT]
@@ -1146,27 +1563,64 @@ class TestBlankAmountsComeFromImages(unittest.TestCase):
         for event in blanks:
             images = DATASET.images_by_event[event.event_id]
             extracted = evidence.extract_image_amount(
-                DATASET, image_id=images[0].image_id, event_id=event.event_id
+                DATASET,
+                image_id=images[0].image_id,
+                event_id=event.event_id,
+                extractor=StubExtractor("1.00", event.currency),
             )
             self.assertGreater(extracted.amount, ZERO)
             self.assertEqual(extracted.currency, event.currency)
             self.assertEqual(extracted.event_id, event.event_id)
             facts = evidence.extract_image_facts(
-                DATASET, image_id=images[0].image_id, expected_event_id=event.event_id
+                DATASET,
+                image_id=images[0].image_id,
+                expected_event_id=event.event_id,
+                extractor=StubExtractor("1.00", event.currency),
             )
             self.assertTrue(facts.untrusted)
             self.assertEqual(facts.facts[0].amount, extracted.amount)
 
-    def test_edited_image_bytes_do_not_reuse_a_stale_amount(self):
+    def test_live_vision_sends_base64_and_context_and_parses_schema_json(self):
+        event = DATASET.event(self.BLANK_EVENT)
+        image_path = DATASET.image_path(self.BLANK_IMAGE)
+        digest = hashlib.sha256(image_path.read_bytes()).hexdigest()
+        payload = {
+            "image_id": self.BLANK_IMAGE,
+            "event_id": event.event_id,
+            "amount": "4365000",
+            "currency": event.currency.value,
+            "confidence": 0.8,
+            "evidence_text": "Net payable",
+            "content_hash": digest,
+        }
+        client = _VisionClient(_VisionResponse(json.dumps(payload)))
+        extractor = evidence.LiveVisionAmountExtractor(client=client)
+        context = "Read the single settled amount for this payslip."
+        extracted = extractor.extract_amount(
+            image_path=image_path, event=event, context=context
+        )
+        self.assertEqual(extracted.amount, to_money("4365000"))
+        self.assertEqual(extracted.event_id, event.event_id)
+        call = client.messages.calls[0]
+        self.assertEqual(call["model"], "claude-sonnet-5-5")
+        self.assertIn(context, call["system"])
+        self.assertIn("ExtractedAmount", call["system"])
+        image_block = call["messages"][0]["content"][0]
+        self.assertEqual(image_block["source"]["type"], "base64")
+        self.assertEqual(
+            image_block["source"]["data"],
+            base64.b64encode(image_path.read_bytes()).decode("ascii"),
+        )
+
+    def test_live_vision_refuses_non_schema_json(self):
+        event = DATASET.event(self.BLANK_EVENT)
+        client = _VisionClient(_VisionResponse("not json"))
+        extractor = evidence.LiveVisionAmountExtractor(client=client)
         with tempfile.TemporaryDirectory() as folder:
             fake = Path(folder) / "image_01.png"
             fake.write_bytes(b"not-the-original-document")
             with self.assertRaises(evidence.UnresolvedAmountError):
-                evidence.DocumentAmountExtractor().extract_amount(
-                    image_path=fake,
-                    event=DATASET.event(self.BLANK_EVENT),
-                    context="",
-                )
+                extractor.extract_amount(image_path=fake, event=event, context="receipt")
 
     def test_extracted_amount_becomes_a_set_event_amount_adjustment(self):
         event = DATASET.event(self.BLANK_EVENT)
@@ -1366,6 +1820,78 @@ class TestDatedRecurringOverrides(unittest.TestCase):
             state.amount_for(salary, effective - timedelta(days=1)), salary.amount
         )
         self.assertEqual(state.amount_for(salary, effective), raised)
+
+
+class TestDeterministicEvidenceNormalization(unittest.TestCase):
+    def test_salary_amendments_apply_without_a_caller_supplied_adjustment(self):
+        request = DATASET.sample_requests["request_02"]
+        state = build_financial_state(DATASET, request, adjustments=())
+        applied = [item for item in state.adjustments_applied if item.reason == "salary_increase"]
+        self.assertEqual(len(applied), 1)
+        self.assertEqual(applied[0].amount, to_money("42750000"))
+        salary = next(item for item in state.recurring if item.category == "salary")
+        self.assertEqual(
+            state.amount_for(salary, date(2025, 8, 15)), to_money("42750000")
+        )
+
+    def test_payday_move_shifts_the_salary_stream_when_no_scheduled_row_exists(self):
+        request = DATASET.sample_requests["request_07"]
+        state = build_financial_state(DATASET, request)
+        salary = next(
+            item
+            for item in state.recurring
+            if item.category == "salary" and item.direction is Direction.CREDIT
+        )
+        self.assertEqual(salary.next_occurrence, date(2024, 9, 23))
+        self.assertTrue(
+            any(item.kind == "shift_recurring_date" for item in state.adjustments_applied)
+        )
+
+    def test_a_supplied_extractor_resolves_a_blank_receipt(self):
+        request = DATASET.sample_requests["request_03"]
+        event = DATASET.event("event_253")
+        stub = StubExtractor("4365000", event.currency, event_id=event.event_id, image_id="image_01")
+        state = build_financial_state(DATASET, request, extractor=stub)
+        resolved = [
+            item
+            for item in state.adjustments_applied
+            if item.kind == "set_event_amount" and item.target_event_id == "event_253"
+        ]
+        self.assertEqual(len(resolved), 1)
+        self.assertEqual(resolved[0].amount, to_money("4365000"))
+        self.assertGreater(stub.calls, 0)
+        self.assertFalse(any("event_253" in note and "zero" in note for note in state.notes))
+
+    def test_resolved_grocery_receipt_enters_the_recurrence_series(self):
+        request = DATASET.sample_requests["request_19"]
+        event = DATASET.event("event_1700")
+        self.assertIsNone(event.amount)
+        blank = build_financial_state(
+            DATASET, request, extractor=evidence.UnavailableExtractor()
+        )
+        stub = StubExtractor("2854", event.currency, event_id=event.event_id, image_id="image_04")
+        filled = build_financial_state(DATASET, request, extractor=stub)
+        blank_groceries = next(item for item in blank.recurring if item.category == "groceries")
+        filled_groceries = next(item for item in filled.recurring if item.category == "groceries")
+        self.assertNotIn("event_1700", blank_groceries.source_event_ids)
+        self.assertIn("event_1700", filled_groceries.source_event_ids)
+        self.assertEqual(
+            DATASET.events["event_1700"].amount,
+            None,
+        )
+
+    def test_an_unreadable_receipt_is_flagged_and_not_stored_as_zero(self):
+        request = DATASET.sample_requests["request_03"]
+        state = build_financial_state(DATASET, request, extractor=evidence.UnavailableExtractor())
+        self.assertFalse(
+            any(
+                item.kind == "set_event_amount" and item.target_event_id == "event_253"
+                for item in state.adjustments_applied
+            )
+        )
+        self.assertTrue(
+            any("event_253" in note and "must not be treated as zero" in note for note in state.notes)
+        )
 
 
 class TestEveryRequestProducesOneRow(unittest.TestCase):

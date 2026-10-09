@@ -1,0 +1,3311 @@
+{
+  "summary": {
+    "rows": 25,
+    "field_hits": 113,
+    "field_total": 150,
+    "field_level_accuracy": 0.7533333333333333,
+    "per_field": {
+      "amount_safe_to_pay": {
+        "hits": 6,
+        "accuracy": 0.24
+      },
+      "affordability_status": {
+        "hits": 21,
+        "accuracy": 0.84
+      },
+      "recommended_payment_method": {
+        "hits": 22,
+        "accuracy": 0.88
+      },
+      "payment_plan": {
+        "hits": 22,
+        "accuracy": 0.88
+      },
+      "earliest_date_for_full_payment": {
+        "hits": 20,
+        "accuracy": 0.8
+      },
+      "spending_changes_needed": {
+        "hits": 22,
+        "accuracy": 0.88
+      }
+    },
+    "completed_rows": 25,
+    "completion_rate": 1.0,
+    "rows_with_rejections": 17,
+    "validation_recovery_rows": 17,
+    "validation_recovery_rate": 0.68,
+    "explanation_hits": 23
+  },
+  "rows": [
+    {
+      "request_id": "request_01",
+      "completed": true,
+      "exception": null,
+      "is_complete": true,
+      "rejection_count": 0,
+      "validation_recovery": false,
+      "fields": {
+        "amount_safe_to_pay": {
+          "expected": "25256",
+          "actual": "25256",
+          "pass": true
+        },
+        "affordability_status": {
+          "expected": "affordable_now",
+          "actual": "affordable_now",
+          "pass": true
+        },
+        "recommended_payment_method": {
+          "expected": "full_payment",
+          "actual": "full_payment",
+          "pass": true
+        },
+        "payment_plan": {
+          "expected": "2024-03-03:25256",
+          "actual": "2024-03-03:25256",
+          "pass": true
+        },
+        "earliest_date_for_full_payment": {
+          "expected": "2024-03-03",
+          "actual": "2024-03-03",
+          "pass": true
+        },
+        "spending_changes_needed": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "decision_explanation": {
+          "expected": "Pay ZAR 25,256 today. This leaves at least ZAR 18,000 available over the next 90 days.",
+          "actual": "Paying the full 25256 on 2024-03-03 is affordable now with no spending changes, so your regular expenses stay covered. This protects your priorities of education and debt_repayment.",
+          "pass": true,
+          "keywords": [
+            "pay",
+            "zar",
+            "today",
+            "next",
+            "days"
+          ],
+          "matched": [
+            "pay"
+          ]
+        }
+      },
+      "output": {
+        "amount_safe_to_pay": "25256",
+        "affordability_status": "affordable_now",
+        "recommended_payment_method": "full_payment",
+        "payment_plan": "2024-03-03:25256",
+        "earliest_date_for_full_payment": "2024-03-03",
+        "spending_changes_needed": "none",
+        "decision_explanation": "Paying the full 25256 on 2024-03-03 is affordable now with no spending changes, so your regular expenses stay covered. This protects your priorities of education and debt_repayment."
+      },
+      "trace": [
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "list_available_evidence"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "list_available_evidence",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "run_ledger_forecast"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "run_ledger_forecast",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "evaluate_candidate_plan"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "evaluate_candidate_plan",
+          "status": "PASSED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "ACCEPTED"
+        }
+      ]
+    },
+    {
+      "request_id": "request_02",
+      "completed": true,
+      "exception": null,
+      "is_complete": true,
+      "rejection_count": 1,
+      "validation_recovery": true,
+      "fields": {
+        "amount_safe_to_pay": {
+          "expected": "17229139.2",
+          "actual": "16933070.16",
+          "pass": false
+        },
+        "affordability_status": {
+          "expected": "affordable_with_plan",
+          "actual": "affordable_with_plan",
+          "pass": true
+        },
+        "recommended_payment_method": {
+          "expected": "installments",
+          "actual": "installments",
+          "pass": true
+        },
+        "payment_plan": {
+          "expected": "2025-08-08:15952906.67|2025-09-07:15952906.67|2025-10-07:15952906.67",
+          "actual": "2025-08-08:15952906.67|2025-09-07:15952906.67|2025-10-07:15952906.67",
+          "pass": true
+        },
+        "earliest_date_for_full_payment": {
+          "expected": "2025-09-15",
+          "actual": "2025-09-15",
+          "pass": true
+        },
+        "spending_changes_needed": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "decision_explanation": {
+          "expected": "Use 3 installments of IDR 15,952,906.67, starting 8 August 2025. This leaves at least IDR 29,158,400 available.",
+          "actual": "Paying the full trip now would put upcoming bills at risk, so I recommend three installments of 15952906.67 on 2025-08-08, 2025-09-07 and 2025-10-07. This supports your financial priorities of education and family_support, and no spending changes are needed.",
+          "pass": true,
+          "keywords": [
+            "use",
+            "installments",
+            "idr",
+            "starting",
+            "august"
+          ],
+          "matched": [
+            "installments"
+          ]
+        }
+      },
+      "output": {
+        "amount_safe_to_pay": "16933070.16",
+        "affordability_status": "affordable_with_plan",
+        "recommended_payment_method": "installments",
+        "payment_plan": "2025-08-08:15952906.67|2025-09-07:15952906.67|2025-10-07:15952906.67",
+        "earliest_date_for_full_payment": "2025-09-15",
+        "spending_changes_needed": "none",
+        "decision_explanation": "Paying the full trip now would put upcoming bills at risk, so I recommend three installments of 15952906.67 on 2025-08-08, 2025-09-07 and 2025-10-07. This supports your financial priorities of education and family_support, and no spending changes are needed."
+      },
+      "trace": [
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "list_available_evidence"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "list_available_evidence",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "read_message_facts"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "read_message_facts",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "run_ledger_forecast"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "run_ledger_forecast",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "evaluate_candidate_plan"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "evaluate_candidate_plan",
+          "status": "PASSED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "REJECTED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "ACCEPTED"
+        }
+      ]
+    },
+    {
+      "request_id": "request_03",
+      "completed": true,
+      "exception": null,
+      "is_complete": true,
+      "rejection_count": 0,
+      "validation_recovery": false,
+      "fields": {
+        "amount_safe_to_pay": {
+          "expected": "873000",
+          "actual": "993779.45",
+          "pass": false
+        },
+        "affordability_status": {
+          "expected": "affordable_later",
+          "actual": "affordable_later",
+          "pass": true
+        },
+        "recommended_payment_method": {
+          "expected": "wait",
+          "actual": "wait",
+          "pass": true
+        },
+        "payment_plan": {
+          "expected": "2019-11-15:5491000",
+          "actual": "2019-11-15:5491000",
+          "pass": true
+        },
+        "earliest_date_for_full_payment": {
+          "expected": "2019-11-15",
+          "actual": "2019-11-15",
+          "pass": true
+        },
+        "spending_changes_needed": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "decision_explanation": {
+          "expected": "Pay IDR 5,491,000 in full on 15 November 2019. Paying earlier would take the balance below the IDR 2,668,700 minimum.",
+          "actual": "Waiting and paying the full 5491000 on 2019-11-15 fits your desired completion date and requires no spending changes. Paying later keeps your retirement_investment and emergency_savings priorities intact.",
+          "pass": true,
+          "keywords": [
+            "pay",
+            "idr",
+            "full",
+            "november",
+            "paying",
+            "earlier",
+            "take",
+            "balance",
+            "below",
+            "minimum"
+          ],
+          "matched": [
+            "pay",
+            "full",
+            "paying"
+          ]
+        }
+      },
+      "output": {
+        "amount_safe_to_pay": "993779.45",
+        "affordability_status": "affordable_later",
+        "recommended_payment_method": "wait",
+        "payment_plan": "2019-11-15:5491000",
+        "earliest_date_for_full_payment": "2019-11-15",
+        "spending_changes_needed": "none",
+        "decision_explanation": "Waiting and paying the full 5491000 on 2019-11-15 fits your desired completion date and requires no spending changes. Paying later keeps your retirement_investment and emergency_savings priorities intact."
+      },
+      "trace": [
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "list_available_evidence"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "list_available_evidence",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "read_message_facts",
+            "extract_image_amount"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "read_message_facts",
+          "status": null
+        },
+        {
+          "role": "tool",
+          "name": "extract_image_amount",
+          "status": "RESOLVED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "run_ledger_forecast"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "run_ledger_forecast",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "evaluate_candidate_plan"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "evaluate_candidate_plan",
+          "status": "PASSED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "ACCEPTED"
+        }
+      ]
+    },
+    {
+      "request_id": "request_04",
+      "completed": true,
+      "exception": null,
+      "is_complete": true,
+      "rejection_count": 1,
+      "validation_recovery": true,
+      "fields": {
+        "amount_safe_to_pay": {
+          "expected": "8401800",
+          "actual": "9109090.4",
+          "pass": false
+        },
+        "affordability_status": {
+          "expected": "affordable_later",
+          "actual": "affordable_later",
+          "pass": true
+        },
+        "recommended_payment_method": {
+          "expected": "wait",
+          "actual": "wait",
+          "pass": true
+        },
+        "payment_plan": {
+          "expected": "2024-06-15:12693000",
+          "actual": "2024-06-15:12693000",
+          "pass": true
+        },
+        "earliest_date_for_full_payment": {
+          "expected": "2024-06-15",
+          "actual": "2024-06-15",
+          "pass": true
+        },
+        "spending_changes_needed": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "decision_explanation": {
+          "expected": "Wait until 15 June 2024, then pay IDR 12,693,000 in full. Paying sooner would put the IDR 30,686,600 minimum at risk.",
+          "actual": "Sending the money now would not leave enough room for your upcoming expenses. Waiting and paying the full 12693000 on 2024-06-15 is affordable with no spending changes. This protects your education and emergency_savings priorities.",
+          "pass": true,
+          "keywords": [
+            "wait",
+            "until",
+            "june",
+            "pay",
+            "idr",
+            "full",
+            "paying",
+            "sooner",
+            "put",
+            "minimum",
+            "risk"
+          ],
+          "matched": [
+            "wait",
+            "pay",
+            "full",
+            "paying"
+          ]
+        }
+      },
+      "output": {
+        "amount_safe_to_pay": "9109090.4",
+        "affordability_status": "affordable_later",
+        "recommended_payment_method": "wait",
+        "payment_plan": "2024-06-15:12693000",
+        "earliest_date_for_full_payment": "2024-06-15",
+        "spending_changes_needed": "none",
+        "decision_explanation": "Sending the money now would not leave enough room for your upcoming expenses. Waiting and paying the full 12693000 on 2024-06-15 is affordable with no spending changes. This protects your education and emergency_savings priorities."
+      },
+      "trace": [
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "list_available_evidence"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "list_available_evidence",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "read_message_facts"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "read_message_facts",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "run_ledger_forecast"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "run_ledger_forecast",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "evaluate_candidate_plan"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "evaluate_candidate_plan",
+          "status": "PASSED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "REJECTED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "ACCEPTED"
+        }
+      ]
+    },
+    {
+      "request_id": "request_05",
+      "completed": true,
+      "exception": null,
+      "is_complete": true,
+      "rejection_count": 1,
+      "validation_recovery": true,
+      "fields": {
+        "amount_safe_to_pay": {
+          "expected": "737",
+          "actual": "737",
+          "pass": true
+        },
+        "affordability_status": {
+          "expected": "not_affordable",
+          "actual": "not_affordable",
+          "pass": true
+        },
+        "recommended_payment_method": {
+          "expected": "not_recommended",
+          "actual": "not_recommended",
+          "pass": true
+        },
+        "payment_plan": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "earliest_date_for_full_payment": {
+          "expected": "",
+          "actual": "",
+          "pass": true
+        },
+        "spending_changes_needed": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "decision_explanation": {
+          "expected": "Do not make this payment by 12 January 2026. None of the available options keeps the ZAR 13,100 minimum protected.",
+          "actual": "No safe full, partial or installment payment was found for this extra repayment without putting upcoming bills at risk. Holding off protects your healthcare and family_support priorities, so no payment is recommended.",
+          "pass": true,
+          "keywords": [
+            "make",
+            "payment",
+            "january",
+            "none",
+            "options",
+            "keeps",
+            "zar",
+            "minimum",
+            "protected"
+          ],
+          "matched": [
+            "payment"
+          ]
+        }
+      },
+      "output": {
+        "amount_safe_to_pay": "737",
+        "affordability_status": "not_affordable",
+        "recommended_payment_method": "not_recommended",
+        "payment_plan": "none",
+        "earliest_date_for_full_payment": "",
+        "spending_changes_needed": "none",
+        "decision_explanation": "No safe full, partial or installment payment was found for this extra repayment without putting upcoming bills at risk. Holding off protects your healthcare and family_support priorities, so no payment is recommended."
+      },
+      "trace": [
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "list_available_evidence"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "list_available_evidence",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "run_ledger_forecast"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "run_ledger_forecast",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "evaluate_candidate_plan"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "evaluate_candidate_plan",
+          "status": "PASSED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "REJECTED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "ACCEPTED"
+        }
+      ]
+    },
+    {
+      "request_id": "request_06",
+      "completed": true,
+      "exception": null,
+      "is_complete": true,
+      "rejection_count": 1,
+      "validation_recovery": true,
+      "fields": {
+        "amount_safe_to_pay": {
+          "expected": "603.3",
+          "actual": "519.44",
+          "pass": false
+        },
+        "affordability_status": {
+          "expected": "affordable_with_plan",
+          "actual": "not_affordable",
+          "pass": false
+        },
+        "recommended_payment_method": {
+          "expected": "full_payment",
+          "actual": "not_recommended",
+          "pass": false
+        },
+        "payment_plan": {
+          "expected": "2026-01-03:620.40",
+          "actual": "none",
+          "pass": false
+        },
+        "earliest_date_for_full_payment": {
+          "expected": "2026-01-15",
+          "actual": "2026-02-15",
+          "pass": false
+        },
+        "spending_changes_needed": {
+          "expected": "stop:event_476",
+          "actual": "none",
+          "pass": false
+        },
+        "decision_explanation": {
+          "expected": "Stop the family streaming plan, then pay EUR 620.40 today. This leaves at least EUR 800 available.",
+          "actual": "Investing the requested amount in time is not affordable without cutting into the balance you want to keep, so no payment is recommended now. This protects your emergency_savings priority.",
+          "pass": true,
+          "keywords": [
+            "stop",
+            "family",
+            "streaming",
+            "plan",
+            "pay",
+            "eur",
+            "today"
+          ],
+          "matched": [
+            "pay"
+          ]
+        }
+      },
+      "output": {
+        "amount_safe_to_pay": "519.44",
+        "affordability_status": "not_affordable",
+        "recommended_payment_method": "not_recommended",
+        "payment_plan": "none",
+        "earliest_date_for_full_payment": "2026-02-15",
+        "spending_changes_needed": "none",
+        "decision_explanation": "Investing the requested amount in time is not affordable without cutting into the balance you want to keep, so no payment is recommended now. This protects your emergency_savings priority."
+      },
+      "trace": [
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "list_available_evidence"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "list_available_evidence",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "read_message_facts"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "read_message_facts",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "run_ledger_forecast"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "run_ledger_forecast",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "evaluate_candidate_plan"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "evaluate_candidate_plan",
+          "status": "PASSED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "REJECTED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "ACCEPTED"
+        }
+      ]
+    },
+    {
+      "request_id": "request_07",
+      "completed": true,
+      "exception": null,
+      "is_complete": true,
+      "rejection_count": 1,
+      "validation_recovery": true,
+      "fields": {
+        "amount_safe_to_pay": {
+          "expected": "87170.56",
+          "actual": "86817.99",
+          "pass": false
+        },
+        "affordability_status": {
+          "expected": "affordable_with_plan",
+          "actual": "affordable_with_plan",
+          "pass": true
+        },
+        "recommended_payment_method": {
+          "expected": "installments",
+          "actual": "installments",
+          "pass": true
+        },
+        "payment_plan": {
+          "expected": "2024-09-12:68432|2024-10-10:68432|2024-11-07:68432",
+          "actual": "2024-09-12:68432|2024-10-10:68432|2024-11-07:68432",
+          "pass": true
+        },
+        "earliest_date_for_full_payment": {
+          "expected": "2024-10-23",
+          "actual": "2024-10-23",
+          "pass": true
+        },
+        "spending_changes_needed": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "decision_explanation": {
+          "expected": "Use 3 installments of INR 68,432, starting 12 September 2024. This leaves at least INR 93,000 available.",
+          "actual": "Paying the rental deposit in three installments of 68432 on 2024-09-12, 2024-10-10 and 2024-11-07 fits your cash position. It supports your debt_repayment and emergency_savings priorities, and no spending changes are needed.",
+          "pass": true,
+          "keywords": [
+            "use",
+            "installments",
+            "inr",
+            "starting",
+            "september"
+          ],
+          "matched": [
+            "installments"
+          ]
+        }
+      },
+      "output": {
+        "amount_safe_to_pay": "86817.99",
+        "affordability_status": "affordable_with_plan",
+        "recommended_payment_method": "installments",
+        "payment_plan": "2024-09-12:68432|2024-10-10:68432|2024-11-07:68432",
+        "earliest_date_for_full_payment": "2024-10-23",
+        "spending_changes_needed": "none",
+        "decision_explanation": "Paying the rental deposit in three installments of 68432 on 2024-09-12, 2024-10-10 and 2024-11-07 fits your cash position. It supports your debt_repayment and emergency_savings priorities, and no spending changes are needed."
+      },
+      "trace": [
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "list_available_evidence"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "list_available_evidence",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "read_message_facts"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "read_message_facts",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "run_ledger_forecast"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "run_ledger_forecast",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "evaluate_candidate_plan"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "evaluate_candidate_plan",
+          "status": "PASSED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "REJECTED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "ACCEPTED"
+        }
+      ]
+    },
+    {
+      "request_id": "request_08",
+      "completed": true,
+      "exception": null,
+      "is_complete": true,
+      "rejection_count": 0,
+      "validation_recovery": false,
+      "fields": {
+        "amount_safe_to_pay": {
+          "expected": "284.57",
+          "actual": "285.57",
+          "pass": false
+        },
+        "affordability_status": {
+          "expected": "affordable_later",
+          "actual": "affordable_later",
+          "pass": true
+        },
+        "recommended_payment_method": {
+          "expected": "wait",
+          "actual": "wait",
+          "pass": true
+        },
+        "payment_plan": {
+          "expected": "2025-04-15:996.60",
+          "actual": "2025-04-15:996.60",
+          "pass": true
+        },
+        "earliest_date_for_full_payment": {
+          "expected": "2025-04-15",
+          "actual": "2025-04-15",
+          "pass": true
+        },
+        "spending_changes_needed": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "decision_explanation": {
+          "expected": "Pay EUR 996.60 in full on 15 April 2025. Paying earlier would take the balance below the EUR 800 minimum.",
+          "actual": "Paying the full repair now would not leave enough room for essentials, so wait and pay the full 996.60 on 2025-04-15. This protects your education and debt_repayment priorities, and no spending changes are needed.",
+          "pass": true,
+          "keywords": [
+            "pay",
+            "eur",
+            "full",
+            "april",
+            "paying",
+            "earlier",
+            "take",
+            "balance",
+            "below",
+            "minimum"
+          ],
+          "matched": [
+            "pay",
+            "full",
+            "paying"
+          ]
+        }
+      },
+      "output": {
+        "amount_safe_to_pay": "285.57",
+        "affordability_status": "affordable_later",
+        "recommended_payment_method": "wait",
+        "payment_plan": "2025-04-15:996.60",
+        "earliest_date_for_full_payment": "2025-04-15",
+        "spending_changes_needed": "none",
+        "decision_explanation": "Paying the full repair now would not leave enough room for essentials, so wait and pay the full 996.60 on 2025-04-15. This protects your education and debt_repayment priorities, and no spending changes are needed."
+      },
+      "trace": [
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "list_available_evidence"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "list_available_evidence",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "read_message_facts"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "read_message_facts",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "run_ledger_forecast"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "run_ledger_forecast",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "evaluate_candidate_plan"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "evaluate_candidate_plan",
+          "status": "PASSED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "ACCEPTED"
+        }
+      ]
+    },
+    {
+      "request_id": "request_09",
+      "completed": true,
+      "exception": null,
+      "is_complete": true,
+      "rejection_count": 0,
+      "validation_recovery": false,
+      "fields": {
+        "amount_safe_to_pay": {
+          "expected": "166.61",
+          "actual": "166.61",
+          "pass": true
+        },
+        "affordability_status": {
+          "expected": "affordable_now",
+          "actual": "affordable_now",
+          "pass": true
+        },
+        "recommended_payment_method": {
+          "expected": "full_payment",
+          "actual": "full_payment",
+          "pass": true
+        },
+        "payment_plan": {
+          "expected": "2026-07-04:166.61",
+          "actual": "2026-07-04:166.61",
+          "pass": true
+        },
+        "earliest_date_for_full_payment": {
+          "expected": "2026-07-04",
+          "actual": "2026-07-04",
+          "pass": true
+        },
+        "spending_changes_needed": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "decision_explanation": {
+          "expected": "Pay EUR 166.61 today. This keeps the EUR 600 minimum available over the next 90 days.",
+          "actual": "Paying the full membership fee of 166.61 on 2026-07-04 is affordable now and needs no spending changes. It keeps your retirement_investment and emergency_savings priorities on track, so there is no need to wait.",
+          "pass": true,
+          "keywords": [
+            "pay",
+            "eur",
+            "today",
+            "keeps",
+            "minimum",
+            "next",
+            "days"
+          ],
+          "matched": [
+            "pay",
+            "keeps"
+          ]
+        }
+      },
+      "output": {
+        "amount_safe_to_pay": "166.61",
+        "affordability_status": "affordable_now",
+        "recommended_payment_method": "full_payment",
+        "payment_plan": "2026-07-04:166.61",
+        "earliest_date_for_full_payment": "2026-07-04",
+        "spending_changes_needed": "none",
+        "decision_explanation": "Paying the full membership fee of 166.61 on 2026-07-04 is affordable now and needs no spending changes. It keeps your retirement_investment and emergency_savings priorities on track, so there is no need to wait."
+      },
+      "trace": [
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "list_available_evidence"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "list_available_evidence",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "run_ledger_forecast"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "run_ledger_forecast",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "evaluate_candidate_plan"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "evaluate_candidate_plan",
+          "status": "PASSED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "ACCEPTED"
+        }
+      ]
+    },
+    {
+      "request_id": "request_10",
+      "completed": true,
+      "exception": null,
+      "is_complete": true,
+      "rejection_count": 1,
+      "validation_recovery": true,
+      "fields": {
+        "amount_safe_to_pay": {
+          "expected": "12700",
+          "actual": "12700",
+          "pass": true
+        },
+        "affordability_status": {
+          "expected": "not_affordable",
+          "actual": "not_affordable",
+          "pass": true
+        },
+        "recommended_payment_method": {
+          "expected": "not_recommended",
+          "actual": "not_recommended",
+          "pass": true
+        },
+        "payment_plan": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "earliest_date_for_full_payment": {
+          "expected": "",
+          "actual": "",
+          "pass": true
+        },
+        "spending_changes_needed": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "decision_explanation": {
+          "expected": "Do not make this payment by 10 February 2025. None of the available options keeps the INR 225,400 minimum protected.",
+          "actual": "No safe payment plan was found for this laptop purchase, so paying is not recommended. This protects your priorities of education and emergency_savings. Only 12700 is safe to pay today.",
+          "pass": true,
+          "keywords": [
+            "make",
+            "payment",
+            "february",
+            "none",
+            "options",
+            "keeps",
+            "inr",
+            "minimum",
+            "protected"
+          ],
+          "matched": [
+            "payment"
+          ]
+        }
+      },
+      "output": {
+        "amount_safe_to_pay": "12700",
+        "affordability_status": "not_affordable",
+        "recommended_payment_method": "not_recommended",
+        "payment_plan": "none",
+        "earliest_date_for_full_payment": "",
+        "spending_changes_needed": "none",
+        "decision_explanation": "No safe payment plan was found for this laptop purchase, so paying is not recommended. This protects your priorities of education and emergency_savings. Only 12700 is safe to pay today."
+      },
+      "trace": [
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "list_available_evidence"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "list_available_evidence",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "read_message_facts"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "read_message_facts",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "run_ledger_forecast"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "run_ledger_forecast",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "evaluate_candidate_plan"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "evaluate_candidate_plan",
+          "status": "PASSED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "REJECTED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "ACCEPTED"
+        }
+      ]
+    },
+    {
+      "request_id": "request_11",
+      "completed": true,
+      "exception": null,
+      "is_complete": true,
+      "rejection_count": 1,
+      "validation_recovery": true,
+      "fields": {
+        "amount_safe_to_pay": {
+          "expected": "12510645",
+          "actual": "12361007.9",
+          "pass": false
+        },
+        "affordability_status": {
+          "expected": "affordable_with_plan",
+          "actual": "affordable_with_plan",
+          "pass": true
+        },
+        "recommended_payment_method": {
+          "expected": "full_payment",
+          "actual": "full_payment",
+          "pass": true
+        },
+        "payment_plan": {
+          "expected": "2025-05-03:13110000",
+          "actual": "2025-05-03:13110000",
+          "pass": true
+        },
+        "earliest_date_for_full_payment": {
+          "expected": "2025-07-15",
+          "actual": "2025-05-15",
+          "pass": false
+        },
+        "spending_changes_needed": {
+          "expected": "reduce_to:event_989:665950",
+          "actual": "reduce_to:event_989:665950|stop:event_949",
+          "pass": false
+        },
+        "decision_explanation": {
+          "expected": "Reduce the weekend food delivery to IDR 665,950, then pay IDR 13,110,000 today. This leaves at least IDR 34,140,600 available.",
+          "actual": "Pay the full 13110000 on 2025-05-03, with the listed spending changes: reduce one dining or entertainment item and stop cloud storage. This supports your priorities of education and family_support, because education spending stays protected and the family trip is paid in full.",
+          "pass": true,
+          "keywords": [
+            "reduce",
+            "weekend",
+            "food",
+            "delivery",
+            "idr",
+            "pay",
+            "today"
+          ],
+          "matched": [
+            "reduce",
+            "pay"
+          ]
+        }
+      },
+      "output": {
+        "amount_safe_to_pay": "12361007.9",
+        "affordability_status": "affordable_with_plan",
+        "recommended_payment_method": "full_payment",
+        "payment_plan": "2025-05-03:13110000",
+        "earliest_date_for_full_payment": "2025-05-15",
+        "spending_changes_needed": "reduce_to:event_989:665950|stop:event_949",
+        "decision_explanation": "Pay the full 13110000 on 2025-05-03, with the listed spending changes: reduce one dining or entertainment item and stop cloud storage. This supports your priorities of education and family_support, because education spending stays protected and the family trip is paid in full."
+      },
+      "trace": [
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "list_available_evidence"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "list_available_evidence",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "read_message_facts"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "read_message_facts",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "run_ledger_forecast"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "run_ledger_forecast",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "evaluate_candidate_plan"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "evaluate_candidate_plan",
+          "status": "PASSED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "REJECTED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "ACCEPTED"
+        }
+      ]
+    },
+    {
+      "request_id": "request_12",
+      "completed": true,
+      "exception": null,
+      "is_complete": true,
+      "rejection_count": 1,
+      "validation_recovery": true,
+      "fields": {
+        "amount_safe_to_pay": {
+          "expected": "65164",
+          "actual": "65164",
+          "pass": true
+        },
+        "affordability_status": {
+          "expected": "affordable_with_plan",
+          "actual": "affordable_with_plan",
+          "pass": true
+        },
+        "recommended_payment_method": {
+          "expected": "installments",
+          "actual": "installments",
+          "pass": true
+        },
+        "payment_plan": {
+          "expected": "2026-04-19:22590.19|2026-05-20:22590.19|2026-06-20:22590.19",
+          "actual": "2026-04-19:22590.19|2026-05-20:22590.19|2026-06-20:22590.19",
+          "pass": true
+        },
+        "earliest_date_for_full_payment": {
+          "expected": "2026-04-05",
+          "actual": "2026-04-05",
+          "pass": true
+        },
+        "spending_changes_needed": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "decision_explanation": {
+          "expected": "Use 3 installments of ZAR 22,590.19, starting 19 April 2026. This leaves at least ZAR 43,200 available.",
+          "actual": "Paying the course in installments of 22590.19 on 2026-04-19, 2026-05-20 and 2026-06-20 covers the 65164 cost by the desired completion date. It needs no spending changes and protects the retirement_investment priority.",
+          "pass": true,
+          "keywords": [
+            "use",
+            "installments",
+            "zar",
+            "starting",
+            "april"
+          ],
+          "matched": [
+            "installments"
+          ]
+        }
+      },
+      "output": {
+        "amount_safe_to_pay": "65164",
+        "affordability_status": "affordable_with_plan",
+        "recommended_payment_method": "installments",
+        "payment_plan": "2026-04-19:22590.19|2026-05-20:22590.19|2026-06-20:22590.19",
+        "earliest_date_for_full_payment": "2026-04-05",
+        "spending_changes_needed": "none",
+        "decision_explanation": "Paying the course in installments of 22590.19 on 2026-04-19, 2026-05-20 and 2026-06-20 covers the 65164 cost by the desired completion date. It needs no spending changes and protects the retirement_investment priority."
+      },
+      "trace": [
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "list_available_evidence"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "list_available_evidence",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "read_message_facts"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "read_message_facts",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "run_ledger_forecast"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "run_ledger_forecast",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "evaluate_candidate_plan"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "evaluate_candidate_plan",
+          "status": "PASSED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "REJECTED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "ACCEPTED"
+        }
+      ]
+    },
+    {
+      "request_id": "request_13",
+      "completed": true,
+      "exception": null,
+      "is_complete": true,
+      "rejection_count": 0,
+      "validation_recovery": false,
+      "fields": {
+        "amount_safe_to_pay": {
+          "expected": "433.4",
+          "actual": "460.9",
+          "pass": false
+        },
+        "affordability_status": {
+          "expected": "affordable_later",
+          "actual": "affordable_later",
+          "pass": true
+        },
+        "recommended_payment_method": {
+          "expected": "wait",
+          "actual": "wait",
+          "pass": true
+        },
+        "payment_plan": {
+          "expected": "2024-05-15:941.60",
+          "actual": "2024-05-15:941.60",
+          "pass": true
+        },
+        "earliest_date_for_full_payment": {
+          "expected": "2024-05-15",
+          "actual": "2024-05-15",
+          "pass": true
+        },
+        "spending_changes_needed": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "decision_explanation": {
+          "expected": "Pay EUR 941.60 in full on 15 May 2024. Paying earlier would take the balance below the EUR 1,300 minimum.",
+          "actual": "Waiting and paying the full 941.60 on 2024-05-15 fits your full_payment preference and protects your education and emergency_savings priorities. No spending changes are needed.",
+          "pass": true,
+          "keywords": [
+            "pay",
+            "eur",
+            "full",
+            "may",
+            "paying",
+            "earlier",
+            "take",
+            "balance",
+            "below",
+            "minimum"
+          ],
+          "matched": [
+            "pay",
+            "full",
+            "paying"
+          ]
+        }
+      },
+      "output": {
+        "amount_safe_to_pay": "460.9",
+        "affordability_status": "affordable_later",
+        "recommended_payment_method": "wait",
+        "payment_plan": "2024-05-15:941.60",
+        "earliest_date_for_full_payment": "2024-05-15",
+        "spending_changes_needed": "none",
+        "decision_explanation": "Waiting and paying the full 941.60 on 2024-05-15 fits your full_payment preference and protects your education and emergency_savings priorities. No spending changes are needed."
+      },
+      "trace": [
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "list_available_evidence"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "list_available_evidence",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "run_ledger_forecast"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "run_ledger_forecast",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "evaluate_candidate_plan"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "evaluate_candidate_plan",
+          "status": "PASSED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "ACCEPTED"
+        }
+      ]
+    },
+    {
+      "request_id": "request_14",
+      "completed": true,
+      "exception": null,
+      "is_complete": true,
+      "rejection_count": 1,
+      "validation_recovery": true,
+      "fields": {
+        "amount_safe_to_pay": {
+          "expected": "597.74",
+          "actual": "615.21",
+          "pass": false
+        },
+        "affordability_status": {
+          "expected": "not_affordable",
+          "actual": "not_affordable",
+          "pass": true
+        },
+        "recommended_payment_method": {
+          "expected": "not_recommended",
+          "actual": "not_recommended",
+          "pass": true
+        },
+        "payment_plan": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "earliest_date_for_full_payment": {
+          "expected": "",
+          "actual": "",
+          "pass": true
+        },
+        "spending_changes_needed": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "decision_explanation": {
+          "expected": "Do not proceed with the EUR 5,414.20 request. Although EUR 597.74 is available today, the full amount cannot be completed safely within 90 days.",
+          "actual": "This extra loan payment is not affordable. No safe payment plan was found, and going ahead would put healthcare and family_support at risk. I don't recommend making it.",
+          "pass": false,
+          "keywords": [
+            "proceed",
+            "eur",
+            "request",
+            "although",
+            "today",
+            "full",
+            "amount",
+            "cannot",
+            "completed",
+            "safely",
+            "within",
+            "days"
+          ],
+          "matched": []
+        }
+      },
+      "output": {
+        "amount_safe_to_pay": "615.21",
+        "affordability_status": "not_affordable",
+        "recommended_payment_method": "not_recommended",
+        "payment_plan": "none",
+        "earliest_date_for_full_payment": "",
+        "spending_changes_needed": "none",
+        "decision_explanation": "This extra loan payment is not affordable. No safe payment plan was found, and going ahead would put healthcare and family_support at risk. I don't recommend making it."
+      },
+      "trace": [
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "list_available_evidence"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "list_available_evidence",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "read_message_facts"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "read_message_facts",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "run_ledger_forecast"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "run_ledger_forecast",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "evaluate_candidate_plan"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "evaluate_candidate_plan",
+          "status": "PASSED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "REJECTED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "ACCEPTED"
+        }
+      ]
+    },
+    {
+      "request_id": "request_15",
+      "completed": true,
+      "exception": null,
+      "is_complete": true,
+      "rejection_count": 1,
+      "validation_recovery": true,
+      "fields": {
+        "amount_safe_to_pay": {
+          "expected": "83.05",
+          "actual": "39.64",
+          "pass": false
+        },
+        "affordability_status": {
+          "expected": "not_affordable",
+          "actual": "not_affordable",
+          "pass": true
+        },
+        "recommended_payment_method": {
+          "expected": "not_recommended",
+          "actual": "not_recommended",
+          "pass": true
+        },
+        "payment_plan": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "earliest_date_for_full_payment": {
+          "expected": "",
+          "actual": "",
+          "pass": true
+        },
+        "spending_changes_needed": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "decision_explanation": {
+          "expected": "Do not make this payment by 1 February 2026. None of the available options keeps the EUR 1,200 minimum protected.",
+          "actual": "Making this investment is not recommended because no safe date to pay in full was found. Only a small amount, 39.64, is safe to pay now. This protects your priorities of education and debt_repayment, so no payment plan is advised.",
+          "pass": true,
+          "keywords": [
+            "make",
+            "payment",
+            "february",
+            "none",
+            "options",
+            "keeps",
+            "eur",
+            "minimum",
+            "protected"
+          ],
+          "matched": [
+            "payment"
+          ]
+        }
+      },
+      "output": {
+        "amount_safe_to_pay": "39.64",
+        "affordability_status": "not_affordable",
+        "recommended_payment_method": "not_recommended",
+        "payment_plan": "none",
+        "earliest_date_for_full_payment": "",
+        "spending_changes_needed": "none",
+        "decision_explanation": "Making this investment is not recommended because no safe date to pay in full was found. Only a small amount, 39.64, is safe to pay now. This protects your priorities of education and debt_repayment, so no payment plan is advised."
+      },
+      "trace": [
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "list_available_evidence"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "list_available_evidence",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "read_message_facts"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "read_message_facts",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "run_ledger_forecast"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "run_ledger_forecast",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "evaluate_candidate_plan"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "evaluate_candidate_plan",
+          "status": "PASSED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "REJECTED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "ACCEPTED"
+        }
+      ]
+    },
+    {
+      "request_id": "request_16",
+      "completed": true,
+      "exception": null,
+      "is_complete": true,
+      "rejection_count": 0,
+      "validation_recovery": false,
+      "fields": {
+        "amount_safe_to_pay": {
+          "expected": "122500",
+          "actual": "122500",
+          "pass": true
+        },
+        "affordability_status": {
+          "expected": "affordable_now",
+          "actual": "affordable_now",
+          "pass": true
+        },
+        "recommended_payment_method": {
+          "expected": "full_payment",
+          "actual": "full_payment",
+          "pass": true
+        },
+        "payment_plan": {
+          "expected": "2023-08-12:122500",
+          "actual": "2023-08-12:122500",
+          "pass": true
+        },
+        "earliest_date_for_full_payment": {
+          "expected": "2023-08-12",
+          "actual": "2023-08-12",
+          "pass": true
+        },
+        "spending_changes_needed": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "decision_explanation": {
+          "expected": "Pay INR 122,500 today. This leaves at least INR 122,400 available over the next 90 days.",
+          "actual": "Paying the full rental deposit of 122500 on 2023-08-12 is affordable now with no spending changes. It supports your housing priority and keeps your emergency_savings buffer intact.",
+          "pass": true,
+          "keywords": [
+            "pay",
+            "inr",
+            "today",
+            "next",
+            "days"
+          ],
+          "matched": [
+            "pay"
+          ]
+        }
+      },
+      "output": {
+        "amount_safe_to_pay": "122500",
+        "affordability_status": "affordable_now",
+        "recommended_payment_method": "full_payment",
+        "payment_plan": "2023-08-12:122500",
+        "earliest_date_for_full_payment": "2023-08-12",
+        "spending_changes_needed": "none",
+        "decision_explanation": "Paying the full rental deposit of 122500 on 2023-08-12 is affordable now with no spending changes. It supports your housing priority and keeps your emergency_savings buffer intact."
+      },
+      "trace": [
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "list_available_evidence"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "list_available_evidence",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "read_message_facts",
+            "extract_image_amount"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "read_message_facts",
+          "status": null
+        },
+        {
+          "role": "tool",
+          "name": "extract_image_amount",
+          "status": "RESOLVED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "run_ledger_forecast"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "run_ledger_forecast",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "evaluate_candidate_plan"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "evaluate_candidate_plan",
+          "status": "PASSED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "ACCEPTED"
+        }
+      ]
+    },
+    {
+      "request_id": "request_17",
+      "completed": true,
+      "exception": null,
+      "is_complete": true,
+      "rejection_count": 2,
+      "validation_recovery": true,
+      "fields": {
+        "amount_safe_to_pay": {
+          "expected": "243849.58",
+          "actual": "241692.43",
+          "pass": false
+        },
+        "affordability_status": {
+          "expected": "affordable_with_plan",
+          "actual": "not_affordable",
+          "pass": false
+        },
+        "recommended_payment_method": {
+          "expected": "installments",
+          "actual": "not_recommended",
+          "pass": false
+        },
+        "payment_plan": {
+          "expected": "2026-03-01:95194.67|2026-03-31:95194.67|2026-04-30:95194.67",
+          "actual": "none",
+          "pass": false
+        },
+        "earliest_date_for_full_payment": {
+          "expected": "2026-03-15",
+          "actual": "2026-04-15",
+          "pass": false
+        },
+        "spending_changes_needed": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "decision_explanation": {
+          "expected": "Use 3 installments of INR 95,194.67, starting 1 March 2026. This leaves at least INR 166,100 available.",
+          "actual": "No installment plan fits the repair cost safely right now. Paying it would put education and debt_repayment at risk, so I'm protecting those priorities and not recommending a payment.",
+          "pass": false,
+          "keywords": [
+            "use",
+            "installments",
+            "inr",
+            "starting",
+            "march"
+          ],
+          "matched": []
+        }
+      },
+      "output": {
+        "amount_safe_to_pay": "241692.43",
+        "affordability_status": "not_affordable",
+        "recommended_payment_method": "not_recommended",
+        "payment_plan": "none",
+        "earliest_date_for_full_payment": "2026-04-15",
+        "spending_changes_needed": "none",
+        "decision_explanation": "No installment plan fits the repair cost safely right now. Paying it would put education and debt_repayment at risk, so I'm protecting those priorities and not recommending a payment."
+      },
+      "trace": [
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "list_available_evidence"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "list_available_evidence",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "extract_image_amount"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "extract_image_amount",
+          "status": "RESOLVED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "run_ledger_forecast"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "run_ledger_forecast",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "evaluate_candidate_plan"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "evaluate_candidate_plan",
+          "status": "PASSED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "REJECTED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "REJECTED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "ACCEPTED"
+        }
+      ]
+    },
+    {
+      "request_id": "request_18",
+      "completed": true,
+      "exception": null,
+      "is_complete": true,
+      "rejection_count": 0,
+      "validation_recovery": false,
+      "fields": {
+        "amount_safe_to_pay": {
+          "expected": "462",
+          "actual": "471.61",
+          "pass": false
+        },
+        "affordability_status": {
+          "expected": "affordable_later",
+          "actual": "affordable_later",
+          "pass": true
+        },
+        "recommended_payment_method": {
+          "expected": "wait",
+          "actual": "wait",
+          "pass": true
+        },
+        "payment_plan": {
+          "expected": "2026-09-15:3246.10",
+          "actual": "2026-09-15:3246.10",
+          "pass": true
+        },
+        "earliest_date_for_full_payment": {
+          "expected": "2026-09-15",
+          "actual": "2026-09-15",
+          "pass": true
+        },
+        "spending_changes_needed": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "decision_explanation": {
+          "expected": "Pay EUR 3,246.10 in full on 15 September 2026. Paying earlier would take the balance below the EUR 1,400 minimum.",
+          "actual": "Paying the full 3246.10 today is not affordable while keeping your minimum balance. Waiting and making one full payment of 3246.10 on 2026-09-15 meets your desired completion date. It also protects your healthcare priority, and no spending changes are needed.",
+          "pass": true,
+          "keywords": [
+            "pay",
+            "eur",
+            "full",
+            "september",
+            "paying",
+            "earlier",
+            "take",
+            "balance",
+            "below",
+            "minimum"
+          ],
+          "matched": [
+            "pay",
+            "full",
+            "paying",
+            "balance",
+            "minimum"
+          ]
+        }
+      },
+      "output": {
+        "amount_safe_to_pay": "471.61",
+        "affordability_status": "affordable_later",
+        "recommended_payment_method": "wait",
+        "payment_plan": "2026-09-15:3246.10",
+        "earliest_date_for_full_payment": "2026-09-15",
+        "spending_changes_needed": "none",
+        "decision_explanation": "Paying the full 3246.10 today is not affordable while keeping your minimum balance. Waiting and making one full payment of 3246.10 on 2026-09-15 meets your desired completion date. It also protects your healthcare priority, and no spending changes are needed."
+      },
+      "trace": [
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "list_available_evidence"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "list_available_evidence",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "read_message_facts"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "read_message_facts",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "run_ledger_forecast"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "run_ledger_forecast",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "evaluate_candidate_plan"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "evaluate_candidate_plan",
+          "status": "PASSED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "ACCEPTED"
+        }
+      ]
+    },
+    {
+      "request_id": "request_19",
+      "completed": true,
+      "exception": null,
+      "is_complete": true,
+      "rejection_count": 1,
+      "validation_recovery": true,
+      "fields": {
+        "amount_safe_to_pay": {
+          "expected": "28820",
+          "actual": "17362.45",
+          "pass": false
+        },
+        "affordability_status": {
+          "expected": "affordable_with_plan",
+          "actual": "not_affordable",
+          "pass": false
+        },
+        "recommended_payment_method": {
+          "expected": "partial_payment",
+          "actual": "not_recommended",
+          "pass": false
+        },
+        "payment_plan": {
+          "expected": "2024-09-04:28820|2024-09-15:10840",
+          "actual": "none",
+          "pass": false
+        },
+        "earliest_date_for_full_payment": {
+          "expected": "2024-09-15",
+          "actual": "2024-10-15",
+          "pass": false
+        },
+        "spending_changes_needed": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "decision_explanation": {
+          "expected": "Pay INR 28,820 today and the remaining INR 10,840 on 15 September 2024. This completes the full request and keeps the INR 92,800 minimum protected.",
+          "actual": "Buying the laptop now is not recommended. No partial payment or installment plan fits safely, and paying would put healthcare and family_support, your financial priorities, at risk. Waiting is the safer choice.",
+          "pass": true,
+          "keywords": [
+            "pay",
+            "inr",
+            "today",
+            "remaining",
+            "september",
+            "completes",
+            "full",
+            "request",
+            "keeps",
+            "minimum",
+            "protected"
+          ],
+          "matched": [
+            "pay"
+          ]
+        }
+      },
+      "output": {
+        "amount_safe_to_pay": "17362.45",
+        "affordability_status": "not_affordable",
+        "recommended_payment_method": "not_recommended",
+        "payment_plan": "none",
+        "earliest_date_for_full_payment": "2024-10-15",
+        "spending_changes_needed": "none",
+        "decision_explanation": "Buying the laptop now is not recommended. No partial payment or installment plan fits safely, and paying would put healthcare and family_support, your financial priorities, at risk. Waiting is the safer choice."
+      },
+      "trace": [
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "list_available_evidence"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "list_available_evidence",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "extract_image_amount"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "extract_image_amount",
+          "status": "RESOLVED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "run_ledger_forecast"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "run_ledger_forecast",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "evaluate_candidate_plan"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "evaluate_candidate_plan",
+          "status": "PASSED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "REJECTED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "ACCEPTED"
+        }
+      ]
+    },
+    {
+      "request_id": "request_20",
+      "completed": true,
+      "exception": null,
+      "is_complete": true,
+      "rejection_count": 1,
+      "validation_recovery": true,
+      "fields": {
+        "amount_safe_to_pay": {
+          "expected": "5400",
+          "actual": "8651.67",
+          "pass": false
+        },
+        "affordability_status": {
+          "expected": "not_affordable",
+          "actual": "not_affordable",
+          "pass": true
+        },
+        "recommended_payment_method": {
+          "expected": "not_recommended",
+          "actual": "not_recommended",
+          "pass": true
+        },
+        "payment_plan": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "earliest_date_for_full_payment": {
+          "expected": "",
+          "actual": "",
+          "pass": true
+        },
+        "spending_changes_needed": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "decision_explanation": {
+          "expected": "Do not make this payment by 22 February 2026. None of the available options keeps the INR 64,500 minimum protected.",
+          "actual": "Booking the trip is not affordable now, and waiting does not fix it because no safe date for full payment was found. Committing to it would put your priorities of education and family_support at risk, so I do not recommend booking it.",
+          "pass": true,
+          "keywords": [
+            "make",
+            "payment",
+            "february",
+            "none",
+            "options",
+            "keeps",
+            "inr",
+            "minimum",
+            "protected"
+          ],
+          "matched": [
+            "payment"
+          ]
+        }
+      },
+      "output": {
+        "amount_safe_to_pay": "8651.67",
+        "affordability_status": "not_affordable",
+        "recommended_payment_method": "not_recommended",
+        "payment_plan": "none",
+        "earliest_date_for_full_payment": "",
+        "spending_changes_needed": "none",
+        "decision_explanation": "Booking the trip is not affordable now, and waiting does not fix it because no safe date for full payment was found. Committing to it would put your priorities of education and family_support at risk, so I do not recommend booking it."
+      },
+      "trace": [
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "list_available_evidence"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "list_available_evidence",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "read_message_facts",
+            "extract_image_amount"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "read_message_facts",
+          "status": null
+        },
+        {
+          "role": "tool",
+          "name": "extract_image_amount",
+          "status": "RESOLVED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "run_ledger_forecast"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "run_ledger_forecast",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "evaluate_candidate_plan"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "evaluate_candidate_plan",
+          "status": "PASSED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "REJECTED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "ACCEPTED"
+        }
+      ]
+    },
+    {
+      "request_id": "request_21",
+      "completed": true,
+      "exception": null,
+      "is_complete": true,
+      "rejection_count": 1,
+      "validation_recovery": true,
+      "fields": {
+        "amount_safe_to_pay": {
+          "expected": "1543.35",
+          "actual": "1574.4",
+          "pass": false
+        },
+        "affordability_status": {
+          "expected": "affordable_with_plan",
+          "actual": "affordable_now",
+          "pass": false
+        },
+        "recommended_payment_method": {
+          "expected": "full_payment",
+          "actual": "full_payment",
+          "pass": true
+        },
+        "payment_plan": {
+          "expected": "2026-04-03:1574.40",
+          "actual": "2026-04-03:1574.40",
+          "pass": true
+        },
+        "earliest_date_for_full_payment": {
+          "expected": "2026-04-15",
+          "actual": "2026-04-03",
+          "pass": false
+        },
+        "spending_changes_needed": {
+          "expected": "stop:event_1815|reduce_to:event_1816:23.50",
+          "actual": "none",
+          "pass": false
+        },
+        "decision_explanation": {
+          "expected": "Stop the online backup subscription and reduce the streaming subscription to USD 23.50, then pay USD 1,574.40 today. This leaves at least USD 1,800 available.",
+          "actual": "Paying the full 1574.40 on 2026-04-03 is affordable now with no spending changes. This keeps retirement_investment and emergency_savings on track.",
+          "pass": true,
+          "keywords": [
+            "stop",
+            "online",
+            "backup",
+            "subscription",
+            "reduce",
+            "streaming",
+            "usd",
+            "pay",
+            "today"
+          ],
+          "matched": [
+            "pay"
+          ]
+        }
+      },
+      "output": {
+        "amount_safe_to_pay": "1574.4",
+        "affordability_status": "affordable_now",
+        "recommended_payment_method": "full_payment",
+        "payment_plan": "2026-04-03:1574.40",
+        "earliest_date_for_full_payment": "2026-04-03",
+        "spending_changes_needed": "none",
+        "decision_explanation": "Paying the full 1574.40 on 2026-04-03 is affordable now with no spending changes. This keeps retirement_investment and emergency_savings on track."
+      },
+      "trace": [
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "list_available_evidence"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "list_available_evidence",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "run_ledger_forecast"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "run_ledger_forecast",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "evaluate_candidate_plan"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "evaluate_candidate_plan",
+          "status": "PASSED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "REJECTED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "ACCEPTED"
+        }
+      ]
+    },
+    {
+      "request_id": "request_22",
+      "completed": true,
+      "exception": null,
+      "is_complete": true,
+      "rejection_count": 1,
+      "validation_recovery": true,
+      "fields": {
+        "amount_safe_to_pay": {
+          "expected": "475.46",
+          "actual": "460.12",
+          "pass": false
+        },
+        "affordability_status": {
+          "expected": "affordable_with_plan",
+          "actual": "affordable_with_plan",
+          "pass": true
+        },
+        "recommended_payment_method": {
+          "expected": "installments",
+          "actual": "installments",
+          "pass": true
+        },
+        "payment_plan": {
+          "expected": "2024-12-08:253.59|2025-01-05:253.59|2025-02-02:253.59",
+          "actual": "2024-12-08:253.59|2025-01-05:253.59|2025-02-02:253.59",
+          "pass": true
+        },
+        "earliest_date_for_full_payment": {
+          "expected": "2025-01-15",
+          "actual": "2025-01-15",
+          "pass": true
+        },
+        "spending_changes_needed": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "decision_explanation": {
+          "expected": "Use 3 installments of EUR 253.59, starting 8 December 2024. This leaves at least EUR 500 available.",
+          "actual": "Splitting the transfer into three installments of 253.59 on 2024-12-08, 2025-01-05 and 2025-02-02 fits the installment method you will consider. It needs no spending changes and supports your education and emergency_savings priorities.",
+          "pass": true,
+          "keywords": [
+            "use",
+            "installments",
+            "eur",
+            "starting",
+            "december"
+          ],
+          "matched": [
+            "installments"
+          ]
+        }
+      },
+      "output": {
+        "amount_safe_to_pay": "460.12",
+        "affordability_status": "affordable_with_plan",
+        "recommended_payment_method": "installments",
+        "payment_plan": "2024-12-08:253.59|2025-01-05:253.59|2025-02-02:253.59",
+        "earliest_date_for_full_payment": "2025-01-15",
+        "spending_changes_needed": "none",
+        "decision_explanation": "Splitting the transfer into three installments of 253.59 on 2024-12-08, 2025-01-05 and 2025-02-02 fits the installment method you will consider. It needs no spending changes and supports your education and emergency_savings priorities."
+      },
+      "trace": [
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "list_available_evidence"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "list_available_evidence",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "read_message_facts"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "read_message_facts",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "run_ledger_forecast"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "run_ledger_forecast",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "evaluate_candidate_plan"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "evaluate_candidate_plan",
+          "status": "PASSED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "REJECTED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "ACCEPTED"
+        }
+      ]
+    },
+    {
+      "request_id": "request_23",
+      "completed": true,
+      "exception": null,
+      "is_complete": true,
+      "rejection_count": 0,
+      "validation_recovery": false,
+      "fields": {
+        "amount_safe_to_pay": {
+          "expected": "9152",
+          "actual": "6370.45",
+          "pass": false
+        },
+        "affordability_status": {
+          "expected": "affordable_later",
+          "actual": "affordable_later",
+          "pass": true
+        },
+        "recommended_payment_method": {
+          "expected": "wait",
+          "actual": "wait",
+          "pass": true
+        },
+        "payment_plan": {
+          "expected": "2025-07-15:38016",
+          "actual": "2025-07-15:38016",
+          "pass": true
+        },
+        "earliest_date_for_full_payment": {
+          "expected": "2025-07-15",
+          "actual": "2025-07-15",
+          "pass": true
+        },
+        "spending_changes_needed": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "decision_explanation": {
+          "expected": "Pay ZAR 38,016 in full on 15 July 2025. Paying earlier would take the balance below the ZAR 27,000 minimum.",
+          "actual": "Paying the full 38016 now is not affordable without cutting into your cash buffer, which would put healthcare and family_support at risk. Waiting and making one full payment of 38016 on 2025-07-15 meets your desired completion date and keeps those priorities protected, with no spending changes needed.",
+          "pass": true,
+          "keywords": [
+            "pay",
+            "zar",
+            "full",
+            "july",
+            "paying",
+            "earlier",
+            "take",
+            "balance",
+            "below",
+            "minimum"
+          ],
+          "matched": [
+            "pay",
+            "full",
+            "paying"
+          ]
+        }
+      },
+      "output": {
+        "amount_safe_to_pay": "6370.45",
+        "affordability_status": "affordable_later",
+        "recommended_payment_method": "wait",
+        "payment_plan": "2025-07-15:38016",
+        "earliest_date_for_full_payment": "2025-07-15",
+        "spending_changes_needed": "none",
+        "decision_explanation": "Paying the full 38016 now is not affordable without cutting into your cash buffer, which would put healthcare and family_support at risk. Waiting and making one full payment of 38016 on 2025-07-15 meets your desired completion date and keeps those priorities protected, with no spending changes needed."
+      },
+      "trace": [
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "list_available_evidence"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "list_available_evidence",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "read_message_facts"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "read_message_facts",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "run_ledger_forecast"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "run_ledger_forecast",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "evaluate_candidate_plan"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "evaluate_candidate_plan",
+          "status": "PASSED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "ACCEPTED"
+        }
+      ]
+    },
+    {
+      "request_id": "request_24",
+      "completed": true,
+      "exception": null,
+      "is_complete": true,
+      "rejection_count": 1,
+      "validation_recovery": true,
+      "fields": {
+        "amount_safe_to_pay": {
+          "expected": "13420",
+          "actual": "15862.5",
+          "pass": false
+        },
+        "affordability_status": {
+          "expected": "not_affordable",
+          "actual": "not_affordable",
+          "pass": true
+        },
+        "recommended_payment_method": {
+          "expected": "not_recommended",
+          "actual": "not_recommended",
+          "pass": true
+        },
+        "payment_plan": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "earliest_date_for_full_payment": {
+          "expected": "",
+          "actual": "",
+          "pass": true
+        },
+        "spending_changes_needed": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "decision_explanation": {
+          "expected": "Do not proceed with the INR 109,600 request. Although INR 13,420 is available today, the full amount cannot be completed safely within 90 days.",
+          "actual": "Investing this amount is not recommended because no safe payment schedule was found that keeps your required cushion. Declining protects your emergency_savings priority, so no payment plan is proposed.",
+          "pass": true,
+          "keywords": [
+            "proceed",
+            "inr",
+            "request",
+            "although",
+            "today",
+            "full",
+            "amount",
+            "cannot",
+            "completed",
+            "safely",
+            "within",
+            "days"
+          ],
+          "matched": [
+            "amount"
+          ]
+        }
+      },
+      "output": {
+        "amount_safe_to_pay": "15862.5",
+        "affordability_status": "not_affordable",
+        "recommended_payment_method": "not_recommended",
+        "payment_plan": "none",
+        "earliest_date_for_full_payment": "",
+        "spending_changes_needed": "none",
+        "decision_explanation": "Investing this amount is not recommended because no safe payment schedule was found that keeps your required cushion. Declining protects your emergency_savings priority, so no payment plan is proposed."
+      },
+      "trace": [
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "list_available_evidence"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "list_available_evidence",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "read_message_facts"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "read_message_facts",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "run_ledger_forecast"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "run_ledger_forecast",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "evaluate_candidate_plan"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "evaluate_candidate_plan",
+          "status": "PASSED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "REJECTED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "ACCEPTED"
+        }
+      ]
+    },
+    {
+      "request_id": "request_25",
+      "completed": true,
+      "exception": null,
+      "is_complete": true,
+      "rejection_count": 1,
+      "validation_recovery": true,
+      "fields": {
+        "amount_safe_to_pay": {
+          "expected": "1425000",
+          "actual": "940001.33",
+          "pass": false
+        },
+        "affordability_status": {
+          "expected": "not_affordable",
+          "actual": "not_affordable",
+          "pass": true
+        },
+        "recommended_payment_method": {
+          "expected": "not_recommended",
+          "actual": "not_recommended",
+          "pass": true
+        },
+        "payment_plan": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "earliest_date_for_full_payment": {
+          "expected": "",
+          "actual": "",
+          "pass": true
+        },
+        "spending_changes_needed": {
+          "expected": "none",
+          "actual": "none",
+          "pass": true
+        },
+        "decision_explanation": {
+          "expected": "Do not make this payment by 17 April 2024. None of the available options keeps the IDR 23,379,100 minimum protected.",
+          "actual": "The deposit is not affordable right now, and no safe full payment or installment plan was found. Paying it would cut into your emergency_savings priority, so I do not recommend making a payment.",
+          "pass": true,
+          "keywords": [
+            "make",
+            "payment",
+            "april",
+            "none",
+            "options",
+            "keeps",
+            "idr",
+            "minimum",
+            "protected"
+          ],
+          "matched": [
+            "payment"
+          ]
+        }
+      },
+      "output": {
+        "amount_safe_to_pay": "940001.33",
+        "affordability_status": "not_affordable",
+        "recommended_payment_method": "not_recommended",
+        "payment_plan": "none",
+        "earliest_date_for_full_payment": "",
+        "spending_changes_needed": "none",
+        "decision_explanation": "The deposit is not affordable right now, and no safe full payment or installment plan was found. Paying it would cut into your emergency_savings priority, so I do not recommend making a payment."
+      },
+      "trace": [
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "list_available_evidence"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "list_available_evidence",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "run_ledger_forecast"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "run_ledger_forecast",
+          "status": null
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "evaluate_candidate_plan"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "evaluate_candidate_plan",
+          "status": "PASSED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "REJECTED"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            "submit_final_decision"
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "submit_final_decision",
+          "status": "ACCEPTED"
+        }
+      ]
+    }
+  ]
+}

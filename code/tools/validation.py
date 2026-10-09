@@ -291,6 +291,7 @@ def validate_plan_constraints(
         payments=candidate.payments,
         spending_changes=candidate.spending_changes,
         requested_amount=expected_total,
+        apply_lifestyle_haircut=bool(candidate.spending_changes),
     )
     if not result.safe:
         violations.append(

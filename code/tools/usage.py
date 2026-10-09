@@ -30,9 +30,23 @@ def prices_usd_per_million(model: str) -> tuple[float, float]:
     return 3.0, 15.0
 
 
-def _cost_usd(input_tokens: int, output_tokens: int, model: str) -> float:
+def _cost_usd(
+    input_tokens: int,
+    output_tokens: int,
+    model: str,
+    *,
+    cache_read_tokens: int = 0,
+    cache_write_tokens: int = 0,
+) -> float:
+    """Price uncached input at list rate, cache reads at 10%, cache writes at 125%."""
+
     input_rate, output_rate = prices_usd_per_million(model)
-    return (input_tokens / 1_000_000) * input_rate + (output_tokens / 1_000_000) * output_rate
+    return (
+        (input_tokens / 1_000_000) * input_rate
+        + (cache_read_tokens / 1_000_000) * input_rate * 0.1
+        + (cache_write_tokens / 1_000_000) * input_rate * 1.25
+        + (output_tokens / 1_000_000) * output_rate
+    )
 
 
 def _usage_fields(response: object) -> tuple[int, int, int, int]:
@@ -70,7 +84,16 @@ class ModelBucket:
 
     @property
     def estimated_cost_usd(self) -> float:
-        return _cost_usd(self.input_tokens, self.output_tokens, self.model)
+        # LangChain's input_tokens already include cache reads and cache writes.
+        cached = self.cache_read_tokens + self.cache_creation_tokens
+        uncached = max(0, self.input_tokens - cached)
+        return _cost_usd(
+            uncached,
+            self.output_tokens,
+            self.model,
+            cache_read_tokens=self.cache_read_tokens,
+            cache_write_tokens=self.cache_creation_tokens,
+        )
 
 
 @dataclass
@@ -136,6 +159,14 @@ class UsageMeter:
         return sum(bucket.output_tokens for bucket in self.buckets.values())
 
     @property
+    def cache_read_tokens(self) -> int:
+        return sum(bucket.cache_read_tokens for bucket in self.buckets.values())
+
+    @property
+    def cache_creation_tokens(self) -> int:
+        return sum(bucket.cache_creation_tokens for bucket in self.buckets.values())
+
+    @property
     def total_tokens(self) -> int:
         return self.input_tokens + self.output_tokens
 
@@ -183,6 +214,8 @@ class UsageMeter:
             f"- Model calls: {self.calls}",
             f"- Input tokens: {self.input_tokens}",
             f"- Output tokens: {self.output_tokens}",
+            f"- Cache creation tokens: {self.cache_creation_tokens}",
+            f"- Cache read tokens: {self.cache_read_tokens}",
             f"- Total tokens: {self.total_tokens}",
             f"- Average tokens per request: {self.average_tokens_per_request:.2f}",
             f"- Estimated total cost (USD): {self.estimated_total_cost_usd:.6f}",
@@ -229,7 +262,9 @@ class UsageMeter:
                 "## Notes",
                 "",
                 "- Money math is done by deterministic Python tools and is not billed as tokens.",
-                "- Vision (receipt OCR) and explanation synthesis are the only Anthropic calls.",
+                "- Prompt-cache reads are priced at 10% of the input rate and cache writes at 125%. "
+                "Uncached input tokens stay at the list rate.",
+                "- Orchestrator turns, vision, and message parsing are Anthropic calls. Ledger, forecast, and plan checks stay in local Python.",
                 "- Average tokens per request uses evaluation requests in `output.csv`, "
                 "not model-call count.",
                 "- Re-running the same images or plans hits an in-process SHA-256 cache and "

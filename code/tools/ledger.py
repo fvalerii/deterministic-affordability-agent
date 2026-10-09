@@ -20,8 +20,9 @@ import sys
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import date, timedelta
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
+from typing import Any
 
 _CODE_DIR = Path(__file__).resolve().parent.parent
 if str(_CODE_DIR) not in sys.path:
@@ -95,6 +96,27 @@ DISCRETIONARY_CATEGORIES = frozenset(
 
 # Fixed-cadence subscriptions. Separate from dining/shopping so a user who
 # should stop one streaming plan is not also forced to forecast shopping.
+# A salary row this close to another row of the same amount is a duplicate post.
+SALARY_DUPLICATE_WINDOW_DAYS = 7
+
+
+# Variable spending is one series per category. The cadence is the unbucketed
+# mean gap, and the amount is the rounded whole-currency mean.
+VARIABLE_STREAM_CATEGORIES = frozenset(
+    {
+        "groceries",
+        "transport",
+        "dining",
+        "shopping",
+        "entertainment",
+    }
+)
+# A stream whose next occurrence would already have been missed, even after
+# this many extra days, is not projected.
+GRACE_DAYS = 7
+WEEKLY_GAP_RANGE = range(6, 9)
+
+
 SUBSCRIPTION_CATEGORIES = frozenset(
     {
         "streaming",
@@ -110,9 +132,12 @@ SUBSCRIPTION_CATEGORIES = frozenset(
 class RecurrencePolicy:
     """Locked knobs for recurrence, income projection, and spending estimates.
 
-    Defaults project lifestyle spend with ``min_recent`` so dining,
-    shopping, and entertainment are not treated as zero, then haircut
-    those projections unless the series is a rigid weekly standing charge.
+    Expense run-rates follow settled history. Variable categories use the
+    rounded mean of the settled amounts. Recurring bills use the latest settled
+    amount, not ``minimum_allowed_amount``. That floor is only a spending-change
+    proposal. Credits stay on ``min_recent``. The baseline forecast projects
+    expenses at full run-rate; the haircut is only applied to a spending-change
+    proposal.
     """
 
     lookback_days: int = 180
@@ -163,6 +188,22 @@ def add_months(anchor: date, count: int) -> date:
 # --------------------------------------------------------------------------- #
 
 
+# These rows never move cash, even when a later link or a schedule names them.
+NON_CASH_STATUSES = frozenset(
+    {
+        EventStatus.FAILED,
+        EventStatus.CANCELLED,
+        EventStatus.UNREALIZED,
+    }
+)
+
+
+def event_moves_cash(event: EventRecord) -> bool:
+    """True for settled history and for pending or scheduled cash still owed or due."""
+
+    return event.status not in NON_CASH_STATUSES and event.is_cash
+
+
 def resolve_event_lifecycle(
     dataset: Dataset,
     *,
@@ -195,12 +236,12 @@ def resolve_event_lifecycle(
 
     for event in events:
         reason: str | None = None
-        if event.status is EventStatus.CANCELLED:
-            reason = "cancelled"
-        elif event.status is EventStatus.FAILED:
-            reason = "failed"
-        elif event.status is EventStatus.UNREALIZED:
-            reason = "unrealized valuation is not cash"
+        if event.status in NON_CASH_STATUSES:
+            reason = {
+                EventStatus.CANCELLED: "cancelled",
+                EventStatus.FAILED: "failed",
+                EventStatus.UNREALIZED: "unrealized valuation is not cash",
+            }[event.status]
         elif not event.is_cash:
             reason = "non-cash record"
         elif event.direction is Direction.CREDIT and event.status is EventStatus.PENDING:
@@ -228,7 +269,142 @@ def resolve_event_lifecycle(
 # --------------------------------------------------------------------------- #
 
 
-ESTIMATORS = ("max_recent", "min_recent", "mean_recent", "last", "median")
+ESTIMATORS = (
+    "max_recent",
+    "min_recent",
+    "mean_recent",
+    "last",
+    "median",
+    "p90",
+    "p75",
+    "padded_max_10",
+)
+
+
+def _linear_percentile(amounts: list[Decimal], percent: int) -> Decimal:
+    """Inclusive linear percentile, the same positions as ``numpy.percentile``."""
+    if len(amounts) == 1:
+        return amounts[0]
+    ordered = sorted(amounts)
+    position = Decimal(len(ordered) - 1) * Decimal(percent) / Decimal(100)
+    lower = int(position)
+    upper = min(lower + 1, len(ordered) - 1)
+    fraction = position - lower
+    return to_money(ordered[lower] + (ordered[upper] - ordered[lower]) * fraction)
+
+
+@dataclass(frozen=True, slots=True)
+class ExpenseRunRate:
+    """Projected per-occurrence amount and whether it is still due on request day."""
+
+    amount: Decimal
+    due_on_request_date: bool
+
+
+def _rounded_gap(median_gap: float) -> int:
+    """Nearest whole day for a gap, at least one day."""
+    rounded = Decimal(str(median_gap)).to_integral_value(rounding=ROUND_HALF_UP)
+    return max(1, int(rounded))
+
+
+# Exact day grids observed in the corpus. Neighbors (5, 6, 8, 9) are not
+# swallowed into these values.
+_EXACT_DAY_CADENCES = frozenset({7, 10, 14, 21})
+_CALENDAR_MONTH_GAPS = range(28, 32)
+
+
+def _is_calendar_monthly(gaps: list[int]) -> bool:
+    """True when every gap is a real month length, not merely near 30."""
+    return bool(gaps) and all(gap in _CALENDAR_MONTH_GAPS for gap in gaps)
+
+
+def _unbucketed_mean_cadence(gaps: list[int]) -> tuple[int, bool]:
+    """Cadence from the raw mean gap.
+
+    An exact 7, 10, 14, or 21-day grid is kept, and a same-month-length series
+    stays on the calendar. Every other series uses the nearest day to the mean,
+    including values a weekly or monthly bucket would have rewritten.
+    Returns ``(frequency_days, calendar_monthly)``.
+    """
+    if _is_calendar_monthly(gaps):
+        return 30, True
+    if len(set(gaps)) == 1 and gaps[0] in _EXACT_DAY_CADENCES:
+        return gaps[0], False
+    return _rounded_gap(statistics.fmean(gaps)), False
+
+
+def round_mean(amounts: list[Decimal]) -> Decimal:
+    """Whole-currency mean. Fractional cents are not projected."""
+    mean = Decimal(statistics.mean(amounts))
+    return to_money(mean.to_integral_value(rounding=ROUND_HALF_UP))
+
+
+def _stream_is_dead(last_occurrence: date, cadence_days: int, as_of: date) -> bool:
+    """True when the next occurrence is already past, even with a grace period."""
+    return last_occurrence + timedelta(days=cadence_days + GRACE_DAYS) < as_of
+
+
+def _recurrence_group_key(event: EventRecord) -> tuple[str, str, Direction, str]:
+    """Variable debits share a category. Fixed debits stay on one description."""
+    description = ""
+    if event.direction is Direction.DEBIT and event.category not in VARIABLE_STREAM_CATEGORIES:
+        description = event.description
+    return (event.event_type.value, event.category, event.direction, description)
+
+
+def expense_run_rate(
+    dataset: Dataset, events: list[EventRecord], category: str
+) -> ExpenseRunRate:
+    """Run-rate for one expense series.
+
+    A variable category uses the rounded mean of its settled amounts, which is
+    the settled total spread across the observed occurrences. A recurring bill
+    uses the latest settled amount. ``minimum_allowed_amount`` is not the
+    baseline; it remains available only when a spending change reduces the bill.
+    Variable charges are not due again on the request date. A fixed bill is.
+    """
+
+    amounts = [
+        to_money(event_amount_in_home_currency(dataset, event)) for event in events
+    ]
+    if category in VARIABLE_STREAM_CATEGORIES:
+        return ExpenseRunRate(round_mean(amounts), due_on_request_date=False)
+    return ExpenseRunRate(amounts[-1], due_on_request_date=True)
+
+
+def flexible_budget_amount(
+    dataset: Dataset, events: list[EventRecord], category: str
+) -> Decimal | None:
+    """Projected expense amount. ``None`` when the series has no amounts."""
+
+    if not events:
+        return None
+    return expense_run_rate(dataset, events, category).amount
+
+
+def _drop_duplicate_salary_rows(
+    dataset: Dataset, events: list[EventRecord]
+) -> list[EventRecord]:
+    """Drop a salary row within 7 days of an earlier row with the same amount."""
+
+    kept: list[EventRecord] = []
+    kept_amounts: list[Decimal] = []
+    for event in events:
+        if event.amount is None:
+            kept.append(event)
+            kept_amounts.append(ZERO)
+            continue
+        amount = to_money(event_amount_in_home_currency(dataset, event))
+        duplicate = any(
+            prior_amount == amount
+            and 0 < (event.effective_date - prior.effective_date).days <= SALARY_DUPLICATE_WINDOW_DAYS
+            for prior, prior_amount in zip(kept, kept_amounts, strict=True)
+        )
+        if duplicate:
+            continue
+        kept.append(event)
+        kept_amounts.append(amount)
+    return kept
 
 
 def estimate_amount(
@@ -236,11 +412,16 @@ def estimate_amount(
 ) -> Decimal:
     """Summarize an observed amount series into the amount to project forward.
 
-    The default policy overstates outflows and understates inflows, which is the
-    financially safer interpretation. It is a parameter rather than a constant
-    because it is the main knob prompt/policy calibration needs to turn.
+    Debit callers pass ``p90`` so a recurring expense uses the 90th percentile
+    of the settled series. Credit callers stay on ``min_recent``.
     """
+    if estimator == "p90":
+        return _linear_percentile(amounts, 90)
+    if estimator == "p75":
+        return _linear_percentile(amounts, 75)
     recent = amounts[-recent_window:] if recent_window > 0 else list(amounts)
+    if estimator == "padded_max_10":
+        return to_money(max(recent) * Decimal("1.1"))
     if estimator == "max_recent":
         return max(recent)
     if estimator == "min_recent":
@@ -345,6 +526,105 @@ def lifestyle_projection_scale(
 FINAL_INCOME_RE = re.compile(
     r"\b(final|last|closing|terakhir|penghabisan)\b", re.IGNORECASE
 )
+# A payday older than this, with no scheduled row and no confirming message,
+# is history. Projecting it across the next 90 days invents income.
+INCOME_STALE_DAYS = 45
+
+
+def _is_terminal_income(event: EventRecord) -> bool:
+    return bool(FINAL_INCOME_RE.search(event.description or ""))
+
+
+def _income_has_ended(events: list[EventRecord]) -> bool:
+    """True when a final payroll is the last event on the stream.
+
+    A later non-final payday means the stream resumed. Occurrences after the
+    terminating row are not projected.
+    """
+
+    ended = False
+    for event in events:
+        if _is_terminal_income(event):
+            ended = True
+        elif ended:
+            ended = False
+    return ended
+
+
+def _income_is_stale(
+    events: list[EventRecord],
+    as_of: date,
+    scheduled: list[EventRecord],
+) -> bool:
+    """True when the last settled payday is more than 45 days before ``as_of``.
+
+    An active schedule keeps the stream. Callers also keep a stream that a
+    message fact explicitly confirms.
+    """
+
+    if scheduled or not events:
+        return False
+    return (as_of - events[-1].effective_date).days > INCOME_STALE_DAYS
+
+
+def _gap_is_monthly_multiple(gap: int) -> bool:
+    """True when ``gap`` is about ``k`` months for some integer ``k >= 1``."""
+    if gap < 27:
+        return False
+    months = max(1, int(round(gap / 30)))
+    return abs(gap - 30 * months) <= 3
+
+
+def _stable_monthly_salary(
+    dataset: Dataset, events: list[EventRecord]
+) -> list[EventRecord] | None:
+    """Constant monthly base pay inside a credit series that also holds other rows.
+
+    Commissions and gig payouts change every time, so they never form a subset.
+    A leave of about ``k`` months still belongs to the same salary: every gap
+    must be a monthly multiple, and at least one gap must be a single month.
+    A subset whose latest row says the payroll has ended is not projected.
+    """
+    grouped: dict[Decimal, list[EventRecord]] = defaultdict(list)
+    for event in events:
+        if event.amount is None:
+            continue
+        grouped[to_money(event_amount_in_home_currency(dataset, event))].append(event)
+    best: list[EventRecord] | None = None
+    for group in grouped.values():
+        group = sorted(group, key=lambda item: (item.effective_date, item.event_id))
+        if len(group) < 2:
+            continue
+        if FINAL_INCOME_RE.search(group[-1].description):
+            continue
+        gaps = [
+            (group[index + 1].effective_date - group[index].effective_date).days
+            for index in range(len(group) - 1)
+        ]
+        if not any(gap in MONTHLY_GAP_RANGE for gap in gaps):
+            continue
+        if not all(_gap_is_monthly_multiple(gap) for gap in gaps):
+            continue
+        if best is None or (group[-1].effective_date, len(group)) > (
+            best[-1].effective_date,
+            len(best),
+        ):
+            best = group
+    return best
+
+
+def _recover_stable_salary(
+    dataset: Dataset,
+    events: list[EventRecord],
+    *,
+    category: str,
+    direction: Direction,
+    confirmed: list[EventRecord],
+) -> list[EventRecord] | None:
+    """Salary subset to project when the mixed series is not a clean monthly credit."""
+    if direction is not Direction.CREDIT or category != "salary" or confirmed:
+        return None
+    return _stable_monthly_salary(dataset, events)
 
 
 def _on_cadence(events: list[EventRecord], median_gap: float, tolerance: int) -> list[EventRecord]:
@@ -382,6 +662,8 @@ def infer_recurring_commitments(
     drop_final_income: bool | None = None,
     filter_off_cadence: bool | None = None,
     policy: RecurrencePolicy | None = None,
+    income_confirmed_categories: frozenset[str] | None = None,
+    resolved_amounts: dict[str, Decimal] | None = None,
 ) -> tuple[RecurringCommitment, ...]:
     """Infer recurrences that the user's own history supports.
 
@@ -417,16 +699,20 @@ def infer_recurring_commitments(
     filter_off_cadence = (
         chosen.filter_off_cadence if filter_off_cadence is None else filter_off_cadence
     )
+    confirmed_income = income_confirmed_categories or frozenset()
+    filled_amounts = resolved_amounts or {}
 
     profile = dataset.profile(user_id)
     window_start = as_of_date - timedelta(days=lookback_days)
-    groups: dict[tuple[str, str, Direction], list[EventRecord]] = defaultdict(list)
-    scheduled_income: dict[tuple[str, str, Direction], list[EventRecord]] = defaultdict(list)
+    groups: dict[tuple[str, str, Direction, str], list[EventRecord]] = defaultdict(list)
+    scheduled_income: dict[tuple[str, str, Direction, str], list[EventRecord]] = defaultdict(list)
 
     for event in dataset.events_by_user.get(user_id, ()):
-        if not event.is_cash or event.amount is None:
+        if event.event_id in filled_amounts:
+            event = event.model_copy(update={"amount": filled_amounts[event.event_id]})
+        if not event_moves_cash(event) or event.amount is None:
             continue
-        key = (event.event_type.value, event.category, event.direction)
+        key = _recurrence_group_key(event)
 
         if (
             event.direction is Direction.CREDIT
@@ -457,7 +743,7 @@ def infer_recurring_commitments(
                 and event.category in SUBSCRIPTION_CATEGORIES
             ):
                 continue
-        groups[(event.event_type.value, event.category, event.direction)].append(event)
+        groups[key].append(event)
 
     commitments: list[RecurringCommitment] = []
     keys = sorted(
@@ -465,19 +751,76 @@ def infer_recurring_commitments(
         key=lambda key: (key[1], key[0]),
     )
     for key in keys:
-        event_type, category, direction = key
+        event_type, category, direction, _description = key
         events = sorted(groups.get(key, ()), key=lambda e: (e.effective_date, e.event_id))
         confirmed = sorted(
             scheduled_income.get(key, ()) if anchor_income_on_scheduled else (),
             key=lambda e: (e.effective_date, e.event_id),
         )
+        if direction is Direction.CREDIT and category == "salary":
+            merged = _drop_duplicate_salary_rows(dataset, events + confirmed)
+            settled_ids = {event.event_id for event in events}
+            events = [event for event in merged if event.event_id in settled_ids]
+            confirmed = [event for event in merged if event.event_id not in settled_ids]
         series = events + confirmed
+
+        if direction is Direction.DEBIT and category in VARIABLE_STREAM_CATEGORIES:
+            if len(series) < max(2, min_occurrences):
+                continue
+            gaps = [
+                (series[index + 1].effective_date - series[index].effective_date).days
+                for index in range(len(series) - 1)
+            ]
+            if not gaps or statistics.fmean(gaps) < 1:
+                continue
+            frequency_days, calendar_monthly = _unbucketed_mean_cadence(gaps)
+            run_rate = expense_run_rate(dataset, series, category)
+            amount = run_rate.amount
+            if category in {"groceries", "transport"} and chosen.variable_scale != "1.00":
+                amount = to_money(amount * Decimal(chosen.variable_scale))
+            if amount <= 0:
+                continue
+            last = series[-1]
+            if _stream_is_dead(last.effective_date, frequency_days, as_of_date):
+                continue
+            minimums = [event.minimum_allowed_amount for event in series if event.minimum_allowed_amount]
+            flexibility = last.flexibility
+            if category in DINING_CATEGORIES | DISCRETIONARY_CATEGORIES:
+                flexibility = Flexibility.REDUCIBLE_OR_STOPPABLE
+            if calendar_monthly:
+                next_occurrence = add_months(last.effective_date, 1)
+            else:
+                next_occurrence = last.effective_date + timedelta(days=frequency_days)
+            commitments.append(
+                RecurringCommitment(
+                    user_id=user_id,
+                    label=f"{category} ({event_type})",
+                    category=category,
+                    direction=direction,
+                    amount=amount,
+                    frequency_days=frequency_days,
+                    next_occurrence=next_occurrence,
+                    flexibility=flexibility,
+                    minimum_allowed_amount=min(minimums) if minimums else None,
+                    representative_event_id=last.event_id,
+                    source_event_ids=tuple(event.event_id for event in series),
+                    occurrences_observed=len(series),
+                    due_on_request_date=run_rate.due_on_request_date,
+                    step_by_days=not calendar_monthly,
+                )
+            )
+            continue
 
         if direction is Direction.CREDIT:
             if not project_income:
                 continue
-            if drop_final_income and events and FINAL_INCOME_RE.search(events[-1].description):
-                continue  # the stream has ended; projecting it would invent income
+            if drop_final_income and _income_has_ended(series):
+                continue  # final payroll ends the stream; nothing after it is owed
+            if (
+                _income_is_stale(events, as_of_date, confirmed)
+                and category not in confirmed_income
+            ):
+                continue
             required = income_min_occurrences if confirmed else min_occurrences
         else:
             required = min_occurrences
@@ -507,7 +850,13 @@ def infer_recurring_commitments(
             tolerance = 3 if monthly else max(1, int(round(median_gap * 0.25)))
 
         if not _is_regular(gaps, median_gap, tolerance):
-            continue
+            recovered = _recover_stable_salary(
+                dataset, events, category=category, direction=direction, confirmed=confirmed
+            )
+            if recovered is None:
+                continue
+            series = recovered
+            monthly = True
 
         if (
             direction is Direction.CREDIT
@@ -515,26 +864,32 @@ def infer_recurring_commitments(
             and not confirmed
             and not monthly
         ):
-            continue
+            recovered = _recover_stable_salary(
+                dataset, events, category=category, direction=direction, confirmed=confirmed
+            )
+            if recovered is None:
+                continue
+            series = recovered
+            monthly = True
 
-        if confirmed:
+        if direction is Direction.DEBIT:
+            run_rate = expense_run_rate(dataset, series, category)
+            amount = run_rate.amount
+            due_on_request_date = run_rate.due_on_request_date
+        elif confirmed:
             # A confirmed future payroll states the amount; no need to estimate it.
             amount = to_money(event_amount_in_home_currency(dataset, confirmed[-1]))
+            due_on_request_date = True
         else:
             amounts = [
                 to_money(event_amount_in_home_currency(dataset, event)) for event in series
             ]
-            if direction is Direction.CREDIT:
-                estimator = credit_estimator
-            elif category in VARIABLE_DEBIT_CATEGORIES:
-                estimator = chosen.variable_debit_estimator
-            else:
-                estimator = debit_estimator
             amount = estimate_amount(
                 amounts,
-                estimator=estimator,
+                estimator=credit_estimator,
                 recent_window=recent_window,
             )
+            due_on_request_date = True
         if category in {"groceries", "transport"} and chosen.variable_scale != "1.00":
             amount = to_money(amount * Decimal(chosen.variable_scale))
         if amount <= 0:
@@ -545,13 +900,19 @@ def infer_recurring_commitments(
         flexibility = last.flexibility
         if category in DINING_CATEGORIES | DISCRETIONARY_CATEGORIES:
             flexibility = Flexibility.REDUCIBLE_OR_STOPPABLE
-        frequency_days = 30 if monthly else int(median_gap)
+        if monthly:
+            frequency_days = 30
+        elif direction is Direction.DEBIT and int(median_gap) in WEEKLY_GAP_RANGE:
+            frequency_days = 7
+        else:
+            frequency_days = int(median_gap)
         if monthly:
             next_occurrence = add_months(last.effective_date, 1)
         else:
             next_occurrence = last.effective_date + timedelta(days=frequency_days)
         if (
             direction is Direction.DEBIT
+            and category not in VARIABLE_STREAM_CATEGORIES
             and category in DINING_CATEGORIES | DISCRETIONARY_CATEGORIES
             and not monthly
         ):
@@ -568,6 +929,8 @@ def infer_recurring_commitments(
                 last_date=last.effective_date,
                 policy=chosen,
             )
+        if not confirmed and _stream_is_dead(last.effective_date, frequency_days, as_of_date):
+            continue
         commitments.append(
             RecurringCommitment(
                 user_id=user_id,
@@ -582,6 +945,7 @@ def infer_recurring_commitments(
                 representative_event_id=last.event_id,
                 source_event_ids=tuple(event.event_id for event in events),
                 occurrences_observed=len(events),
+                due_on_request_date=due_on_request_date,
             )
         )
     return tuple(commitments)
@@ -590,9 +954,14 @@ def infer_recurring_commitments(
 def occurrences_between(
     commitment: RecurringCommitment, start: date, end: date
 ) -> tuple[date, ...]:
-    """Dates on which a commitment falls inside ``[start, end]``."""
-    monthly = commitment.frequency_days == 30
-    anchor = commitment.next_occurrence
+    """Dates on which a commitment falls inside ``[start, end]``.
+
+    The anchor is ``next_occurrence`` (also exposed as ``next_date``). Monthly
+    commitments step with ``add_months``; every other cadence steps by
+    ``frequency_days``. Credits and debits use the same unrolling.
+    """
+    monthly = commitment.frequency_days == 30 and not commitment.step_by_days
+    anchor = commitment.next_date
     dates: list[date] = []
     if monthly:
         index = 0
@@ -672,6 +1041,8 @@ def committed_flows(
     overrides = resolved_amounts or {}
     flows: list[CashFlow] = []
     for event in dataset.events_by_user.get(user_id, ()):
+        if not event_moves_cash(event):
+            continue
         if event.event_id not in counted or event.status is EventStatus.SETTLED:
             continue
         if not start <= event.effective_date <= end:
@@ -704,6 +1075,40 @@ def committed_flows(
 # --------------------------------------------------------------------------- #
 
 
+def _merge_adjustments(
+    automatic: tuple[ForecastAdjustment, ...],
+    explicit: tuple[ForecastAdjustment, ...],
+) -> tuple[ForecastAdjustment, ...]:
+    """Union evidence adjustments. An explicit row wins for the same event amount."""
+
+    merged: dict[tuple, ForecastAdjustment] = {}
+    order: list[tuple] = []
+
+    def add(item: ForecastAdjustment, *, replace: bool) -> None:
+        if item.kind == "set_event_amount" and item.target_event_id:
+            key = ("set_event_amount", item.target_event_id)
+        else:
+            key = (
+                item.kind,
+                item.source_id,
+                item.target_event_id,
+                item.target_category,
+                item.new_date,
+                item.effective_date,
+            )
+        if key not in merged:
+            order.append(key)
+        elif not replace:
+            return
+        merged[key] = item
+
+    for item in automatic:
+        add(item, replace=False)
+    for item in explicit:
+        add(item, replace=True)
+    return tuple(merged[key] for key in order)
+
+
 def build_financial_state(
     dataset: Dataset,
     request: RequestRecord,
@@ -717,11 +1122,49 @@ def build_financial_state(
     credit_estimator: str | None = None,
     project_income: bool | None = None,
     policy: RecurrencePolicy | None = None,
+    extractor: Any | None = None,
+    include_evidence: bool = True,
 ) -> FinancialState:
-    """Reconstruct one user's cash position as of a request date."""
+    """Reconstruct one user's cash position as of a request date.
+
+    Message facts are applied here, whether or not a caller already selected
+    them. ``extractor`` reads blank receipt amounts; when it cannot, the event
+    is named in ``notes`` and is never treated as zero.
+    """
     chosen = policy or DEFAULT_POLICY
     profile = dataset.profile(request.user_id)
     horizon_end = request.request_date + timedelta(days=horizon_days)
+    evidence_notes: tuple[str, ...] = ()
+    if include_evidence:
+        from tools.evidence import (
+            UnavailableExtractor,
+            build_adjustments,
+            resolve_blank_amounts,
+        )
+
+        message_adjustments, evidence_notes, _refused = build_adjustments(
+            dataset, request, extractor=UnavailableExtractor(), resolve_images=False
+        )
+        already_resolved = frozenset(
+            item.target_event_id
+            for item in adjustments
+            if item.kind == "set_event_amount" and item.target_event_id
+        )
+        image_adjustments, unresolved = resolve_blank_amounts(
+            dataset,
+            user_id=request.user_id,
+            extractor=extractor if extractor is not None else UnavailableExtractor(),
+            skip_event_ids=already_resolved,
+        )
+        image_notes = tuple(
+            f"{event_id}: blank amount is unresolved because its linked image could "
+            "not be read; this must not be treated as zero"
+            for event_id in unresolved
+        )
+        adjustments = _merge_adjustments(
+            message_adjustments + image_adjustments, adjustments
+        )
+        evidence_notes = evidence_notes + image_notes
 
     lifecycle = resolve_event_lifecycle(
         dataset, user_id=request.user_id, as_of_date=request.request_date
@@ -731,10 +1174,11 @@ def build_financial_state(
     resolved_amounts: dict[str, Decimal] = {}
     cancelled_by_evidence: set[str] = set()
     shifted: dict[str, date] = {}
-    amount_rules: list[tuple[str, Decimal, date | None, str]] = []
+    amount_rules: list[tuple[str, Decimal, date | None, date | None, str]] = []
     excluded_categories: set[str] = set()
     extra_flows: list[CashFlow] = []
     applied: list[ForecastAdjustment] = []
+    recurring_shifts: list[tuple[str, date]] = []
 
     for adjustment in adjustments:
         applied.append(adjustment)
@@ -758,9 +1202,16 @@ def build_financial_state(
                     adjustment.target_category,
                     adjustment.amount,
                     adjustment.effective_date,
+                    adjustment.effective_end_date,
                     adjustment.source_id,
                 )
             )
+        elif adjustment.kind == "shift_recurring_date" and adjustment.target_category:
+            if adjustment.new_date is None:
+                raise ValueError(
+                    f"{adjustment.source_id}: shift_recurring_date needs a date"
+                )
+            recurring_shifts.append((adjustment.target_category, adjustment.new_date))
         elif adjustment.kind == "exclude_recurring" and adjustment.target_category:
             excluded_categories.add(adjustment.target_category)
         elif adjustment.kind in {"add_confirmed_credit", "add_scheduled_debit"}:
@@ -808,7 +1259,31 @@ def build_financial_state(
         project_income=project_income,
         counted_event_ids=counted,
         policy=policy,
+        resolved_amounts=resolved_amounts,
+        income_confirmed_categories=frozenset(
+            category
+            for category, _amount, _effective, _end, _source in amount_rules
+        )
+        | frozenset(category for category, _new_date in recurring_shifts)
+        | frozenset(
+            adjustment.target_category
+            for adjustment in adjustments
+            if adjustment.kind == "add_confirmed_credit" and adjustment.target_category
+        ),
     )
+    if recurring_shifts:
+        shifted_commitments: list[RecurringCommitment] = []
+        for commitment in commitments:
+            updated = commitment
+            for category, new_date in recurring_shifts:
+                if (
+                    updated.category == category
+                    and updated.direction is Direction.CREDIT
+                    and new_date >= request.request_date
+                ):
+                    updated = updated.model_copy(update={"next_occurrence": new_date})
+            shifted_commitments.append(updated)
+        commitments = tuple(shifted_commitments)
     if excluded_categories:
         commitments = tuple(
             commitment
@@ -822,8 +1297,9 @@ def build_financial_state(
             amount=amount,
             source_id=source_id,
             effective_date=effective_date,
+            effective_end_date=effective_end_date,
         )
-        for category, amount, effective_date, source_id in amount_rules
+        for category, amount, effective_date, effective_end_date, source_id in amount_rules
         for commitment in commitments
         if commitment.category == category
     )
@@ -884,6 +1360,6 @@ def build_financial_state(
             horizon_days=horizon_days,
         ),
         adjustments_applied=tuple(applied),
-        notes=tuple(notes),
+        notes=tuple(notes) + evidence_notes,
         plan_after_same_day_income=chosen.plan_after_same_day_income,
     )

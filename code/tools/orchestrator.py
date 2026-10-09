@@ -24,13 +24,12 @@ from domain import (  # noqa: E402
     format_amount_field,
 )
 from tools.data import Dataset  # noqa: E402
-from tools.evidence import build_adjustments  # noqa: E402
 from tools.explanation import generate_explanation  # noqa: E402
 from tools.forecast import (  # noqa: E402
     calculate_safe_amount_today,
     find_earliest_safe_full_payment,
 )
-from tools.ledger import DEFAULT_POLICY, build_financial_state  # noqa: E402
+from tools.ledger import DEFAULT_POLICY  # noqa: E402
 from tools.planning import (  # noqa: E402
     generate_candidates,
     not_recommended_candidate,
@@ -57,11 +56,10 @@ class BuyOrWaitOrchestrator:
         return sample
 
     def recommend(self, request: RequestRecord) -> FinalDecision:
-        adjustments, _, _ = build_adjustments(
-            self.dataset, request, extractor=self.extractor
-        )
-        state = build_financial_state(
-            self.dataset, request, adjustments=adjustments, policy=DEFAULT_POLICY
+        from tools.forecast import build_simulation_state
+
+        state = build_simulation_state(
+            self.dataset, request, extractor=self.extractor, policy=DEFAULT_POLICY
         )
         safe = calculate_safe_amount_today(state, request)
         earliest = find_earliest_safe_full_payment(state, request)

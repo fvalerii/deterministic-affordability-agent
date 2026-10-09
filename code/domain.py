@@ -478,6 +478,9 @@ class EventRecord(Frozen):
     linked_event_id: str | None = None
     flexibility: Flexibility
     minimum_allowed_amount: OptionalMoney = None
+    # Home-currency amount stamped at ingestion. The source ``amount`` and
+    # ``currency`` stay as published.
+    home_amount: OptionalMoney = None
 
     @model_validator(mode="before")
     @classmethod
@@ -670,6 +673,7 @@ class EvidenceFact(Frozen):
     amount: OptionalMoney = None
     currency: Currency | None = None
     effective_date: OptionalIsoDate = None
+    effective_end_date: OptionalIsoDate = None
     recorded_at: Timestamp | None = None
     source_type: str | None = None
     quoted_text: str = ""
@@ -769,12 +773,19 @@ class RecurringCommitment(Frozen):
     direction: Direction
     amount: Money
     frequency_days: int
+    # First future date this commitment is paid. ``next_date`` is the same value.
     next_occurrence: IsoDate
     flexibility: Flexibility
     minimum_allowed_amount: OptionalMoney = None
     representative_event_id: str
     source_event_ids: tuple[str, ...]
     occurrences_observed: int
+    # Variable expenses due on the request date are already cleared. Fixed
+    # bills due that day are still owed.
+    due_on_request_date: bool = True
+    # Variable streams step by an exact day count. A 30-day variable cadence
+    # is not a calendar month.
+    step_by_days: bool = False
 
     @model_validator(mode="after")
     def _check(self) -> RecurringCommitment:
@@ -789,6 +800,11 @@ class RecurringCommitment(Frozen):
         ):
             raise ValueError(f"{self.label}: minimum_allowed_amount exceeds amount")
         return self
+
+    @property
+    def next_date(self) -> date:
+        """Next unrolled occurrence. Same value as ``next_occurrence``."""
+        return self.next_occurrence
 
 
 class EssentialSpendingBaseline(Frozen):
@@ -1202,6 +1218,7 @@ class ForecastAdjustment(Frozen):
     target_category: str | None = None
     amount: OptionalMoney = None
     effective_date: OptionalIsoDate = None
+    effective_end_date: OptionalIsoDate = None
     new_date: OptionalIsoDate = None
     reason: str = ""
 
@@ -1215,6 +1232,7 @@ class ForecastAdjustment(Frozen):
             "exclude_recurring",
             "add_confirmed_credit",
             "add_scheduled_debit",
+            "shift_recurring_date",
         }
         if self.kind not in allowed:
             raise ValueError(f"unknown adjustment kind {self.kind!r}")
@@ -1236,9 +1254,14 @@ class RecurringAmountOverride(Frozen):
     amount: Money
     source_id: str
     effective_date: OptionalIsoDate = None
+    effective_end_date: OptionalIsoDate = None
 
     def applies_on(self, when: date) -> bool:
-        return self.effective_date is None or when >= self.effective_date
+        if self.effective_date is not None and when < self.effective_date:
+            return False
+        if self.effective_end_date is not None and when > self.effective_end_date:
+            return False
+        return True
 
 
 class FinancialState(Frozen):
