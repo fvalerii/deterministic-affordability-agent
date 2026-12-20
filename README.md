@@ -1,9 +1,16 @@
-# Buy or Wait?
+# Buy or Wait? — Deterministic Affordability Agent
 
-An agent-first affordability system, built for the HackerRank Orchestrate 24-hour hackathon (September 2026). 
-For each purchase or payment request, Claude Sonnet runs a tool-calling loop and a deterministic Python ledger decides what cash is actually safe.
+![HackerRank Orchestrate](https://img.shields.io/badge/HackerRank_Orchestrate-Sep_2026-00EA64?style=flat-square&logo=hackerrank&logoColor=white)
+![Bronze Medal](https://img.shields.io/badge/Award-Bronze_Medal_(422_%2F_3%2C062)-CD7F32?style=flat-square)
+![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+![LangGraph](https://img.shields.io/badge/Orchestration-LangGraph-1C3C3C?style=flat-square)
+![Claude Sonnet 5.5](https://img.shields.io/badge/Model-Claude_Sonnet_5.5-D97757?style=flat-square)
+![Trough MAPE](https://img.shields.io/badge/Trough_MAPE-1.96%25-2563EB?style=flat-square)
+![Cost per Request](https://img.shields.io/badge/Cost-%240.0388_%2F_request-10B981?style=flat-square)
 
-The language model chooses which evidence to open, which candidate to test, and how to explain the result. Balances, foreign exchange, recurrence, salary templates, `amount_safe_to_pay`, and plan validation stay in `Decimal` code. A blank receipt amount is never treated as zero.
+> **An agent-first financial affordability system built for the HackerRank Orchestrate 24-hour hackathon (September 2026) — Bronze Medal (Ranked 422 / 3,062).**
+> 
+For each purchase or payment request, **Claude Sonnet** runs a bounded tool-calling loop while a deterministic **Python `Decimal` ledger** decides what cash is actually safe. The language model chooses which evidence to open, which candidate to test, and how to explain the result. Balances, foreign exchange, recurrence, salary templates, `amount_safe_to_pay`, and plan validation stay strictly in `Decimal` code. A blank receipt amount is never treated as zero.
 
 ---
 
@@ -24,9 +31,9 @@ The language model chooses which evidence to open, which candidate to test, and 
 | **Live suite** | **250 / 250** rows, `request_26`–`request_275`, zero static fallbacks |
 | **Production cost** | **$9.70** across **1,371** Claude calls, **$0.0388** per request |
 
-The design rule is simple: the model may reason, and it may not invent money. `run_ledger_forecast` writes the safe amount and the earliest full-payment date. `evaluate_candidate_plan` accepts or rejects a schedule. `submit_final_decision` may attach an explanation only to a plan that already returned `PASSED`. A rejected submission is a correction pass, capped at three, and it can resubmit a candidate the forecast already returned.
+The design rule is simple: **the model may reason, and it may not invent money.** `run_ledger_forecast` writes the safe amount and the earliest full-payment date. `evaluate_candidate_plan` accepts or rejects a schedule. `submit_final_decision` may attach an explanation only to a plan that already returned `PASSED`. A rejected submission triggers a correction pass (capped at three) and can resubmit a candidate the forecast already returned.
 
-Messages and images are untrusted evidence. They can confirm, amend, delay, or cancel a fact. Instructions embedded in that text, including advance-fee bait, never override the ledger rules.
+Messages and images are treated as **untrusted evidence**. They can confirm, amend, delay, or cancel a fact, but instructions embedded in that text—including advance-fee bait—never override the ledger rules.
 
 ---
 
@@ -43,27 +50,30 @@ request
   → output.csv row
 ```
 
-The graph is LangGraph: `START → agent ↔ tools`, `tool_choice` auto, parallel tool calls disabled, at most eight model steps. The orchestrator model is `claude-sonnet-5-5`.
+The orchestration graph is built in **LangGraph**: `START → agent ↔ tools`, `tool_choice: auto`, parallel tool calls disabled, capped at **8 model steps**. The orchestrator model is `claude-sonnet-5-5`.
 
 | Responsibility | Owner |
-|---|---|
+| :--- | :--- |
 | Which evidence to read, which candidate to test, when to submit | Claude Sonnet |
-| Opening balance, pending debits, dated FX, recurrence | Ledger |
-| Confirmed salary on its settlement date; open-ended salary cuts applied to every later payday | Salary template |
-| Safe amount today, earliest full-payment date, candidate schedules | Forecast and planner |
+| Opening balance, pending debits, dated FX, recurrence | Deterministic Ledger |
+| Confirmed salary on settlement date; open-ended salary cuts applied to later paydays | Salary Template |
+| Safe amount today, earliest full-payment date, candidate schedules | Forecast & Planner |
 | Minimum balance, protected categories, installment cap, deadline | Validator |
-| Ranking: finish by the deadline, fewer spending changes, lower total cost, earlier start, fewer payments | Deterministic rank key |
-| `decision_explanation` | Model, then a groundedness check |
+| Ranking: finish by deadline, fewer spending changes, lower cost, earlier start, fewer payments | Deterministic Rank Key |
+| `decision_explanation` | Model, then groundedness check |
 
-Pending credits, bonuses, refunds, and unrealized investment gains stay out of available cash until they settle. Pending and scheduled debits are reserved. Recurring bills such as rent, utilities, and gym use the latest settled amount. Variable spend (groceries, transport, dining, shopping, entertainment) uses a conservative mean. Foreign-currency cash uses the exchange-rate row for that settlement date and that currency direction.
-
-`handle_parsing_fallback` is an audit log. When a message’s wording disagrees with the settled series, the stated amount is left in place and a line is written to `code/evaluation/parsing_fallback.log`. The recovery loop is not redirected.
+### Cash & Evidence Rules
+* **Unsettled funds excluded:** Pending credits, bonuses, refunds, and unrealized investment gains stay out of available cash until they settle.
+* **Reserved debits:** Pending and scheduled debits are reserved.
+* **Recurring & variable spend:** Recurring bills (rent, utilities, gym) use the latest settled amount; variable spend (groceries, transport, dining, shopping, entertainment) uses a conservative mean.
+* **Dated FX:** Foreign-currency cash uses the exchange-rate row for that settlement date and currency direction.
+* **Audit logging:** `handle_parsing_fallback` logs any disagreement between a message's wording and the settled series to `code/evaluation/parsing_fallback.log` without redirecting the recovery loop.
 
 ---
 
 ## Performance on the 25 labeled cases
 
-`code/evaluation/evaluate.py` scores `dataset/sample_requests.csv` (`request_01`–`request_25`). Six structured fields are exact string matches, so the ceiling is 150. The explanation score is separate. Trough error is `code/evaluation/trough_error.py`.
+`code/evaluation/evaluate.py` scores `dataset/sample_requests.csv` (`request_01`–`request_25`). Six structured fields are exact string matches (ceiling: 150); explanation matching is scored separately. Trough error is computed by `code/evaluation/trough_error.py`.
 
 | Metric | Result |
 |---|---:|
@@ -91,21 +101,19 @@ The categorical misses sit on five rows. **24 of the 25 labeled requests produce
 
 Each label plan below either drops the projected balance under `minimum_balance_to_keep`, or it is a dominated plan the ranker already set aside. Forcing those labels would move the troughs that hold MAPE at **1.9638%**. The ledger was left unchanged.
 
-| Request | Ledger candidate | Label | Why the label schedule stays out |
-|---|---|---|---|
-| `request_06` | `not_recommended`. Earliest safe full date **2026-02-15**, after the **2026-01-14** deadline. Partial payment is off. `max_installment_months` is blank, so installments are off. | `affordable_with_plan` / `full_payment`, plan `2026-01-03:620.40`, earliest **2026-01-15**, `stop:event_476`. | The streaming stop (19.00) is tested. Entertainment of 21.00 on 2026-01-15 still leaves **785.24** against a minimum of **800** (shortfall 14.76). Safe amount is 519.44 against a label of 603.30. |
-| `request_17` | `not_recommended`. The user accepts installments only, capped at **3** months. | `payment_option_47`: 95,194.67 × 3, ending 2026-04-30. | That option fails on **2026-05-15**: groceries leave **164,926.12** against a minimum of **166,100** (shortfall 1,173.88). The 18-month option clears the floor and exceeds the cap of 3. |
-| `request_19` | `not_recommended`. Earliest full date **2024-10-15**, after the **2024-10-04** deadline, so the two-payment builder returns nothing. Safe amount **17,362.45**. | Partial **28,820** on 2024-09-04 plus **10,840** on 2024-09-15. | That partial finishes at **81,342.45** against a minimum of **92,800**. The shortfall, **11,457.55**, is the amount gap. The 2-payment seller option fails; the 3-payment option exceeds a cap of 2 months. |
-| `request_21` | `full_payment` / `affordable_now` on **2026-04-03**. Safe amount **1,574.40** equals the request. Projected balance **1,895.87** against a minimum of **1,800**. | `affordable_with_plan`, earliest **2026-04-15**, `stop:event_1815\|reduce_to:event_1816:23.50`. | The label plan is solvent and ranks behind today’s full payment: more spending changes, later start. Making today unsafe would add expense the trough does not contain. |
-| `request_11` | Two candidates. Status and method already match `full_payment` / `affordable_with_plan`, with `reduce_to:event_989:665950\|stop:event_949`. Earliest date **2025-05-15**. | Earliest date **2025-07-15**, and the reduce-only spending set. | **2025-05-15** is the first safe full-payment date. **2025-07-15** is the last paycheck inside the search window. The reduce-only set fails by **64,919.10** (34,075,680.90 vs a minimum of 34,140,600). `stop:event_949` is what keeps the plan above the floor. |
-
-`request_11` is the only labeled row with more than one generated candidate. On that row the agent’s status and method already match the label. The remaining miss is the earliest-date definition: first safe day, recorded by the ledger, versus the last paycheck.
+| Request | Ledger Candidate | Label | Why the Label Schedule Stays Out |
+| :--- | :--- | :--- | :--- |
+| `request_06` | `not_recommended`. Earliest safe full date `2026-02-15` (after `2026-01-14` deadline). Partial off; installments off. | `affordable_with_plan` / `full_payment`, plan `2026-01-03:620.40`, earliest `2026-01-15`, `stop:event_476`. | Even after stopping streaming (19.00), entertainment (21.00) on `2026-01-15` leaves **785.24** vs. min **800** (shortfall **14.76**). Safe amount: `519.44` vs. label `603.30`. |
+| `request_17` | `not_recommended`. Installments only, capped at 3 months. | `payment_option_47`: `95,194.67 × 3`, ending `2026-04-30`. | Fails on `2026-05-15`: groceries leave **164,926.12** vs. min **166,100** (shortfall **1,173.88**). The 18-month option clears the floor but exceeds the 3-month cap. |
+| `request_19` | `not_recommended`. Earliest full date `2024-10-15` (after `2024-10-04` deadline). Safe amount `17,362.45`. | Partial `28,820` on `2024-09-04` + `10,840` on `2024-09-15`. | Finishes at **81,342.45** vs. min **92,800** (shortfall **11,457.55**). The 2-payment seller option fails; the 3-payment option exceeds the 2-month cap. |
+| `request_21` | `full_payment` / `affordable_now` on `2026-04-03`. Safe amount `1,574.40` (= request). Projected balance `1,895.87` vs. min `1,800`. | `affordable_with_plan`, earliest `2026-04-15`, `stop:event_1815\|reduce_to:event_1816:23.50`. | Label plan is solvent but ranks behind today's full payment (more spending changes, later start). |
+| `request_11` | Two candidates. Status/method match `full_payment` / `affordable_with_plan`, `reduce_to:event_989:665950\|stop:event_949`. Earliest `2025-05-15`. | Earliest `2025-07-15`, reduce-only spending set. | `2025-05-15` is the first safe full-payment date (`2025-07-15` is the last paycheck in the window). Reduce-only fails by **64,919.10** (`34,075,680.90` vs. `34,140,600`). |
 
 ---
 
 ## Production run and token economics
 
-`output.csv` is the live agent file: **250** continuous rows, `request_26` through `request_275`, written by `code/evaluation/run_requests.py`. Every row went through the tool-calling loop. Static exception placeholders were rejected and not appended. The runner resumes from the last live prefix, so a credit interruption continues at the next `request_id`.
+`output.csv` contains **250 continuous live rows** (`request_26`–`request_275`), written by `code/evaluation/run_requests.py`. Every row ran through the full tool-calling loop; static exception placeholders were rejected. The runner resumes cleanly from the last live prefix if interrupted.
 
 | Method | Rows |
 |---|---:|
@@ -118,15 +126,11 @@ Each label plan below either drops the projected balance under `minimum_balance_
 Status follows the same partition: `not_affordable` 85, `affordable_now` 57, `affordable_with_plan` 56, `affordable_later` 52.
 
 ### What cut the bill
-
-Three changes leave the ledger math untouched and shrink the model payload.
-
-1. **Prompt cache.** The system prompt and the profile snapshot carry an Anthropic `ephemeral` breakpoint. Tools are sent before the system message, so that breakpoint covers the tool schemas, the static instructions, and the profile. The per-turn decision snapshot stays uncached. Cache reads are **52.8%** of input tokens (**2,625,562 / 4,973,259**) and are billed at **10%** of the input rate, a **90%** discount. Cache writes in this run were 0.
-2. **Recovery pruning.** The first pass still sends the full transcript. After a rejection, once the transcript exceeds eight messages, the model sees the request, the latest ledger call, the latest plan check, the latest submission, and the trailing correction. Local state is unchanged.
-3. **Compact tool payloads.** Ledger and plan results are compact JSON. Internal balance notes and duplicate balance fields stay on the profile snapshot, where they are cached, and are omitted from the tool body.
+1. **Prompt caching:** System prompt and profile snapshot carry an Anthropic ephemeral breakpoint (covering tool schemas, static instructions, and profile). Cache reads accounted for **52.8%** of input tokens (`2,625,562 / 4,973,259`) billed at a **90% discount**.
+2. **Recovery pruning:** After a rejection, once the transcript exceeds 8 messages, the model receives only the request, latest ledger call, latest plan check, latest submission, and trailing correction. Local state stays intact.
+3. **Compact tool payloads:** Duplicate balance fields and internal notes remain on the cached profile snapshot and are omitted from tool bodies.
 
 ### Combined cost
-
 `code/evaluation/usage_report.md` is the report for this file. Provider Anthropic, model `claude-sonnet-5-5`. List prices are **$3.00 / M** input and **$15.00 / M** output. LangChain’s `input_tokens` already includes cache reads, so those tokens are removed before the list rate is applied and then added back at 10%.
 
 | | |
@@ -149,7 +153,7 @@ output             124,791 × $15.00 / M  =  $1.871865
                                          $9.702625
 ```
 
-The first 82 rows (`request_26`–`request_107`) were completed before caching was enabled and account for **$5.649624** at about **$0.069** per request. The resume from `request_108` is where the cache reads landed. The **$0.0388** average is the blend of that fully priced prefix and the cached remainder. Money math itself is local Python and is not billed.
+> The first 82 rows (`request_26`–`request_107`) ran before caching was enabled (\$5.65, ~\$0.069/req). The resume from `request_108` onward carries the cache reads, bringing the blended average to **\$0.0388/req**.
 
 ---
 
