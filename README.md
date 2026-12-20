@@ -6,6 +6,13 @@ The language model chooses which evidence to open, which candidate to test, and 
 
 ---
 
+<p align="center">
+  <img src="./assets/hackerrank_certificate.png" alt="HackerRank Orchestrate Certificate" width="600"/>
+</p>
+*HackerRank Orchestrate Hackathon (September 2026) - Bronze Medal (Ranked 422 / 3.062)*
+
+---
+
 ## Executive summary
 
 | | |
