@@ -1,6 +1,7 @@
 # Buy or Wait?
 
-An agent-first affordability system. For each purchase or payment request, Claude Sonnet runs a tool-calling loop and a deterministic Python ledger decides what cash is actually safe.
+An agent-first affordability system, built for the HackerRank Orchestrate 24-hour hackathon (September 2026). 
+For each purchase or payment request, Claude Sonnet runs a tool-calling loop and a deterministic Python ledger decides what cash is actually safe.
 
 The language model chooses which evidence to open, which candidate to test, and how to explain the result. Balances, foreign exchange, recurrence, salary templates, `amount_safe_to_pay`, and plan validation stay in `Decimal` code. A blank receipt amount is never treated as zero.
 
