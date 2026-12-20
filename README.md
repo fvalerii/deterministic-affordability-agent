@@ -15,7 +15,7 @@ For each purchase or payment request, **Claude Sonnet** runs a bounded tool-call
 ---
 
 <p align="center">
-  <img src="./assets/hackerrank_certificate.png" alt="HackerRank Orchestrate Certificate" width="600"/>
+  <img src="./assets/hackerrank-orchestrate-september26.png" alt="HackerRank Orchestrate Certificate" width="600"/>
 </p>
 *HackerRank Orchestrate Hackathon (September 2026) - Bronze Medal (Ranked 422 / 3.062)*
 
